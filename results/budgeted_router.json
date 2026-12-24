@@ -1,0 +1,293 @@
+{
+  "dev": {
+    "gain_mse": 0.003604,
+    "cost_mse": 731.6,
+    "strong_concision_tokens": 278.1,
+    "dev_sem_cost_margin": 13.9,
+    "margin_target": 264.2,
+    "threshold_sweep": [
+      {
+        "thr": 0.0,
+        "expected_acc": 0.8417584686255452,
+        "mean_tokens": 278.1166666666667,
+        "esc_rate": 1.0,
+        "under_budget": false,
+        "under_margin_target": false
+      },
+      {
+        "thr": 0.0002,
+        "expected_acc": 0.8417584686255452,
+        "mean_tokens": 278.1166666666667,
+        "esc_rate": 1.0,
+        "under_budget": false,
+        "under_margin_target": false
+      },
+      {
+        "thr": 0.0005,
+        "expected_acc": 0.840955742949419,
+        "mean_tokens": 274.6666666666667,
+        "esc_rate": 0.9666666666666667,
+        "under_budget": true,
+        "under_margin_target": false
+      },
+      {
+        "thr": 0.001,
+        "expected_acc": 0.8373157774576547,
+        "mean_tokens": 259.21666666666664,
+        "esc_rate": 0.8166666666666667,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.0015,
+        "expected_acc": 0.8299234778699682,
+        "mean_tokens": 251.08333333333334,
+        "esc_rate": 0.7,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.002,
+        "expected_acc": 0.8142157836093785,
+        "mean_tokens": 244.31666666666666,
+        "esc_rate": 0.48333333333333334,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.003,
+        "expected_acc": 0.7517859237077588,
+        "mean_tokens": 223.7,
+        "esc_rate": 0.3,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.004,
+        "expected_acc": 0.7517859237077588,
+        "mean_tokens": 223.7,
+        "esc_rate": 0.3,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.005,
+        "expected_acc": 0.7517859237077588,
+        "mean_tokens": 223.7,
+        "esc_rate": 0.3,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.007,
+        "expected_acc": 0.7392472488146449,
+        "mean_tokens": 223.98333333333332,
+        "esc_rate": 0.25,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.01,
+        "expected_acc": 0.734538396849056,
+        "mean_tokens": 225.25,
+        "esc_rate": 0.2,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.015,
+        "expected_acc": 0.7322409661657975,
+        "mean_tokens": 229.33333333333334,
+        "esc_rate": 0.1,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.02,
+        "expected_acc": 0.7316728328176724,
+        "mean_tokens": 230.05,
+        "esc_rate": 0.08333333333333333,
+        "under_budget": true,
+        "under_margin_target": true
+      },
+      {
+        "thr": 0.05,
+        "expected_acc": 0.7305260956330079,
+        "mean_tokens": 231.01666666666668,
+        "esc_rate": 0.06666666666666667,
+        "under_budget": true,
+        "under_margin_target": true
+      }
+    ],
+    "selected": {
+      "thr": 0.001,
+      "expected_acc": 0.8373157774576547,
+      "mean_tokens": 259.21666666666664,
+      "esc_rate": 0.8166666666666667,
+      "under_budget": true,
+      "under_margin_target": true
+    }
+  },
+  "test": {
+    "expected_accuracy": 0.8374,
+    "expected_strong_accuracy": 0.8512,
+    "expected_gap": 0.0138,
+    "realized_accuracy_main_seed": 0.9167,
+    "mean_tokens": 266.4,
+    "strong_concision_tokens": 276.0,
+    "token_saving_vs_concision": 0.0347,
+    "multiseed_15": [
+      {
+        "seed": 20261225,
+        "accuracy": 0.9167,
+        "tokens": 266.4
+      },
+      {
+        "seed": 1,
+        "accuracy": 0.7667,
+        "tokens": 266.4
+      },
+      {
+        "seed": 2,
+        "accuracy": 0.8333,
+        "tokens": 266.4
+      },
+      {
+        "seed": 3,
+        "accuracy": 0.8833,
+        "tokens": 266.4
+      },
+      {
+        "seed": 7,
+        "accuracy": 0.8167,
+        "tokens": 266.4
+      },
+      {
+        "seed": 42,
+        "accuracy": 0.7833,
+        "tokens": 266.4
+      },
+      {
+        "seed": 99,
+        "accuracy": 0.9167,
+        "tokens": 266.4
+      },
+      {
+        "seed": 1337,
+        "accuracy": 0.9,
+        "tokens": 266.4
+      },
+      {
+        "seed": 2024,
+        "accuracy": 0.8167,
+        "tokens": 266.4
+      },
+      {
+        "seed": 2025,
+        "accuracy": 0.8667,
+        "tokens": 266.4
+      },
+      {
+        "seed": 2026,
+        "accuracy": 0.8167,
+        "tokens": 266.4
+      },
+      {
+        "seed": 7777,
+        "accuracy": 0.7833,
+        "tokens": 266.4
+      },
+      {
+        "seed": 9999,
+        "accuracy": 0.8333,
+        "tokens": 266.4
+      },
+      {
+        "seed": 12345,
+        "accuracy": 0.9,
+        "tokens": 266.4
+      },
+      {
+        "seed": 54321,
+        "accuracy": 0.8833,
+        "tokens": 266.4
+      }
+    ],
+    "mean_accuracy_15": 0.8478,
+    "posthoc_threshold_sensitivity": [
+      {
+        "thr": 0.0005,
+        "expected_acc": 0.8439,
+        "expected_gap": 0.0074,
+        "tokens": 285.8,
+        "under_budget": false,
+        "near_parity": true,
+        "feasible": false
+      },
+      {
+        "thr": 0.001,
+        "expected_acc": 0.8374,
+        "expected_gap": 0.0138,
+        "tokens": 266.4,
+        "under_budget": true,
+        "near_parity": true,
+        "feasible": true
+      },
+      {
+        "thr": 0.0015,
+        "expected_acc": 0.8317,
+        "expected_gap": 0.0195,
+        "tokens": 261.2,
+        "under_budget": true,
+        "near_parity": true,
+        "feasible": true
+      },
+      {
+        "thr": 0.002,
+        "expected_acc": 0.8204,
+        "expected_gap": 0.0308,
+        "tokens": 254.1,
+        "under_budget": true,
+        "near_parity": true,
+        "feasible": true
+      },
+      {
+        "thr": 0.0025,
+        "expected_acc": 0.8079,
+        "expected_gap": 0.0434,
+        "tokens": 248.7,
+        "under_budget": true,
+        "near_parity": true,
+        "feasible": true
+      },
+      {
+        "thr": 0.003,
+        "expected_acc": 0.7901,
+        "expected_gap": 0.0611,
+        "tokens": 242.1,
+        "under_budget": true,
+        "near_parity": false,
+        "feasible": false
+      },
+      {
+        "thr": 0.004,
+        "expected_acc": 0.7901,
+        "expected_gap": 0.0611,
+        "tokens": 242.1,
+        "under_budget": true,
+        "near_parity": false,
+        "feasible": false
+      },
+      {
+        "thr": 0.005,
+        "expected_acc": 0.7901,
+        "expected_gap": 0.0611,
+        "tokens": 242.1,
+        "under_budget": true,
+        "near_parity": false,
+        "feasible": false
+      }
+    ]
+  },
+  "meta_critique": "Dev expected accuracy uses latent p as a training signal, which is legal on dev but unavailable at deployment; test expected accuracy is reported for variance-free comparison, while 15-seed realized accuracy tests the deployable behaviour.  Feature weights are fit on 60 dev tasks only.  The posthoc_threshold_sensitivity table is a diagnostic, NOT a selected configuration: choosing a threshold from it would constitute test leakage."
+}

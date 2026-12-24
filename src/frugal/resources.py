@@ -115,6 +115,94 @@ class BM25Retriever:
         return kept
 
 
+@dataclass(frozen=True)
+class EvidenceSnippet:
+    doc_id: str
+    title: str
+    text: str
+    score: float
+
+    @property
+    def tokens(self) -> int:
+        return estimate_tokens(f"[{self.doc_id}] {self.text}")
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split English and Chinese prose into evidence sentences."""
+    parts = re.split(r"(?<=[。！？])|(?<=[.!?])\s+", text.strip())
+    return [p.strip() for p in parts if len(p.strip()) > 8]
+
+
+class EvidenceCompressor:
+    """Extractive sentence-level evidence selection (public data only).
+
+    Ranking individual sentences instead of whole documents attacks the dominant
+    strict-token cost in RAG-style scaffolding: injected `model_input` text.
+    IDF is computed over the full sentence corpus, while ``select`` may restrict
+    candidates to a shortlist of retrieved documents.  No latent task fields are
+    consulted; this is a deterministic, auditable compression stage.
+    """
+
+    def __init__(self, documents: list[Document], k1: float = 1.5, b: float = 0.75) -> None:
+        self.k1 = k1
+        self.b = b
+        self.snippets: list[EvidenceSnippet] = []
+        for doc in documents:
+            for sent in split_sentences(doc.text):
+                self.snippets.append(EvidenceSnippet(doc.id, doc.title, sent, 0.0))
+        self._tf: list[Counter[str]] = []
+        self._df: Counter[str] = Counter()
+        total_len = 0
+        for i, sn in enumerate(self.snippets):
+            toks = tokenize(sn.title + " " + sn.text)
+            self._tf.append(Counter(toks))
+            total_len += len(toks)
+            for t in set(toks):
+                self._df[t] += 1
+        n = max(1, len(self.snippets))
+        self._avgdl = total_len / n
+        self._n = n
+
+    def select(
+        self,
+        query: str,
+        budget_tokens: int,
+        *,
+        allowed_docs: set[str] | None = None,
+        max_sentences: int = 3,
+    ) -> list[EvidenceSnippet]:
+        """Score sentences and greedily pack the best ones under a token budget."""
+        q = tokenize(query)
+        scored: list[tuple[float, str, str, int]] = []
+        for i, sn in enumerate(self.snippets):
+            if allowed_docs is not None and sn.doc_id not in allowed_docs:
+                continue
+            toks = tokenize(sn.title + " " + sn.text)
+            dl = max(1, len(toks))
+            score = 0.0
+            for term in q:
+                f = self._tf[i].get(term, 0)
+                if f == 0:
+                    continue
+                df = self._df.get(term, 0)
+                idf = math.log(1.0 + (self._n - df + 0.5) / (df + 0.5))
+                score += idf * (f * (self.k1 + 1)) / (
+                    f + self.k1 * (1 - self.b + self.b * dl / self._avgdl)
+                )
+            if score > 0:
+                scored.append((score, sn.doc_id, sn.text, sn.tokens))
+        scored.sort(key=lambda x: (-x[0], x[1], x[2]))
+        chosen: list[EvidenceSnippet] = []
+        spent = 0
+        for score, doc_id, text, cost in scored:
+            if len(chosen) >= max_sentences:
+                break
+            if spent + cost <= budget_tokens:
+                chosen.append(EvidenceSnippet(doc_id, "", text, score))
+                spent += cost
+        return chosen
+
+
 class SkillSelector:
     """Trigger-based skill routing with explicit token budget and causal masking."""
 

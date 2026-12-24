@@ -3,15 +3,15 @@
     "n": 55,
     "methods": {
       "exo": {
-        "accuracy": 0.8,
-        "mean_tokens": 271.11
+        "accuracy": 0.8364,
+        "mean_tokens": 263.33
       },
       "direct_weak": {
-        "accuracy": 0.2909,
+        "accuracy": 0.3091,
         "mean_tokens": 136.15
       },
       "direct_strong": {
-        "accuracy": 0.7455,
+        "accuracy": 0.9091,
         "mean_tokens": 322.15
       }
     }
@@ -24,7 +24,7 @@
         "mean_tokens": 314.6
       },
       "direct_weak": {
-        "accuracy": 0.6,
+        "accuracy": 0.4,
         "mean_tokens": 140.0
       },
       "direct_strong": {

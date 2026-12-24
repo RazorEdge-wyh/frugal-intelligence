@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress router budgeted-router abundance compress formats preflight phase real-smoke figures
 
 PYTHON ?= python
 export PYTHONPATH := src:$(PYTHONPATH)
@@ -37,6 +37,28 @@ audit: oracle strong-audit
 
 world-stress:
 	$(PYTHON) experiments/world_model_stress.py
+
+router:
+	$(PYTHON) experiments/train_router.py
+	$(PYTHON) experiments/eval_learned_router.py
+
+budgeted-router:
+	$(PYTHON) experiments/train_budgeted_router.py
+
+abundance:
+	$(PYTHON) experiments/scaffold_abundance.py
+
+compress:
+	$(PYTHON) experiments/evidence_compression.py
+
+formats:
+	$(PYTHON) experiments/format_ablation.py
+
+preflight:
+	$(PYTHON) experiments/preflight_validation.py
+
+phase:
+	$(PYTHON) experiments/feasibility_phase.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

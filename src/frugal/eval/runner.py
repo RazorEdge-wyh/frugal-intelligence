@@ -19,7 +19,15 @@ from ..accounting import TokenLedger
 from ..methods import METHODS, Environment, Method, MethodContext, PublicTask
 from ..providers.base import ModelProfile, ModelProvider
 from ..providers.simulated import SimulatedProvider
-from ..resources import BM25Retriever, Document, PlanCache, Skill, SkillSelector, ToolRegistry
+from ..resources import (
+    BM25Retriever,
+    Document,
+    EvidenceCompressor,
+    PlanCache,
+    Skill,
+    SkillSelector,
+    ToolRegistry,
+)
 from ..types import EvalResult, Price, Task
 
 
@@ -137,8 +145,11 @@ class ExperimentRunner:
         self.cfg = config or ExperimentConfig()
         self.corpus = scale_corpus(corpus, self.cfg.corpus_scale)
         self.skills = skills
+        # Same seed for both tiers: the shared `common` noise stream induces
+        # the configured copula_rho error correlation, while idiosyncratic
+        # streams remain distinct via model_id.
         self.weak = self.cfg.weak_provider or SimulatedProvider(self.cfg.weak_profile, seed=self.cfg.seed)
-        self.strong = self.cfg.strong_provider or SimulatedProvider(self.cfg.strong_profile, seed=self.cfg.seed + 1)
+        self.strong = self.cfg.strong_provider or SimulatedProvider(self.cfg.strong_profile, seed=self.cfg.seed)
         self.tools = ToolRegistry()
         self.cache = PlanCache()
         self._strong_label = self.strong.model_id.lower()
@@ -163,23 +174,25 @@ class ExperimentRunner:
                 expanded.append((t.id if rep == 0 else f"{t.id}__r{rep}", t))
 
         retriever = BM25Retriever(self.corpus)
+        compressor = EvidenceCompressor(self.corpus)
         selector = SkillSelector(self.skills)
         # Per-method cache: prevents cross-method plan contamination while
         # still allowing amortisation across repeated traffic within a method.
         cache = PlanCache()
+        # One persistent environment per method run: spent_tokens/solved_tasks
+        # must accumulate across tasks so within_mean_budget() is a genuine
+        # batch-level governor rather than a single-task cap.
+        env = Environment(seed=self.cfg.seed)
         for task_id, task in expanded:
             ledger = TokenLedger(price=self.weak.price, output_weight=self.cfg.output_weight)
-            env = Environment(
-                latent_task=task,
-                relevant_docs=set(task.support_docs) | (
-                    {
-                        f"{d}__s{k}"
-                        for d in task.support_docs
-                        for k in range(1, self.cfg.corpus_scale + 1)
-                    }
-                    if self.cfg.corpus_scale > 1 else set()
-                ),
-                seed=self.cfg.seed,
+            env.latent_task = task
+            env.relevant_docs = set(task.support_docs) | (
+                {
+                    f"{d}__s{k}"
+                    for d in task.support_docs
+                    for k in range(1, self.cfg.corpus_scale + 1)
+                }
+                if self.cfg.corpus_scale > 1 else set()
             )
             public = PublicTask(id=task_id, prompt=task.prompt)
             ctx = MethodContext(
@@ -193,6 +206,7 @@ class ExperimentRunner:
                 cache=cache,
                 env=env,
                 params=extra,
+                compressor=compressor,
             )
             answer = method.solve(ctx)
             env.spent_tokens += ledger.strict_tokens

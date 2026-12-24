@@ -2,63 +2,43 @@
   "top_by_objective": [
     {
       "params": {
-        "escalate_threshold": 0.25,
+        "escalate_threshold": 0.35,
         "verify_threshold": 0.45,
-        "verification": true,
-        "escalation": true,
-        "target_mean_budget": 240,
-        "top_k": 2,
-        "frontier_threshold": 0.5,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": true,
-        "escalation": true,
-        "target_mean_budget": 240,
-        "top_k": 2,
-        "frontier_threshold": 0.7,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": true,
+        "verification": false,
         "escalation": true,
         "target_mean_budget": 240,
         "top_k": 2,
         "frontier_threshold": 0.99,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 235.35,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2795040563294045,
+      "escape_rate": 0.016666666666666666,
+      "objective": 0.27950405632940445
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.99,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 235.35,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2795040563294045,
+      "escape_rate": 0.016666666666666666,
+      "objective": 0.27950405632940445
     },
     {
       "params": {
@@ -71,14 +51,14 @@
         "frontier_threshold": 0.5,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
     },
     {
       "params": {
@@ -91,14 +71,174 @@
         "frontier_threshold": 0.7,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.25,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.5,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.25,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.7,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.45,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.5,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.45,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.7,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.5,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.7,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 238.93333333333334,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.2685341088831062,
+      "escape_rate": 0.05,
+      "objective": 0.26853410888310614
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.45,
+        "verification": true,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.99,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 239.98333333333332,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.26531965916628397,
+      "escape_rate": 0.016666666666666666,
+      "objective": 0.26531965916628386
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.6,
+        "verification": true,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.99,
+        "bundle_budget": 200
+      },
+      "acc": 0.7,
+      "tokens": 239.98333333333332,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.050000000000000044,
+      "saving": 0.26531965916628397,
+      "escape_rate": 0.016666666666666666,
+      "objective": 0.26531965916628386
     },
     {
       "params": {
@@ -111,154 +251,74 @@
         "frontier_threshold": 0.99,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.6833333333333333,
+      "tokens": 229.66666666666666,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
+      "gap": 0.06666666666666665,
+      "saving": 0.29690290320934737,
       "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "objective": 0.2635695698760141
+    },
+    {
+      "params": {
+        "escalate_threshold": 0.25,
+        "verify_threshold": 0.6,
+        "verification": false,
+        "escalation": true,
+        "target_mean_budget": 240,
+        "top_k": 2,
+        "frontier_threshold": 0.99,
+        "bundle_budget": 200
+      },
+      "acc": 0.6833333333333333,
+      "tokens": 229.66666666666666,
+      "strong_acc": 0.75,
+      "strong_tokens": 326.65,
+      "gap": 0.06666666666666665,
+      "saving": 0.29690290320934737,
+      "escape_rate": 0.0,
+      "objective": 0.2635695698760141
     },
     {
       "params": {
         "escalate_threshold": 0.25,
         "verify_threshold": 0.45,
-        "verification": false,
+        "verification": true,
         "escalation": true,
-        "target_mean_budget": 280,
+        "target_mean_budget": 240,
         "top_k": 2,
         "frontier_threshold": 0.5,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     },
     {
       "params": {
         "escalate_threshold": 0.25,
         "verify_threshold": 0.45,
-        "verification": false,
+        "verification": true,
         "escalation": true,
-        "target_mean_budget": 280,
+        "target_mean_budget": 240,
         "top_k": 2,
         "frontier_threshold": 0.7,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 280,
-        "top_k": 2,
-        "frontier_threshold": 0.99,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 320,
-        "top_k": 2,
-        "frontier_threshold": 0.5,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 320,
-        "top_k": 2,
-        "frontier_threshold": 0.7,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 320,
-        "top_k": 2,
-        "frontier_threshold": 0.99,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.45,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 360,
-        "top_k": 2,
-        "frontier_threshold": 0.99,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     },
     {
       "params": {
@@ -271,14 +331,14 @@
         "frontier_threshold": 0.5,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     },
     {
       "params": {
@@ -291,134 +351,74 @@
         "frontier_threshold": 0.7,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     },
     {
       "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.6,
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.45,
         "verification": true,
-        "escalation": true,
-        "target_mean_budget": 240,
-        "top_k": 2,
-        "frontier_threshold": 0.99,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.6,
-        "verification": false,
         "escalation": true,
         "target_mean_budget": 240,
         "top_k": 2,
         "frontier_threshold": 0.5,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     },
     {
       "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.6,
-        "verification": false,
+        "escalate_threshold": 0.35,
+        "verify_threshold": 0.45,
+        "verification": true,
         "escalation": true,
         "target_mean_budget": 240,
         "top_k": 2,
         "frontier_threshold": 0.7,
         "bundle_budget": 200
       },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
+      "acc": 0.7,
+      "tokens": 242.83333333333334,
+      "strong_acc": 0.75,
       "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.6,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 240,
-        "top_k": 2,
-        "frontier_threshold": 0.99,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
-    },
-    {
-      "params": {
-        "escalate_threshold": 0.25,
-        "verify_threshold": 0.6,
-        "verification": false,
-        "escalation": true,
-        "target_mean_budget": 280,
-        "top_k": 2,
-        "frontier_threshold": 0.5,
-        "bundle_budget": 200
-      },
-      "acc": 0.75,
-      "tokens": 231.95,
-      "strong_acc": 0.7833333333333333,
-      "strong_tokens": 326.65,
-      "gap": 0.033333333333333326,
-      "saving": 0.2899127506505434,
-      "escape_rate": 0.0,
-      "objective": 0.2899127506505434
+      "gap": 0.050000000000000044,
+      "saving": 0.2565947242206234,
+      "escape_rate": 0.05,
+      "objective": 0.25659472422062335
     }
   ],
   "parity_selected": {
     "params": {
       "escalate_threshold": 0.25,
       "verify_threshold": 0.45,
-      "verification": true,
+      "verification": false,
       "escalation": true,
-      "target_mean_budget": 360,
+      "target_mean_budget": 280,
       "top_k": 2,
       "frontier_threshold": 0.5,
       "bundle_budget": 200
     },
-    "acc": 0.8166666666666667,
-    "tokens": 263.6666666666667,
-    "strong_acc": 0.7833333333333333,
+    "acc": 0.7333333333333333,
+    "tokens": 260.3,
+    "strong_acc": 0.75,
     "strong_tokens": 326.65,
-    "gap": -0.033333333333333326,
-    "saving": 0.19281595999795897,
-    "escape_rate": 0.16666666666666666,
-    "objective": 0.19281595999795897
+    "gap": 0.01666666666666672,
+    "saving": 0.20312260829634157,
+    "escape_rate": 0.15,
+    "objective": 0.20312260829634157
   }
 }

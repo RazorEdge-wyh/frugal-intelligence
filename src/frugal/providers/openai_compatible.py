@@ -130,8 +130,14 @@ class OpenAICompatibleProvider(ModelProvider):
                     return json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
-                if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < self.max_retries:
-                    time.sleep(1.5 * (attempt + 1))
+                # 402 with FREE_LIMIT is used by some anonymous endpoints for
+                # rate limiting, not billing; honour Retry-after-Ns when present.
+                retryable = exc.code in (402, 429, 500, 502, 503, 504)
+                if retryable and attempt + 1 < self.max_retries:
+                    import re
+                    m = re.search(r"Retry after\s+([0-9.]+)\s*s", body, re.IGNORECASE)
+                    wait = max(float(m.group(1)) + 2.0 if m else 0.0, 2.0 * (attempt + 1))
+                    time.sleep(min(wait, 90.0))
                     last_error = exc
                     continue
                 raise RuntimeError(f"HTTP {exc.code} from {url}: {body[:400]}") from exc

@@ -170,30 +170,40 @@ evaluated once on `test`.
 ## 6. What Is Proven vs. What Remains Open
 
 **Established by this repository (mechanistic simulation, after Gaussian-copula
-calibration and 8 adversarial attacks):**
-* On the high-externalisability stratum (n=55): EXO `0.800 @ 271t` vs frontier
-  `0.746 @ 322t` (+5.4pp, −15.8% tokens, main seed, held-out test).
-* Under **equal external equipment** (`strong + full EXO bundle` vs `weak + EXO`):
-  identical accuracy `0.817` at `412.6t` vs `274.7t` (−33% tokens). This is the
-  cleanest demonstration that the external bundle, not the parameter count,
-  determines accuracy on this distribution, while the weak executor pays fewer
-  tokens.
-* Across 5 seeds: EXO saves `16.6%` tokens with quality gap `+6.0pp ± 7.6pp`;
-  **5/5 seeds** below the frontier token budget. Across 15 seeds (adversarial
-  A1), token saving is `16.9%` mean, but only 7/15 seeds meet ≤5pp parity —
-  the accuracy claim is **seed-sensitive** and is reported as such.
-* EXO captures `71.7%` of the exact-knapsack oracle's attainable accuracy gain
-  at matched budget (`results/oracle_ceiling.json`).
-* Negative results are reproducible: unselective cascade (+53% tokens),
-  naive sentence-split corpus scaling (−5pp accuracy), low gains from plan
-  caching, and a concision-optimised frontier that beats EXO on tokens.
+calibration, shared-noise bug fix, true mean-budget governor, and 8 adversarial
+attacks):**
+* `EXO` raises weak accuracy by >30pp while saving **17.3%** tokens relative to
+  `direct_strong` (`0.850 @ 267.6t` vs `0.917 @ 323.7t`, main seed). This is the
+  surviving weak-version of the claim.
+* **The strong version of the claim is falsified.** Main-seed quality gap is
+  +6.7pp (>5pp); over 15 seeds it is **+5.78pp ± 5.27pp** with 10/15 meeting
+  both constraints. Against a fair frontier equipped with the same prompt
+  contract and brevity (`strong + protocol + concision`, no capability
+  inflation), `EXO` loses on **both** axes: 0.8089 @ 267.6t vs **0.8800 @
+  248.7t** over 15 seeds (0/15 accuracy wins).
+* In expectation (latent success probabilities), `EXO` achieves `0.7862` vs
+  frontier `0.8512`, while the exact knapsack oracle reaches `0.8107` at
+  matched budget: prompt-only `EXO` captures **41.5%** of attainable oracle
+  gain (`results/oracle_ceiling.json`).
+* **The strict inequality is controller-limited, not structurally impossible.**
+  The 42-cell feasibility phase diagram shows the oracle is feasible in
+  **38/42** worlds while prompt-only `EXO` is feasible in **20/42**
+  (`results/feasibility_phase.json`). A dev-trained Theorem-8 density router
+  satisfies the inequality in expectation against the unoptimised frontier
+  (`0.8374 @ 266.4t` vs `0.8512 @ 276.0t`, `results/budgeted_router.json`).
+* Reproducible negative results: unselective cascade (+53% tokens), naive
+  sentence-split corpus scaling (−1.7pp accuracy), low gains from plan
+  caching, overhead tax from Best-of-N and verbose CoT, and a pre-flight
+  error-correlation criterion that predicts parity at only 42.9% accuracy.
 
 **Not yet established (requires real-model runs):**
-* Whether a specific pair of real models (e.g. Qwen2.5-3B vs Qwen2.5-72B,
-  gpt-4o-mini vs gpt-4o) satisfies the same feasibility inequalities on a
-  real-world benchmark. Use `experiments/run_real_models.py` with API keys
-  to obtain that evidence. The mechanistic simulator is a hypothesis and
-  accounting laboratory, **not** empirical evidence about named LLMs.
+* Whether any specific pair of real models satisfies these feasibility
+  inequalities on a real-world benchmark. Use `experiments/run_real_models.py`
+  with API keys. The mechanistic simulator is a hypothesis and accounting
+  laboratory, **not** empirical evidence about named LLMs.
+* Real-model parsing fidelity of compact vs prose vs XML encodings, and
+  coherence loss from sentence-level evidence compression on coreference-heavy
+  documents.
 
 ---
 
@@ -263,3 +273,43 @@ the *difference* in expected success between tiers, not just weak confidence.
 This is precisely what preference-trained routers such as RouteLLM learn;
 `experiments/oracle_ceiling.py` quantifies the gap between the oracle
 $\rho$-ranked policy and our prompt-only EXO controller.
+
+---
+
+## 9. Representation Economics & Controller-Limited Feasibility
+
+Theorem 8 treats $t_H$ and $t_L$ as fixed. In practice **both** are functions of
+the external representation format $f$ and the evidence compression policy $c$:
+
+$$
+\rho(x;f,c)=\frac{p_H(x)-p_L(x;\alpha_f c)}{t_H(x;f)-t_L(x;f,c)},
+$$
+
+where $\alpha_f\in(0,1]$ is the *parsing retention* of format $f$: the fraction
+of injected information the model actually uses. Two regimes follow:
+
+* **Cost-only regime (simulator).** At $\alpha_f=1$ all six semantically
+  equivalent encodings (compact, prose, markdown, YAML, JSON, XML) yield the
+  same accuracy, so format choice is a pure price tax: XML costs **1.80×**
+  compact for identical payload (`results/format_ablation.json`).
+* **Parsing-limited regime (real models).** If $\alpha_{\text{compact}}<
+  \alpha_{\text{prose}}$, the cheaper syntax must still satisfy both
+  feasibility inequalities; the break-even retention is a measurable quantity,
+  not an assumption. `experiments/format_ablation.py` provides the sensitivity
+  curve; `run_real_models.py --format <name>` collects the empirical values.
+
+**Evidence compression** attacks $t_L$ directly by injecting only the
+highest-scoring evidence *sentences* instead of whole documents. Its validity
+condition is **semantic atomicity**: if the gold fact is self-contained,
+compression is information-preserving (gold-sentence recall 1.00 at 85t,
+injected tokens 0.64×, identical accuracy across 5 seeds in
+`results/evidence_compression.json`); if evidence requires cross-sentence
+coreference, $\alpha_c<1$ and the gain must be re-measured.
+
+**Controller-limited feasibility.** Comparing prompt-only EXO (20/42 feasible
+cells), a dev-trained Theorem-8 density router (feasible in expectation against
+the unoptimised frontier) and the exact knapsack oracle (38/42 cells) shows
+that the price of not knowing $p_H-p_L$ and $\Delta t$ per query is larger than
+the price of the external scaffolds themselves. Future gains therefore come
+primarily from **better online estimation of $\rho(x)$**, not from adding more
+external structure.

@@ -89,6 +89,51 @@
 
 ---
 
+## 01:15 – 01:16 | Learned router, overhead tax, Makefile completion
+- **Action**: Completed Makefile `router`/`abundance` targets; ran `frugal doctor` + 18 unit tests (all pass) after adding `features.py` and `learned_router.py`.
+- **Evidence**: `results/learned_router.json` (main seed 0.833@279.5t, but 5-seed unstable) and `results/scaffold_abundance.json` (retrieval/skill saturation; Best-of-N n=2 breaks budget; 16 external-CoT steps add 0pp for +195t).
+- **Behavior recorded**: no test-set tuning; dev-only threshold selection; negative multi-seed result reported honestly.
+
+## 01:16 – 01:17 | Evidence compression (answering "tokens are the binding constraint")
+- **Action**: Implemented `EvidenceCompressor` (sentence-level BM25 over public data), `EXOCompressed`, `src/frugal/formats.py`, and `experiments/evidence_compression.py`.
+- **Evidence**: gold-sentence recall 1.00 at 85t vs full-doc top-2 recall 1.00; injected tokens 99.1→63.4 (0.64×); identical accuracy 0.850 across 5 seeds, saving 35.8t.
+- **Meta-critique**: simulator grants knowledge boost from doc-level `last_retrieved`, so a gold-sentence recall audit was added to verify compression actually delivers the answer-bearing sentence. Corpus atomicity (`anaphoric_sentence_fraction=0.0`) recorded as construct validity limit.
+- **Bug caught**: `near_parity` sign convention was inverted in the new scripts (`acc - s_acc <= 0.05` instead of `s_acc - acc <= 0.05`), which would have marked arbitrarily bad accuracy as "parity". Fixed in both `evidence_compression.py` and `format_ablation.py`; both re-run.
+
+## 01:17 – 01:18 | External representation format ablation ("任意格式的区别")
+- **Action**: Built 6 semantically identical encodings (`compact`, `prose`, `markdown`, `yaml`, `json`, `xml`) of a fixed contract + evidence payload; hooked `format` into EXO.
+- **Evidence**: identical payload costs 66t / 79t / 86t / 93t / 102t / 119t — XML is 1.80× compact. In EXO: compact 223.8t vs XML 270.8t at identical accuracy.
+- **Meta-critique**: simulator is cost-only for format; added `boost_scale` sensitivity sweep as a *break-even retention* analysis, explicitly **not** claiming real parsing fidelity. Real-model `--format` flag added to `run_real_models.py`.
+
+## 01:18 – 01:20 | Meta-audit of our own pre-flight criteria → **CRITICAL SHARED-NOISE BUG**
+- **Action**: Wrote `experiments/preflight_validation.py` to test whether the 3 pre-flight checks from `WORLD_MODEL_STRESS.md` actually predict outcomes across 21 worlds (dev → test).
+- **Discovery**: measured binary error correlation ρ was ≈0 or negative in every world and did not track `copula_rho` at all. Diagnosis: `_rng()` hashed `model_id` into the `common` stream AND `ExperimentRunner` used `seed+1` for the strong tier → **weak and strong never shared the latent noise; `copula_rho` was a no-op**.
+- **Fix**: `_rng(..., shared=True)` strips `model_id` from the `common` stream; both tiers share `cfg.seed`; all experiment scripts updated; added `tests/test_calibration_and_correlation.py` locking both marginal calibration and real correlation.
+- **Impact**: full re-run of every experiment. Main seed `direct_strong` jumped 0.767→0.917 and the headline `EXO` parity claim collapsed. This is the second load-bearing simulator bug (after weighted-uniform calibration) and the most consequential one.
+
+## 01:20 – 01:21 | Questioning the new negative result: A5, A7, oracle, mean-budget governor
+- **A7 meta-fix**: earlier version divided EXO's single-seed *realized* accuracy by the oracle's *expected* accuracy → impossible 146% capture. Fixed to expected-to-expected: **41.5%** of oracle gain.
+- **A5 meta-audit #1**: strong+concision beat EXO on main seed; 15-seed replication showed `strong + protocol + concision` 0.8822@248.7t vs EXO 0.8133@269.7t (**0/15** EXO wins).
+- **A5 meta-audit #2**: discovered the "protocol" variant was inflating latent capabilities (+0.22 format, +0.14 planning, +0.05 reasoning) — capability cheating, not a prompt intervention. Removed. Also removed a double-counting of concision. Final fair baseline over 15 seeds: **0.8800 @ 248.7t** vs EXO **0.8089 @ 267.6t** (0/15 wins). The naive headline claim is **structurally falsified** against an equally optimised frontier.
+- **Third load-bearing bug**: `ExperimentRunner` created a fresh `Environment` per task, so `within_mean_budget()` never accumulated `spent_tokens`/`solved_tasks` and degenerated into a per-task cap. Fixed to a persistent per-method environment; full re-run again.
+- **Oracle ceiling vs feasibility**: `experiments/feasibility_phase.py` maps 42 cells over (frontier capability gap, frontier verbosity): prompt-only EXO feasible **20/42**, exact knapsack oracle feasible **38/42**. Conclusion: **controller-limited, not scaffolding-limited**.
+
+## 01:21 – 01:22 | Theorem-8 density router & budget-risk calibration
+- **Action**: Extended `LearnedRouter` with per-task cost prediction (`cost_weights`), concise escalation (`strong_concision`), and an optional mean-governor flag; added `BudgetedRouter`; wrote `experiments/train_budgeted_router.py` (dev-only dual ridge, threshold under dev-only SEM budget-risk margin).
+- **Meta-audit chain (4 bugs/assumptions caught in this single line)**:
+  1. First evaluation passed router weights to `exo_compressed` (wrong class) → 0% escalation; fixed by registering `budgeted_router`.
+  2. Sequential mean-budget governor made escalation order-dependent and blocked 35% of desired escalations; disabled for the dev-calibrated threshold.
+  3. Escalated calls used default frontier verbosity while dev budget assumed concision; added `strong_concision` meta knob.
+  4. Interleaved 3-fold margin (42.8t) was too conservative due to small-fold noise; replaced with 1.5×SEM of dev weak-path tokens (13.9t).
+- **Result (`results/budgeted_router.json`)**: dev-only selected router achieves on held-out test expected accuracy **0.8374** vs frontier **0.8512** (gap +1.38pp ≤ 5pp) at **266.4t** vs concise frontier **276.0t** (−3.5%). Main-seed realized 0.9167@266.4t; 15-seed mean 0.8478 (still below protocol-optimised frontier 0.8800 — reported honestly). Post-hoc threshold sensitivity reported as diagnostic only.
+
+## 01:22 – 01:23 | Real API pilot failure, backoff fix, docs reconciliation
+- **Action**: Background 20-task real pilot (`esyJpx`) failed with HTTP 402 `FREE_LIMIT` after 13 min (no usable partial results). Added `Retry-after` backoff on HTTP 402/429 in `OpenAICompatibleProvider`; launched a controlled 4-task prose vs compact+compressed real-API pilot (`rBagEQ`).
+- **Documentation**: Rewrote `README.md`, `docs/THEORY.md`, `docs/EXPERIMENTS.md`, `docs/LIMITS.md`, `docs/ADVERSARIAL_AUDIT.md`, `docs/WORLD_MODEL_STRESS.md` to the corrected science (5/8 attacks survive, 3 damage; 20/21 budget + 9/21 parity; headroom pre-flight 95.2% vs rho 42.9%; 20/42 EXO vs 38/42 oracle feasibility). Updated `tests/test_experiments.py` to lock the surviving weaker invariant instead of the falsified 5pp parity claim. Regenerated all figures and all JSON results.
+- **Verification**: 20/20 unit tests pass; `frugal doctor` OK (13 methods, accounting and information boundary clean).
+
+---
+
 ## Log continuation rule
 Append a new timestamped entry for every substantive experiment, falsification,
 revision, or verification until the 05:00 termination condition.

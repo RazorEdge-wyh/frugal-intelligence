@@ -1,0 +1,1158 @@
+{
+  "claim": "Encoding format is a measurable token tax at fixed semantic content; cheaper syntax trades off against parsing robustness.",
+  "costs": {
+    "prose": {
+      "contract_chars": 98,
+      "contract_tokens": 28,
+      "evidence_chars": 182,
+      "evidence_tokens": 51,
+      "total_tokens": 79,
+      "overhead_vs_cheapest_tokens": 13,
+      "overhead_ratio": 1.197
+    },
+    "markdown": {
+      "contract_chars": 116,
+      "contract_tokens": 33,
+      "evidence_chars": 188,
+      "evidence_tokens": 53,
+      "total_tokens": 86,
+      "overhead_vs_cheapest_tokens": 20,
+      "overhead_ratio": 1.303
+    },
+    "xml": {
+      "contract_chars": 144,
+      "contract_tokens": 40,
+      "evidence_chars": 282,
+      "evidence_tokens": 79,
+      "total_tokens": 119,
+      "overhead_vs_cheapest_tokens": 53,
+      "overhead_ratio": 1.803
+    },
+    "json": {
+      "contract_chars": 120,
+      "contract_tokens": 34,
+      "evidence_chars": 242,
+      "evidence_tokens": 68,
+      "total_tokens": 102,
+      "overhead_vs_cheapest_tokens": 36,
+      "overhead_ratio": 1.5455
+    },
+    "yaml": {
+      "contract_chars": 111,
+      "contract_tokens": 31,
+      "evidence_chars": 222,
+      "evidence_tokens": 62,
+      "total_tokens": 93,
+      "overhead_vs_cheapest_tokens": 27,
+      "overhead_ratio": 1.4091
+    },
+    "compact": {
+      "contract_chars": 61,
+      "contract_tokens": 17,
+      "evidence_chars": 176,
+      "evidence_tokens": 49,
+      "total_tokens": 66,
+      "overhead_vs_cheapest_tokens": 0,
+      "overhead_ratio": 1.0
+    }
+  },
+  "main_seed": {
+    "prose": {
+      "accuracy": 0.85,
+      "tokens": 234.9,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.7257,
+      "under_budget": true,
+      "near_parity": false
+    },
+    "markdown": {
+      "accuracy": 0.85,
+      "tokens": 240.9,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.7443,
+      "under_budget": true,
+      "near_parity": false
+    },
+    "xml": {
+      "accuracy": 0.85,
+      "tokens": 270.75,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.8365,
+      "under_budget": true,
+      "near_parity": false
+    },
+    "json": {
+      "accuracy": 0.85,
+      "tokens": 255.03,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.788,
+      "under_budget": true,
+      "near_parity": false
+    },
+    "yaml": {
+      "accuracy": 0.85,
+      "tokens": 247.8,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.7656,
+      "under_budget": true,
+      "near_parity": false
+    },
+    "compact": {
+      "accuracy": 0.85,
+      "tokens": 223.75,
+      "strong_accuracy": 0.9167,
+      "strong_tokens": 323.67,
+      "gap": 0.0667,
+      "token_ratio": 0.6913,
+      "under_budget": true,
+      "near_parity": false
+    }
+  },
+  "multiseed": {
+    "prose": [
+      {
+        "accuracy": 0.85,
+        "tokens": 234.9,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.7257,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 234.9,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7257,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 234.9,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.7257,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 234.9,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.7257,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 234.9,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7257,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ],
+    "markdown": [
+      {
+        "accuracy": 0.85,
+        "tokens": 240.9,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.7443,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 240.9,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7443,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 240.9,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.7443,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 240.9,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.7443,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 240.9,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7443,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ],
+    "xml": [
+      {
+        "accuracy": 0.85,
+        "tokens": 270.75,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.8365,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 270.75,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.8365,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 270.75,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.8365,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 270.75,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.8365,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 270.75,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.8365,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ],
+    "json": [
+      {
+        "accuracy": 0.85,
+        "tokens": 255.03,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.788,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 255.03,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.788,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 255.03,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.788,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 255.03,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.788,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 255.03,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.788,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ],
+    "yaml": [
+      {
+        "accuracy": 0.85,
+        "tokens": 247.8,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.7656,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 247.8,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7656,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 247.8,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.7656,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 247.8,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.7656,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 247.8,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.7656,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ],
+    "compact": [
+      {
+        "accuracy": 0.85,
+        "tokens": 223.75,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.0667,
+        "token_ratio": 0.6913,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 223.75,
+        "strong_accuracy": 0.8833,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.6913,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7833,
+        "tokens": 223.75,
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.67,
+        "gap": 0.1333,
+        "token_ratio": 0.6913,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.7667,
+        "tokens": 223.75,
+        "strong_accuracy": 0.95,
+        "strong_tokens": 323.67,
+        "gap": 0.1833,
+        "token_ratio": 0.6913,
+        "under_budget": true,
+        "near_parity": false
+      },
+      {
+        "accuracy": 0.75,
+        "tokens": 223.75,
+        "strong_accuracy": 0.8667,
+        "strong_tokens": 323.67,
+        "gap": 0.1167,
+        "token_ratio": 0.6913,
+        "under_budget": true,
+        "near_parity": false
+      }
+    ]
+  },
+  "parsing_sensitivity": {
+    "prose": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.5667,
+          "gap": 0.35,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.5,
+          "gap": 0.4167,
+          "near_parity": false
+        }
+      ]
+    },
+    "markdown": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.5667,
+          "gap": 0.35,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.5,
+          "gap": 0.4167,
+          "near_parity": false
+        }
+      ]
+    },
+    "xml": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.4833,
+          "gap": 0.4333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.45,
+          "gap": 0.4667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.4167,
+          "gap": 0.5,
+          "near_parity": false
+        }
+      ]
+    },
+    "json": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.5667,
+          "gap": 0.35,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.5333,
+          "gap": 0.3833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.5,
+          "gap": 0.4167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.4833,
+          "gap": 0.4333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.45,
+          "gap": 0.4667,
+          "near_parity": false
+        }
+      ]
+    },
+    "yaml": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.5667,
+          "gap": 0.35,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.4667,
+          "gap": 0.45,
+          "near_parity": false
+        }
+      ]
+    },
+    "compact": {
+      "critical_alpha": null,
+      "max_tolerated_parsing_loss": null,
+      "curve": [
+        {
+          "alpha": 1.0,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.95,
+          "accuracy": 0.85,
+          "gap": 0.0667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.9,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.85,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.8,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.75,
+          "accuracy": 0.8333,
+          "gap": 0.0833,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.7,
+          "accuracy": 0.8167,
+          "gap": 0.1,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.65,
+          "accuracy": 0.8,
+          "gap": 0.1167,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.6,
+          "accuracy": 0.75,
+          "gap": 0.1667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.55,
+          "accuracy": 0.7167,
+          "gap": 0.2,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.5,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.45,
+          "accuracy": 0.6833,
+          "gap": 0.2333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.4,
+          "accuracy": 0.6667,
+          "gap": 0.25,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.35,
+          "accuracy": 0.5833,
+          "gap": 0.3333,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.3,
+          "accuracy": 0.5667,
+          "gap": 0.35,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.25,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.2,
+          "accuracy": 0.5167,
+          "gap": 0.4,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.15,
+          "accuracy": 0.55,
+          "gap": 0.3667,
+          "near_parity": false
+        },
+        {
+          "alpha": 0.1,
+          "accuracy": 0.5,
+          "gap": 0.4167,
+          "near_parity": false
+        }
+      ]
+    }
+  },
+  "simulator_caveat": "At alpha=1.0 the simulator's accuracy is invariant to format by construction; only token cost is directly measured.  The critical_alpha sweep is a sensitivity analysis of the break-even condition, NOT empirical evidence about real LLM parsing fidelity.  Real-format accuracy requires experiments/run_real_models.py --format <name>."
+}

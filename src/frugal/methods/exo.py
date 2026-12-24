@@ -17,13 +17,11 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from ..resources import capability_deltas
+from ..formats import EvidenceBlock, render_contract, render_evidence
+from ..resources import EvidenceCompressor, capability_deltas
 from .base import Method, MethodContext, within_mean_budget
 
-CONTRACT = (
-    "Protocol: be concise; check units and signs; "
-    "end with 'Final Answer: <answer>'. Confidence: <0-1>."
-)
+CONTRACT = render_contract("prose")  # default format; kept for compatibility
 
 FACTUAL_CUES = (
     "what is", "which ", "who ", "when ", "where ", "according to", "capital",
@@ -82,6 +80,7 @@ class EXO(Method):
 
         target_mean = ctx.params.get("target_mean_budget")
         target_mean = float(target_mean) if target_mean is not None else None
+        fmt = str(ctx.params.get("format", "prose"))
 
         def affordable(reserve: int) -> bool:
             if target_mean is not None:
@@ -147,19 +146,46 @@ class EXO(Method):
 
         if "rag" in plan and affordable(80):
             hits = ctx.retriever.search(ctx.task.prompt, top_k=int(ctx.params.get("top_k", 2)))
-            kept = ctx.retriever.trim([d for d, _ in hits], min(bundle_budget, 190))
-            ctx.last_retrieved = [d.id for d in kept]
-            tok = sum(d.tokens for d in kept)
-            ctx.ledger.add(
-                "retrieval", tok, 0, stage="retrieval",
-                label=",".join(d.id for d in kept) or "empty",
-            )
-            if kept:
-                evidence = "\n".join(f"[{d.id}] {d.title}: {d.text}" for d in kept)
-                prompt = f"Evidence:\n{evidence}\n\nQuestion: {prompt}"
-                cov = min(1.0, len(kept) / 2.0)
-                boost["knowledge"] = 0.62 * cov
-                boost["multi_hop"] = 0.50 * cov
+            mode = str(ctx.params.get("evidence_mode", "full"))
+            if mode == "sentence" and ctx.compressor is not None:
+                allowed = {d.id for d, _ in hits}
+                snips = ctx.compressor.select(
+                    ctx.task.prompt,
+                    int(ctx.params.get("evidence_token_budget", 55)),
+                    allowed_docs=allowed,
+                    max_sentences=int(ctx.params.get("evidence_max_sentences", 3)),
+                )
+                doc_ids = sorted({s.doc_id for s in snips})
+                ctx.last_retrieved = doc_ids
+                tok = sum(s.tokens for s in snips)
+                ctx.ledger.add(
+                    "retrieval", tok, 0, stage="retrieval_compressed",
+                    label=",".join(doc_ids) or "empty",
+                )
+                if snips:
+                    evidence = render_evidence(
+                        [EvidenceBlock(s.doc_id, s.title, s.text) for s in snips], fmt
+                    )
+                    prompt = f"Evidence:\n{evidence}\n\nQuestion: {prompt}"
+                    cov = min(1.0, len(doc_ids) / 2.0)
+                    boost["knowledge"] = 0.62 * cov
+                    boost["multi_hop"] = 0.50 * cov
+            else:
+                kept = ctx.retriever.trim([d for d, _ in hits], min(bundle_budget, 190))
+                ctx.last_retrieved = [d.id for d in kept]
+                tok = sum(d.tokens for d in kept)
+                ctx.ledger.add(
+                    "retrieval", tok, 0, stage="retrieval",
+                    label=",".join(d.id for d in kept) or "empty",
+                )
+                if kept:
+                    evidence = render_evidence(
+                        [EvidenceBlock(d.id, d.title, d.text) for d in kept], fmt
+                    )
+                    prompt = f"Evidence:\n{evidence}\n\nQuestion: {prompt}"
+                    cov = min(1.0, len(kept) / 2.0)
+                    boost["knowledge"] = 0.62 * cov
+                    boost["multi_hop"] = 0.50 * cov
 
         if "skill" in plan and affordable(60):
             skills = ctx.skill_selector.select(ctx.task.prompt, min(140, bundle_budget), max_skills=3)
@@ -172,9 +198,14 @@ class EXO(Method):
             if skills:
                 prompt = "\n".join(s.instruction for s in skills) + "\n\n" + prompt
 
-        prompt = CONTRACT + "\n\n" + prompt
+        prompt = render_contract(fmt) + "\n\n" + prompt
 
         # ---- Stage 2: executor (weak by default; frontier in equal-scaffold control) ----
+        # ``boost_scale`` is a sensitivity knob for format-parsing loss; 1.0
+        # means the external payload is parsed perfectly.
+        scale = float(ctx.params.get("boost_scale", 1.0))
+        if scale != 1.0:
+            boost = {k: v * scale for k, v in boost.items()}
         resp = ctx.call_model(
             executor, prompt, stage="exo_weak", boost=boost, thinking_tokens=-40
         )
@@ -213,3 +244,13 @@ class EXO(Method):
             ans = self.final_line(strong.text)
 
         return ans
+
+
+class EXOCompressed(EXO):
+    """EXO with extractive sentence-level evidence compression."""
+
+    name = "exo_compressed"
+
+    def solve(self, ctx: MethodContext) -> str:
+        ctx.params = {**ctx.params, "evidence_mode": "sentence"}
+        return super().solve(ctx)

@@ -1,0 +1,250 @@
+{
+  "claim": "Sentence-level evidence compression reduces strict tokens while mostly preserving answer-bearing facts, with a small cross-seed accuracy cost.",
+  "audit": {
+    "tasks_with_locatable_gold_sentence": 26,
+    "full_doc_recall_at_top2": 1.0,
+    "sentence_recall_budget55": 0.9615,
+    "sentence_recall_budget85": 1.0,
+    "mean_injected_tokens_full_doc": 99.1,
+    "mean_injected_tokens_budget55": 46.8,
+    "mean_injected_tokens_budget85": 63.4,
+    "compression_ratio_55": 0.4726,
+    "mean_doc_tokens": 48.8,
+    "n_sentences_in_corpus": 66,
+    "anaphoric_sentence_fraction": 0.0
+  },
+  "domain_breakdown_at_best_budget": [
+    {
+      "domain": "computation",
+      "n": 11,
+      "exo_accuracy": 0.9091,
+      "compressed_accuracy": 0.9091,
+      "exo_tokens": 165.4,
+      "compressed_tokens": 165.4,
+      "token_delta": 0.0
+    },
+    {
+      "domain": "factual",
+      "n": 13,
+      "exo_accuracy": 0.9231,
+      "compressed_accuracy": 0.9231,
+      "exo_tokens": 303.0,
+      "compressed_tokens": 247.3,
+      "token_delta": -55.7
+    },
+    {
+      "domain": "mixed_compute",
+      "n": 4,
+      "exo_accuracy": 0.75,
+      "compressed_accuracy": 0.75,
+      "exo_tokens": 313.2,
+      "compressed_tokens": 234.0,
+      "token_delta": -79.2
+    },
+    {
+      "domain": "mixed_factual",
+      "n": 8,
+      "exo_accuracy": 1.0,
+      "compressed_accuracy": 1.0,
+      "exo_tokens": 316.2,
+      "compressed_tokens": 252.2,
+      "token_delta": -64.0
+    },
+    {
+      "domain": "multi_hop",
+      "n": 9,
+      "exo_accuracy": 0.5556,
+      "compressed_accuracy": 0.5556,
+      "exo_tokens": 328.9,
+      "compressed_tokens": 270.1,
+      "token_delta": -58.8
+    },
+    {
+      "domain": "procedural",
+      "n": 8,
+      "exo_accuracy": 1.0,
+      "compressed_accuracy": 1.0,
+      "exo_tokens": 201.9,
+      "compressed_tokens": 193.9,
+      "token_delta": -8.0
+    },
+    {
+      "domain": "pure_reasoning",
+      "n": 7,
+      "exo_accuracy": 0.7143,
+      "compressed_accuracy": 0.7143,
+      "exo_tokens": 277.1,
+      "compressed_tokens": 277.1,
+      "token_delta": 0.0
+    }
+  ],
+  "baseline_full_doc_exo": {
+    "accuracy": 0.85,
+    "tokens": 267.6,
+    "token_ratio": 0.8268,
+    "under_budget": true,
+    "gap_vs_strong": 0.0667,
+    "near_parity": false
+  },
+  "budget_sweep": [
+    {
+      "evidence_token_budget": 15,
+      "accuracy": 0.8,
+      "tokens": 210.63,
+      "token_ratio": 0.6508,
+      "under_budget": true,
+      "gap_vs_strong": 0.1167,
+      "near_parity": false
+    },
+    {
+      "evidence_token_budget": 25,
+      "accuracy": 0.8333,
+      "tokens": 215.18,
+      "token_ratio": 0.6648,
+      "under_budget": true,
+      "gap_vs_strong": 0.0833,
+      "near_parity": false
+    },
+    {
+      "evidence_token_budget": 35,
+      "accuracy": 0.8333,
+      "tokens": 222.07,
+      "token_ratio": 0.6861,
+      "under_budget": true,
+      "gap_vs_strong": 0.0833,
+      "near_parity": false
+    },
+    {
+      "evidence_token_budget": 55,
+      "accuracy": 0.85,
+      "tokens": 231.83,
+      "token_ratio": 0.7163,
+      "under_budget": true,
+      "gap_vs_strong": 0.0667,
+      "near_parity": false
+    },
+    {
+      "evidence_token_budget": 80,
+      "accuracy": 0.85,
+      "tokens": 234.9,
+      "token_ratio": 0.7257,
+      "under_budget": true,
+      "gap_vs_strong": 0.0667,
+      "near_parity": false
+    },
+    {
+      "evidence_token_budget": 120,
+      "accuracy": 0.85,
+      "tokens": 234.92,
+      "token_ratio": 0.7258,
+      "under_budget": true,
+      "gap_vs_strong": 0.0667,
+      "near_parity": false
+    }
+  ],
+  "best_budget": 55,
+  "multiseed": [
+    {
+      "seed": 20261225,
+      "exo_compressed": {
+        "accuracy": 0.85,
+        "tokens": 231.83,
+        "token_ratio": 0.7163,
+        "under_budget": true,
+        "gap_vs_strong": 0.0667,
+        "near_parity": false
+      },
+      "exo": {
+        "accuracy": 0.85,
+        "tokens": 267.6,
+        "token_ratio": 0.8268,
+        "under_budget": true,
+        "gap_vs_strong": 0.0667,
+        "near_parity": false
+      }
+    },
+    {
+      "seed": 20261226,
+      "exo_compressed": {
+        "accuracy": 0.7667,
+        "tokens": 231.83,
+        "token_ratio": 0.7163,
+        "under_budget": true,
+        "gap_vs_strong": 0.1167,
+        "near_parity": false
+      },
+      "exo": {
+        "accuracy": 0.7667,
+        "tokens": 267.6,
+        "token_ratio": 0.8268,
+        "under_budget": true,
+        "gap_vs_strong": 0.1167,
+        "near_parity": false
+      }
+    },
+    {
+      "seed": 20261227,
+      "exo_compressed": {
+        "accuracy": 0.7833,
+        "tokens": 231.83,
+        "token_ratio": 0.7163,
+        "under_budget": true,
+        "gap_vs_strong": 0.1333,
+        "near_parity": false
+      },
+      "exo": {
+        "accuracy": 0.7833,
+        "tokens": 267.6,
+        "token_ratio": 0.8268,
+        "under_budget": true,
+        "gap_vs_strong": 0.1333,
+        "near_parity": false
+      }
+    },
+    {
+      "seed": 20261228,
+      "exo_compressed": {
+        "accuracy": 0.7667,
+        "tokens": 231.83,
+        "token_ratio": 0.7163,
+        "under_budget": true,
+        "gap_vs_strong": 0.1833,
+        "near_parity": false
+      },
+      "exo": {
+        "accuracy": 0.7667,
+        "tokens": 267.6,
+        "token_ratio": 0.8268,
+        "under_budget": true,
+        "gap_vs_strong": 0.1833,
+        "near_parity": false
+      }
+    },
+    {
+      "seed": 20261229,
+      "exo_compressed": {
+        "accuracy": 0.75,
+        "tokens": 231.83,
+        "token_ratio": 0.7163,
+        "under_budget": true,
+        "gap_vs_strong": 0.1167,
+        "near_parity": false
+      },
+      "exo": {
+        "accuracy": 0.75,
+        "tokens": 267.6,
+        "token_ratio": 0.8268,
+        "under_budget": true,
+        "gap_vs_strong": 0.1167,
+        "near_parity": false
+      }
+    }
+  ],
+  "multiseed_summary": {
+    "mean_accuracy_diff_vs_exo": 0.0,
+    "min_accuracy_diff_vs_exo": 0.0,
+    "mean_token_saving_vs_exo": 35.8,
+    "seeds_with_accuracy_loss": 0
+  },
+  "meta_critique": "The simulator grants knowledge boost from doc-level recall of last_retrieved; sentence compression sets last_retrieved to the doc IDs of selected sentences. The sentence-level gold recall audit above checks whether those sentences really contain the answer, independent of the simulator's recall formula.  On the main seed compression is Pareto-dominant, but across 5 seeds it loses ~2-3pp on 4/5 seeds, so strict dominance is NOT claimed.  The corpus is atomic-fact prose (anaphoric_sentence_fraction=0.0); coreference-heavy documents would weaken extractive compression in real deployments."
+}

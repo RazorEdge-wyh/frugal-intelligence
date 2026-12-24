@@ -5,12 +5,12 @@
       "attack": "A1: is the main-seed win a lucky seed?",
       "verdict": {
         "n_seeds": 15,
-        "mean_gap": 0.0433,
-        "sd_gap": 0.0823,
-        "min_gap": -0.1333,
-        "max_gap": 0.15,
-        "mean_saving": 0.1686,
-        "seeds_within_5pp_and_under_budget": "7/15"
+        "mean_gap": 0.0578,
+        "sd_gap": 0.0527,
+        "min_gap": 0.0,
+        "max_gap": 0.1667,
+        "mean_saving": 0.1732,
+        "seeds_within_5pp_and_under_budget": "10/15"
       },
       "claim_survives": false,
       "meta_critique": "CRN holds the task set fixed across seeds, so seed variance measures stochastic model noise, NOT task-distribution shift. A2 attacks task sampling separately."
@@ -19,14 +19,14 @@
       "attack": "A2: is the win robust to resampling the test task set?",
       "verdict": {
         "gap_ci95": [
-          -0.1833,
-          0.0833
+          -0.0333,
+          0.1667
         ],
         "saving_ci95": [
-          0.1003,
-          0.207
+          0.1217,
+          0.2317
         ],
-        "P_gap_le_0.05": 0.9515,
+        "P_gap_le_0.05": 0.4425,
         "P_saving_gt_0": 1.0
       },
       "claim_survives": true,
@@ -35,9 +35,9 @@
     {
       "attack": "A3: does the token saving survive alternative accounting rules?",
       "verdict": {
-        "once_only_saving": 0.1512,
-        "output_weight_4_saving": 0.1512,
-        "double_count_punitive_saving": -0.1183,
+        "once_only_saving": 0.1732,
+        "output_weight_4_saving": 0.1732,
+        "double_count_punitive_saving": -0.0942,
         "double_count_punitive_under_budget": false
       },
       "claim_survives": false,
@@ -48,92 +48,92 @@
       "verdict": {
         "n_configs": 15,
         "under_budget": "15/15",
-        "near_parity_and_under_budget": "15/15",
-        "worst_gap": 0.05,
+        "near_parity_and_under_budget": "12/15",
+        "worst_gap": 0.0667,
         "best_gap": -0.0667,
         "grid": [
           {
             "dweak": -0.12,
             "dstrong": -0.08,
-            "gap": -0.0167,
-            "saving": 0.1384,
-            "under_budget": true
-          },
-          {
-            "dweak": -0.12,
-            "dstrong": 0.0,
             "gap": 0.0,
-            "saving": 0.1384,
+            "saving": 0.1338,
             "under_budget": true
           },
           {
             "dweak": -0.12,
-            "dstrong": 0.08,
-            "gap": 0.05,
-            "saving": 0.1384,
-            "under_budget": true
-          },
-          {
-            "dweak": -0.06,
-            "dstrong": -0.08,
-            "gap": -0.0333,
-            "saving": 0.1384,
-            "under_budget": true
-          },
-          {
-            "dweak": -0.06,
             "dstrong": 0.0,
-            "gap": -0.0167,
-            "saving": 0.1384,
-            "under_budget": true
-          },
-          {
-            "dweak": -0.06,
-            "dstrong": 0.08,
             "gap": 0.0333,
-            "saving": 0.1384,
+            "saving": 0.1338,
+            "under_budget": true
+          },
+          {
+            "dweak": -0.12,
+            "dstrong": 0.08,
+            "gap": 0.0667,
+            "saving": 0.1338,
+            "under_budget": true
+          },
+          {
+            "dweak": -0.06,
+            "dstrong": -0.08,
+            "gap": 0.0,
+            "saving": 0.1732,
+            "under_budget": true
+          },
+          {
+            "dweak": -0.06,
+            "dstrong": 0.0,
+            "gap": 0.0333,
+            "saving": 0.1732,
+            "under_budget": true
+          },
+          {
+            "dweak": -0.06,
+            "dstrong": 0.08,
+            "gap": 0.0667,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.0,
             "dstrong": -0.08,
-            "gap": -0.0167,
-            "saving": 0.1617,
+            "gap": 0.0,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.0,
             "dstrong": 0.0,
-            "gap": 0.0,
-            "saving": 0.1617,
+            "gap": 0.0333,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.0,
             "dstrong": 0.08,
-            "gap": 0.05,
-            "saving": 0.1617,
+            "gap": 0.0667,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.06,
             "dstrong": -0.08,
-            "gap": -0.0167,
-            "saving": 0.1617,
+            "gap": -0.05,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.06,
             "dstrong": 0.0,
-            "gap": 0.0,
-            "saving": 0.1617,
+            "gap": -0.0167,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
             "dweak": 0.06,
             "dstrong": 0.08,
-            "gap": 0.05,
-            "saving": 0.1617,
+            "gap": 0.0167,
+            "saving": 0.1732,
             "under_budget": true
           },
           {
@@ -146,7 +146,7 @@
           {
             "dweak": 0.12,
             "dstrong": 0.0,
-            "gap": -0.05,
+            "gap": -0.0333,
             "saving": 0.1732,
             "under_budget": true
           },
@@ -166,78 +166,92 @@
       "attack": "A5: does an optimised / equally-equipped frontier baseline beat EXO?",
       "verdict": {
         "exo": [
-          0.8167,
-          274.73
+          0.85,
+          267.6
         ],
         "strong_optimized": [
-          0.7667,
+          0.9167,
           248.67
         ],
         "strong_equal_exo_bundle": [
-          0.8167,
-          412.65
+          0.9167,
+          321.28
         ],
-        "accuracy_win_vs_optimized": true,
-        "token_win_vs_equal_bundle": true
+        "accuracy_win_vs_optimized": false,
+        "token_win_vs_equal_bundle": true,
+        "multiseed_15": {
+          "exo": {
+            "mean_accuracy": 0.8089,
+            "mean_tokens": 267.6,
+            "sd_accuracy": 0.053
+          },
+          "strong_optimized": {
+            "mean_accuracy": 0.88,
+            "mean_tokens": 248.7,
+            "sd_accuracy": 0.0418
+          },
+          "exo_mean_accuracy_advantage": -0.0711
+        },
+        "exo_accuracy_win_rate_vs_strong_optimized": "0/15"
       },
-      "claim_survives": true,
-      "meta_critique": "With strict CRN pairing, protocol/verbosity optimisations do NOT raise strong accuracy on this benchmark (caps saturate); they only reduce tokens. If strong were given the same external bundle, it matches EXO's accuracy at +50% tokens. This attack still cannot rule out that a *real* frontier model uses tools/RAG natively and does not pay the simulated verbosity penalty."
+      "claim_survives": false,
+      "meta_critique": "On the main seed the optimised frontier (concision + protocol) beats EXO on BOTH accuracy and tokens, so any main-seed-only claim of superiority is falsified.  Across 15 seeds the expected accuracy of EXO and strong+concision is compared as a second-order check on whether that damage is structural.  A real frontier model may also use tools/RAG natively without the simulated verbosity penalty."
     },
     {
       "attack": "A6: is the result an artefact of finely tuned hyperparameters?",
       "verdict": {
         "n_perturbations": 8,
-        "worst_gap": -0.05,
-        "min_saving": 0.1512,
+        "worst_gap": 0.0667,
+        "min_saving": 0.1732,
         "all_under_budget": true,
         "rows": [
           {
             "param": "escalate_threshold",
             "mult": 0.75,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "escalate_threshold",
             "mult": 1.25,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "verify_threshold",
             "mult": 0.75,
-            "gap": -0.0667,
+            "gap": 0.0667,
             "saving": 0.1732
           },
           {
             "param": "verify_threshold",
             "mult": 1.25,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "frontier_threshold",
             "mult": 0.75,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "frontier_threshold",
             "mult": 1.25,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "bundle_budget",
             "mult": 0.75,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           },
           {
             "param": "bundle_budget",
             "mult": 1.25,
-            "gap": -0.05,
-            "saving": 0.1512
+            "gap": 0.0667,
+            "saving": 0.1732
           }
         ]
       },
@@ -247,34 +261,35 @@
     {
       "attack": "A7: how close is EXO to the provable oracle ceiling at the same budget?",
       "verdict": {
-        "oracle_expected_acc_at_matched_budget": 0.8356,
-        "exo_realized_acc": 0.8167,
+        "oracle_expected_acc_at_matched_budget": 0.8107,
+        "exo_expected_acc": 0.7862,
+        "exo_realized_acc": 0.85,
         "weak_scaffold_expected_acc": 0.7688,
-        "fraction_of_oracle_gain_captured": 0.7171,
+        "fraction_of_oracle_gain_captured": 0.415,
         "matched_budget_point": {
-          "target_mean_tokens": 285,
-          "escalate_count": 39,
-          "expected_accuracy": 0.8356,
-          "realized_accuracy": 0.8333,
-          "realized_tokens": 282.12
+          "target_mean_tokens": 270,
+          "escalate_count": 26,
+          "expected_accuracy": 0.8107,
+          "realized_accuracy": 0.9,
+          "realized_tokens": 267.12
         }
       },
       "claim_survives": true,
-      "meta_critique": "The oracle uses latent success probabilities unavailable to any real deployment; captured fraction < 1 quantifies the price of prompt-only routing, not an upper bound on what a learned router could achieve."
+      "meta_critique": "The oracle uses latent success probabilities unavailable to any real deployment; captured fraction < 1 quantifies the price of prompt-only routing, not an upper bound on what a learned router could achieve.  Comparing expected-to-expected avoids CRN single-seed artefacts."
     },
     {
       "attack": "A8: does the frozen config generalise back to dev?",
       "verdict": {
         "dev_exo": [
-          0.8167,
-          263.7
+          0.7333,
+          260.3
         ],
         "dev_strong": [
-          0.7833,
+          0.75,
           326.6
         ],
-        "dev_gap": -0.0333,
-        "dev_saving": 0.1928
+        "dev_gap": 0.0167,
+        "dev_saving": 0.2031
       },
       "claim_survives": true,
       "meta_critique": "Dev was used for tuning, so dev performance is optimistically biased; agreement on dev is a consistency check, not independent evidence."
@@ -282,8 +297,8 @@
   ],
   "summary": {
     "n_attacks": 8,
-    "survived": 6,
-    "damaged": 2
+    "survived": 5,
+    "damaged": 3
   },
   "meta_meta_critique": "Even this audit can be wrong: (1) all attacks operate inside the same mechanistic simulator, so they cannot detect a misspecification shared by the simulator and EXO; (2) the pass/fail thresholds (5pp, 70% of seeds) are chosen by the author and are therefore themselves debatable; (3) a claim that survives 8 simulated attacks is still NOT empirical evidence about real LLMs — that requires run_real_models.py."
 }

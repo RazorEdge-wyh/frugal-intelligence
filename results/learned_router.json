@@ -1,0 +1,143 @@
+{
+  "dev_sweep": [
+    {
+      "rho_threshold": 0.0,
+      "accuracy": 0.6833,
+      "tokens": 283.88,
+      "gap": 0.0667,
+      "saving": 0.1309,
+      "frontier_calls": 0.6333
+    },
+    {
+      "rho_threshold": 0.0005,
+      "accuracy": 0.7,
+      "tokens": 282.97,
+      "gap": 0.05,
+      "saving": 0.1337,
+      "frontier_calls": 0.6
+    },
+    {
+      "rho_threshold": 0.001,
+      "accuracy": 0.7,
+      "tokens": 279.72,
+      "gap": 0.05,
+      "saving": 0.1437,
+      "frontier_calls": 0.35
+    },
+    {
+      "rho_threshold": 0.0015,
+      "accuracy": 0.7333,
+      "tokens": 275.82,
+      "gap": 0.0167,
+      "saving": 0.1556,
+      "frontier_calls": 0.1833
+    },
+    {
+      "rho_threshold": 0.002,
+      "accuracy": 0.7333,
+      "tokens": 275.82,
+      "gap": 0.0167,
+      "saving": 0.1556,
+      "frontier_calls": 0.1833
+    },
+    {
+      "rho_threshold": 0.003,
+      "accuracy": 0.7,
+      "tokens": 262.8,
+      "gap": 0.05,
+      "saving": 0.1955,
+      "frontier_calls": 0.0833
+    },
+    {
+      "rho_threshold": 0.005,
+      "accuracy": 0.6833,
+      "tokens": 247.95,
+      "gap": 0.0667,
+      "saving": 0.2409,
+      "frontier_calls": 0.0
+    },
+    {
+      "rho_threshold": 0.008,
+      "accuracy": 0.6833,
+      "tokens": 247.95,
+      "gap": 0.0667,
+      "saving": 0.2409,
+      "frontier_calls": 0.0
+    },
+    {
+      "rho_threshold": 0.02,
+      "accuracy": 0.6833,
+      "tokens": 247.95,
+      "gap": 0.0667,
+      "saving": 0.2409,
+      "frontier_calls": 0.0
+    }
+  ],
+  "dev_selected": {
+    "rho_threshold": 0.0015,
+    "accuracy": 0.7333,
+    "tokens": 275.82,
+    "gap": 0.0167,
+    "saving": 0.1556,
+    "frontier_calls": 0.1833
+  },
+  "test": {
+    "learned_router": {
+      "accuracy": 0.85,
+      "tokens": 282.67,
+      "gap": 0.0667,
+      "saving": 0.1267,
+      "frontier_calls": 0.0667
+    },
+    "exo": {
+      "accuracy": 0.85,
+      "tokens": 267.6,
+      "gap": 0.0667,
+      "saving": 0.1732,
+      "frontier_calls": 0.0667
+    }
+  },
+  "multiseed": [
+    {
+      "seed": 20261225,
+      "strong_acc": 0.9167,
+      "exo_acc": 0.85,
+      "learned_acc": 0.85,
+      "learned_gap": 0.0667,
+      "learned_tokens": 282.67
+    },
+    {
+      "seed": 1,
+      "strong_acc": 0.85,
+      "exo_acc": 0.6833,
+      "learned_acc": 0.6833,
+      "learned_gap": 0.1667,
+      "learned_tokens": 282.67
+    },
+    {
+      "seed": 42,
+      "strong_acc": 0.7667,
+      "exo_acc": 0.7333,
+      "learned_acc": 0.7333,
+      "learned_gap": 0.0333,
+      "learned_tokens": 282.67
+    },
+    {
+      "seed": 1337,
+      "strong_acc": 0.9167,
+      "exo_acc": 0.8667,
+      "learned_acc": 0.8667,
+      "learned_gap": 0.05,
+      "learned_tokens": 282.67
+    },
+    {
+      "seed": 9999,
+      "strong_acc": 0.8167,
+      "exo_acc": 0.8167,
+      "learned_acc": 0.8167,
+      "learned_gap": 0.0,
+      "learned_tokens": 282.67
+    }
+  ],
+  "note": "Router trained and threshold-selected on dev only; test evaluated once."
+}

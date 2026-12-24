@@ -3,7 +3,8 @@
 from .base import Environment, Method, MethodContext, PublicTask
 from .cot_external import ExternalCoT
 from .direct import DirectStrong, DirectWeak
-from .exo import EXO
+from .exo import EXO, EXOCompressed
+from .learned_router import BudgetedRouter, LearnedRouter
 from .prompt_program import PromptProgram
 from .rag import RAG
 from .routing import ConfidenceCascade
@@ -22,11 +23,14 @@ METHODS: dict[str, type[Method]] = {
     "verification": AdaptiveVerification,
     "cascade": ConfidenceCascade,
     "exo": EXO,
+    "exo_compressed": EXOCompressed,
+    "learned_router": LearnedRouter,
+    "budgeted_router": BudgetedRouter,
 }
 
 __all__ = [
     "Environment", "Method", "MethodContext", "PublicTask", "METHODS",
     "DirectWeak", "DirectStrong", "PromptProgram", "ExternalCoT",
     "ToolAugmented", "SkillRouted", "RAG", "AdaptiveVerification",
-    "ConfidenceCascade", "EXO",
+    "ConfidenceCascade", "EXO", "EXOCompressed", "LearnedRouter", "BudgetedRouter",
 ]

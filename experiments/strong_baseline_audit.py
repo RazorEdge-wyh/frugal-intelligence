@@ -28,11 +28,16 @@ FROZEN = json.loads((ROOT / "benchmarks" / "exo_config.json").read_text(encoding
 
 
 def run_variant(name: str, strong_verbosity: float, strong_protocol: float,
-                equal_exo_bundle: bool, strong_cap_scale: float = 1.0) -> dict:
-    cfg = ExperimentConfig(method_params={"exo": FROZEN})
+                equal_exo_bundle: bool, strong_cap_scale: float = 1.0,
+                seed: int = 20261225) -> dict:
+    cfg = ExperimentConfig(seed=seed, method_params={"exo": FROZEN})
     r = build_runner(cfg)
     base_strong = cfg.strong_profile
     caps = {k: min(1.0, v * strong_cap_scale) for k, v in base_strong.capabilities.items()}
+    # A prompt protocol cannot change latent capabilities in this world model;
+    # it only helps brevity/compliance.  An earlier version added +0.22 format,
+    # +0.14 planning, +0.05 reasoning to caps under the label "protocol", which
+    # was capability inflation, not a prompt intervention.
     r.strong = SimulatedProvider(ModelProfile(
         # Keep model_id fixed so CRN draws are paired across variants.
         model_id=base_strong.model_id,
@@ -42,7 +47,7 @@ def run_variant(name: str, strong_verbosity: float, strong_protocol: float,
         output_tokens_base=170,
         verbosity=strong_verbosity,
         confidence_noise=0.05,
-    ), seed=cfg.seed + 1)
+    ), seed=cfg.seed)
 
     if equal_exo_bundle:
         params = {**FROZEN, "use_strong_primary": True,
@@ -52,10 +57,6 @@ def run_variant(name: str, strong_verbosity: float, strong_protocol: float,
     elif strong_protocol > 0:
         # prompt_program executes ctx.weak, so place the strong profile there.
         r.weak = r.strong
-        for k, d in (("format", 0.22), ("planning", 0.14), ("reasoning", 0.05)):
-            r.weak.profile.capabilities[k] = min(
-                1.0, r.weak.profile.capabilities[k] + strong_protocol * d
-            )
         rows = r.run("prompt_program", TASKS)
     else:
         rows = r.run("direct_strong", TASKS)
@@ -85,13 +86,58 @@ def main() -> None:
     rows.append(run_variant("strong + full EXO bundle (equal tools/RAG/skills)", 1.35, 0.0, True))
     rows.append(run_variant("strong + full EXO bundle + concision", 1.10, 0.0, True))
 
-    out = ROOT / "results" / "strong_baseline_audit.json"
-    out.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    # Meta-critique of A5: the main-seed strong+concision win may be a CRN
+    # draw.  Re-run the three decisive baselines across 15 seeds.
+    seeds = [20261225, 1, 2, 3, 7, 42, 99, 1337, 2024, 2025, 2026, 7777, 9999, 12345, 54321]
+    multiseed = {}
+    for s in seeds:
+        cfg_s = ExperimentConfig(seed=s, method_params={"exo": FROZEN})
+        exo_s = build_runner(cfg_s).run("exo", TASKS)
+        multiseed.setdefault("weak + EXO", []).append(
+            (sum(x.correct for x in exo_s) / len(exo_s), sum(x.usage.total for x in exo_s) / len(exo_s))
+        )
+        for name, v, p, eq in (
+            ("strong direct", 1.35, 0.0, False),
+            ("strong + protocol + concision", 1.10, 1.0, False),
+            ("strong + full EXO bundle", 1.35, 0.0, True),
+        ):
+            vrow = run_variant(name, v, p, eq, seed=s)
+            multiseed.setdefault(name, []).append((vrow["accuracy"], vrow["tokens"]))
+    summary = {
+        name: {
+            "mean_accuracy": round(sum(a for a, _ in pairs) / len(pairs), 4),
+            "mean_tokens": round(sum(t for _, t in pairs) / len(pairs), 1),
+            "sd_accuracy": round(
+                (sum((a - sum(x for x, _ in pairs) / len(pairs)) ** 2 for a, _ in pairs) / len(pairs)) ** 0.5, 4
+            ),
+        }
+        for name, pairs in multiseed.items()
+    }
+    exo_wins_acc = sum(
+        1 for a, b in zip(multiseed["weak + EXO"], multiseed["strong + protocol + concision"])
+        if a[0] >= b[0]
+    )
+    out = {
+        "main_seed": rows,
+        "multiseed_15": summary,
+        "exo_accuracy_win_rate_vs_strong_optimized": f"{exo_wins_acc}/{len(seeds)}",
+        "meta_critique": (
+            "A5 damaged the claim on the main seed, where strong+concision dominates on both "
+            "accuracy and tokens.  The 15-seed replication below tests whether that damage is "
+            "seed-specific or structural."
+        ),
+    }
+    path = ROOT / "results" / "strong_baseline_audit.json"
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("| Baseline / system | Accuracy | Mean tokens |")
     print("|---|---:|---:|")
     for r in rows:
         print(f"| {r['variant']} | {r['accuracy']:.3f} | {r['tokens']:.1f} |")
-    print(f"\nWrote {out}")
+    print("\n=== 15-seed replication ===")
+    for k, v in summary.items():
+        print(f"  {k:32s} acc={v['mean_accuracy']:.4f} +/- {v['sd_accuracy']:.4f} tok={v['mean_tokens']:.1f}")
+    print(f"EXO accuracy win rate vs strong+concision: {exo_wins_acc}/{len(seeds)}")
+    print(f"\nWrote {path}")
 
 
 if __name__ == "__main__":

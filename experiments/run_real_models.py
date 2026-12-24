@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from common import split_tasks, with_budget_flags
 from frugal.eval.metrics import summarize
 from frugal.eval.runner import ExperimentConfig, ExperimentRunner, load_corpus, load_skills
+from frugal.formats import FORMAT_NAMES
 from frugal.providers.base import ModelProfile
 from frugal.providers.openai_compatible import OpenAICompatibleProvider
 from frugal.types import Price
@@ -59,6 +60,12 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true", help="use public anonymous endpoint for harness validation")
     ap.add_argument("--chat-path", default="/chat/completions")
     ap.add_argument("--min-interval", type=float, default=0.0)
+    ap.add_argument("--no-escalation", action="store_true",
+                    help="disable frontier routing/escalation (for single-model pilots)")
+    ap.add_argument("--format", default="prose", choices=list(FORMAT_NAMES),
+                    help="external representation format for EXO contract and evidence")
+    ap.add_argument("--evidence-budget", type=int, default=0,
+                    help="if >0, use sentence-compressed evidence with this token budget")
     args = ap.parse_args()
 
     base_url = SMOKE_URL if args.smoke else args.base_url
@@ -98,9 +105,16 @@ def main() -> None:
     frozen = json.loads((ROOT / "benchmarks" / "exo_config.json").read_text(encoding="utf-8"))
     # Real API calls have no oracle verifier and no latent capability profile.
     frozen["verification"] = False
+    if args.no_escalation:
+        frozen["escalation"] = False
+        frozen["frontier_routing"] = False
+    frozen["format"] = args.format
+    if args.evidence_budget > 0:
+        frozen["evidence_mode"] = "sentence"
+        frozen["evidence_token_budget"] = args.evidence_budget
     cfg = ExperimentConfig(
         weak_provider=weak, strong_provider=strong,
-        method_params={"exo": frozen},
+        method_params={"exo": frozen, "exo_compressed": frozen},
     )
     runner = ExperimentRunner(
         corpus=load_corpus(ROOT / "benchmarks" / "corpus.jsonl"),
@@ -121,6 +135,8 @@ def main() -> None:
         "strong_model": strong_id,
         "split": args.split,
         "n_tasks": len(tasks),
+        "format": args.format,
+        "evidence_budget": args.evidence_budget,
         "note": "Single-model smoke test; not a weak-vs-strong comparison."
         if args.smoke else "Real-model empirical evaluation.",
     }

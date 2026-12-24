@@ -16,7 +16,7 @@ from typing import Any
 from ..accounting import TokenLedger
 from ..providers.base import ModelProvider
 from ..providers.simulated import SimulatedProvider
-from ..resources import BM25Retriever, PlanCache, SkillSelector, ToolRegistry
+from ..resources import BM25Retriever, EvidenceCompressor, PlanCache, SkillSelector, ToolRegistry
 from ..types import Task, TokenUsage
 
 
@@ -52,6 +52,7 @@ class MethodContext:
     env: Environment = field(default_factory=Environment)
     params: dict[str, Any] = field(default_factory=dict)
     last_retrieved: list[str] = field(default_factory=list)
+    compressor: EvidenceCompressor | None = None
 
     def call_model(
         self,

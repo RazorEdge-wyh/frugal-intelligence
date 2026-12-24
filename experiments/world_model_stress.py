@@ -45,7 +45,7 @@ def check(label: str, **sim_kwargs) -> dict:
             verbosity=strong_verbosity, confidence_noise=sprof.confidence_noise,
         )
     runner.weak = SimulatedProvider(wprof, seed=cfg.seed, **sim_kwargs)
-    runner.strong = SimulatedProvider(sprof, seed=cfg.seed + 1, **sim_kwargs)
+    runner.strong = SimulatedProvider(sprof, seed=cfg.seed, **sim_kwargs)
     exo = runner.run("exo", TASKS)
     strong = runner.run("direct_strong", TASKS)
     e_acc = sum(x.correct for x in exo) / len(exo)

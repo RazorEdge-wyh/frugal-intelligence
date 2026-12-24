@@ -1,42 +1,68 @@
-[
-  {
-    "variant": "weak + EXO",
-    "accuracy": 0.8167,
-    "tokens": 274.73
+{
+  "main_seed": [
+    {
+      "variant": "weak + EXO",
+      "accuracy": 0.85,
+      "tokens": 267.6
+    },
+    {
+      "variant": "strong direct (unoptimised)",
+      "accuracy": 0.9167,
+      "tokens": 323.67
+    },
+    {
+      "variant": "strong + concision only",
+      "accuracy": 0.9167,
+      "tokens": 275.95
+    },
+    {
+      "variant": "strong + protocol only",
+      "accuracy": 0.9167,
+      "tokens": 283.35
+    },
+    {
+      "variant": "strong + protocol + concision (A5)",
+      "accuracy": 0.9167,
+      "tokens": 248.67
+    },
+    {
+      "variant": "strong + inverse-scaled protocol (0.4x)",
+      "accuracy": 0.9167,
+      "tokens": 283.35
+    },
+    {
+      "variant": "strong + full EXO bundle (equal tools/RAG/skills)",
+      "accuracy": 0.9167,
+      "tokens": 321.28
+    },
+    {
+      "variant": "strong + full EXO bundle + concision",
+      "accuracy": 0.9167,
+      "tokens": 284.95
+    }
+  ],
+  "multiseed_15": {
+    "weak + EXO": {
+      "mean_accuracy": 0.8089,
+      "mean_tokens": 267.6,
+      "sd_accuracy": 0.053
+    },
+    "strong direct": {
+      "mean_accuracy": 0.8667,
+      "mean_tokens": 323.7,
+      "sd_accuracy": 0.0439
+    },
+    "strong + protocol + concision": {
+      "mean_accuracy": 0.88,
+      "mean_tokens": 248.7,
+      "sd_accuracy": 0.0418
+    },
+    "strong + full EXO bundle": {
+      "mean_accuracy": 0.8822,
+      "mean_tokens": 321.3,
+      "sd_accuracy": 0.0415
+    }
   },
-  {
-    "variant": "strong direct (unoptimised)",
-    "accuracy": 0.7667,
-    "tokens": 323.67
-  },
-  {
-    "variant": "strong + concision only",
-    "accuracy": 0.7667,
-    "tokens": 275.95
-  },
-  {
-    "variant": "strong + protocol only",
-    "accuracy": 0.7667,
-    "tokens": 283.35
-  },
-  {
-    "variant": "strong + protocol + concision (A5)",
-    "accuracy": 0.7667,
-    "tokens": 248.67
-  },
-  {
-    "variant": "strong + inverse-scaled protocol (0.4x)",
-    "accuracy": 0.7667,
-    "tokens": 283.35
-  },
-  {
-    "variant": "strong + full EXO bundle (equal tools/RAG/skills)",
-    "accuracy": 0.8167,
-    "tokens": 412.65
-  },
-  {
-    "variant": "strong + full EXO bundle + concision",
-    "accuracy": 0.8167,
-    "tokens": 373.58
-  }
-]
+  "exo_accuracy_win_rate_vs_strong_optimized": "0/15",
+  "meta_critique": "A5 damaged the claim on the main seed, where strong+concision dominates on both accuracy and tokens.  The 15-seed replication below tests whether that damage is seed-specific or structural."
+}

@@ -5,72 +5,100 @@
 
 ---
 
-## 1. Where external scaffolding cannot close the gap
+## 1. The headline claim and what actually survived
 
-1. **Low-externalisability reasoning & seed sensitivity.** Novel abstraction,
-   creative synthesis, long-horizon planning with many dependent decisions,
-   and unindexed world knowledge have $\eta(x)\approx 0$. In our held-out test
-   the low-externalisability stratum has only 5 tasks (EXO `1.000` vs frontier
-   `1.000` on the main seed thanks to frontier routing — too small a sample to
-   generalise); across 15 seeds the overall accuracy gap is `+4.3pp ± 8.2pp`
-   with only 7/15 within 5pp parity (adversarial attack A1). Token saving
-   (16.9%) is robust, but **accuracy parity is not seed-robust**. No prompt
-   wording substitutes for missing internal capacity here; the only lever is
-   selective escalation, which costs frontier tokens.
-2. **Exact-match fragility on real models.** Scaffolded prompts change output
-   style (citations, commentary, JSON wrappers). A real deployment must
-   evaluate with a task-appropriate grader (semantic / unit test / schema
-   validator), not raw string equality. See `results/real_smoke/`.
-3. **Error propagation in weak chains.** Adding CoT steps to a weak model
-   increases the number of opportunities for an early mistake to poison the
-   trajectory. SMART's finding that errors concentrate at a few critical steps
-   is why selective hinting beats uniform verbose CoT.
-4. **Skill negative transfer.** Skills are not uniformly beneficial
-   (ASSAY, WebDev-Skills-Bench). Trigger-based routing can activate a skill
-   that hurts an easy query; causal masking (`SkillRouted(masked=...)`) is
-   necessary once a skill library grows beyond a handful of entries.
-5. **Retrieval precision vs. coverage.** Adding more passages is not free and
-   is not always beneficial. Our `scale=2/4` sentence-splitting experiment
-   *reduced* accuracy while reducing tokens: top-k slots were consumed by
-   fragments from fewer distinct documents.
-6. **Router errors are asymmetric.** A false-positive escalation wastes
-   frontier tokens; a false-negative escalation loses accuracy. Our budget
-   sweep shows that a slightly looser mean cap can *lower* accuracy because
-   frontier routing occasionally replaces a correct weak answer with an
-   incorrect frontier answer (false-positive routing).
-7. **Calibration drift.** Confidence thresholds (`escalate_threshold`,
-   `frontier_threshold`) depend on the weak model's calibration. On real
-   models, self-reported confidence is often uncalibrated; use a trained or
-   temperature-scaled router (RouteLLM-style) before production.
-8. **A concision-optimised frontier can win the token constraint.** Under
-   strict CRN pairing (`results/strong_baseline_audit.json`), reducing frontier
-   verbosity 1.35→1.10 cuts its tokens from 323.7→248.7 while keeping accuracy
-   0.767. Against that baseline EXO wins accuracy (0.817) but *loses* the
-   strict token comparison (274.7 > 248.7). The headline result therefore
-   depends on the frontier baseline being verbose — a realistic assumption for
-   reasoning models but not a universal one.
-9. **The claim depends on once-only accounting.** Attack A3 shows that under
-   punitive double-counting of injected text, EXO exceeds the token budget by
-   11.8%. Correct accounting is defensible, but results must always be reported
-   with the explicit counting convention.
+The original claim — *weak + EXO matches the frontier within 5pp at strictly
+fewer tokens* — is **falsified in the baseline calibrated world** once two
+simulator bugs are fixed and the frontier baseline is made fair:
+
+* Bug 1: `common` noise hashed `model_id` and the runner used `seed+1` for the
+  strong tier, so `copula_rho` was a no-op. Fixed with a shared noise stream;
+  locked by `tests/test_calibration_and_correlation.py`.
+* Bug 2: `Environment` was recreated per task, so `within_mean_budget()` never
+  accumulated spend and degenerated into a per-task cap. Fixed with a
+  persistent per-method environment.
+* Fair baseline: the frontier is given the same prompt contract and a brevity
+  setting, with **no** capability inflation.
+
+Final measured state:
+
+| Statement | Status |
+|---|---|
+| `EXO` beats weak baseline by >30pp at 17.3% fewer tokens than `direct_strong` | **Survives** |
+| `EXO` within 5pp of `direct_strong` | **Fails** (+6.7pp main seed, +5.78pp ± 5.27pp over 15 seeds) |
+| `EXO` beats `strong + protocol + concision` | **Fails** (0/15 seeds; 0.8089@267.6t vs 0.8800@248.7t) |
+| Strict inequality is *structurally* impossible | **Fails** (oracle feasible in 38/42 phase cells) |
+| A dev-trained Theorem-8 density router satisfies it vs unoptimised frontier | **Survives in expectation** (0.8374@266.4t vs 0.8512@276.0t) |
 
 ---
 
-## 2. Anti-patterns (observed directly in our ablations)
+## 2. Where external scaffolding cannot close the gap
+
+1. **Low-externalisability reasoning.** Novel abstraction, creative synthesis,
+   long-horizon planning with many dependent decisions, and unindexed world
+   knowledge have $\eta(x)\approx 0$. The low-externalisability stratum has
+   only 5 tasks in our test split (too small to generalise). No prompt wording
+   substitutes for missing internal capacity; the only lever is selective
+   escalation, which costs frontier tokens.
+2. **Concision-optimised frontier.** This is the single largest load-bearing
+   assumption. When the frontier is allowed the same brevity protocol, it wins
+   on both accuracy and tokens in our world model. A real deployment must
+   compare against the *optimised* frontier, not a verbose default.
+3. **Controller quality.** Oracle feasibility (38/42 cells) vs prompt-only EXO
+   feasibility (20/42) shows that missing the inequality is often a routing
+   failure, not a scaffolding failure. Dev-only threshold calibration is
+   brittle to dev→test cost shift (our 3-fold margin 42.8t was too
+   conservative; the SEM margin 13.9t selected a feasible operating point).
+4. **Exact-match fragility on real models.** Scaffolded prompts change output
+   style (citations, commentary, JSON wrappers). A real deployment must use a
+   task-appropriate grader (semantic / unit test / schema validator), not raw
+   string equality. See `results/real_smoke/`.
+5. **Error propagation in weak chains.** Adding CoT steps to a weak model
+   increases the number of opportunities for an early mistake to poison the
+   trajectory. SMART's finding that errors concentrate at a few critical steps
+   is why selective hinting beats uniform verbose CoT.
+6. **Skill negative transfer.** Skills are not uniformly beneficial
+   (ASSAY, WebDev-Skills-Bench). Trigger-based routing can activate a skill
+   that hurts an easy query; causal masking is necessary as a library grows.
+7. **Retrieval precision vs. coverage.** Adding more passages is not free and
+   not always beneficial. Our `scale=2/4` sentence-splitting experiment
+   *reduced* accuracy while reducing tokens because top-k slots were consumed
+   by fragments from fewer distinct documents.
+8. **Construct validity of evidence compression.** Sentence-level extraction
+   was validated on an **atomic-fact corpus** (`anaphoric_sentence_fraction =
+   0.0` in `results/evidence_compression.json`). Coreference-heavy or
+   narrative documents would degrade extractive compression on real models;
+   our simulator cannot model that loss of coherence.
+9. **Format parsing fidelity is not measured.** The simulator treats encoding
+   format as cost-only (accuracy invariant at full boost retention). The
+   break-even retention sweep in `results/format_ablation.json` is a
+   sensitivity analysis, not empirical evidence about real LLM parsing.
+10. **Pre-flight error-correlation check is unreliable.** In 21 perturbed
+    worlds, `rho >= 0.25` predicted parity at only 42.9% accuracy (11 false
+    positives). Token headroom predicted budget success at 95.2%.
+11. **Accounting dependence.** Attack A3 shows that under punitive
+    double-counting of injected text, EXO exceeds the token budget by 9.4%.
+    Correct accounting is defensible, but every result must state its
+    counting convention.
+
+---
+
+## 3. Anti-patterns (observed directly in our ablations)
 
 | Anti-pattern | Observed consequence |
 |---|---|
 | Escalate to strong whenever weak confidence is low | `cascade` uses 1.53× the frontier token budget |
 | Stack all skills + retrieval + CoT + Best-of-N | Overhead tax violates the token constraint |
-| Treat retrieved passage tokens as free | Understates cost by 30–50%; or double-counts them and overstates cost by 30–50% |
+| Treat retrieved passage tokens as free | Understates cost; or double-counts and overstates cost |
 | Exclude router / verifier calls from accounting | Overstates savings by 20–60% |
-| Tune on test | Optimistic bias; our `top_k=1` dev winner lost ~5pp on test |
+| Tune on test | Optimistic bias; dev-selected `top_k=1` lost ~5pp on test |
 | Hard per-query token cap | Blocks the single expensive call that rescues a hard query |
-| Assume "more documents" means duplicating or splitting text | Can reduce multi-hop coverage (see `results/corpus_scaling.json`) |
+| Assume "more documents" means duplicating or splitting text | Can reduce multi-hop coverage (`results/corpus_scaling.json`) |
+| Give "prompt protocol" extra latent capabilities | Capability inflation; invalid baseline (fixed in `strong_baseline_audit.py`) |
 
 ---
 
-## 3. What the simulator does *not* establish
+## 4. What the simulator does *not* establish
 
 The mechanistic simulator is a **hypothesis and accounting laboratory**. Its
 capability vectors, token multipliers, and IRT parameters are calibrated to
@@ -84,6 +112,11 @@ models. Therefore:
   once-only accounting are internally consistent, deterministic, and capable
   of expressing both parity and failure regimes.
 
+The anonymous Pollinations smoke endpoint validated real HTTP usage accounting
+and citation normalisation (`results/real_smoke/`), but a 20-task pilot failed
+with HTTP 402 `FREE_LIMIT`. No real weak-vs-strong empirical claim is made in
+this repository without user-supplied API credentials.
+
 To turn this into empirical evidence for a specific deployment, run
 `experiments/run_real_models.py` with your own model pair and report:
 (1) accuracy with 95% CI, (2) strict mean tokens, (3) escalation rate,
@@ -91,35 +124,30 @@ To turn this into empirical evidence for a specific deployment, run
 
 ---
 
-## 4. Production checklist
+## 5. Production checklist
 
-- [ ] Define the task distribution $\mathcal{D}$ and the acceptance metric
-      BEFORE tuning.
-- [ ] Fix the frontier baseline's mean tokens on the same held-out split as
-      the strict budget.
-- [ ] Adopt once-only accounting (count every model call; attribute injected
-      text without double-counting).
-- [ ] Enforce the information boundary: no orchestrator reads ground truth
-      or latent task labels.
-- [ ] Calibrate confidence / routing on dev; freeze on test.
+- [ ] Define the task distribution $\mathcal{D}$ and the acceptance metric BEFORE tuning.
+- [ ] Fix the frontier baseline at its **best cheap configuration** on the same held-out split.
+- [ ] Adopt once-only accounting (count every model call; attribute injected text without double-counting).
+- [ ] Enforce the information boundary: no orchestrator reads ground truth or latent task labels.
+- [ ] Measure pre-flight headroom, recoverable gap, and externalisability on dev; calculate the oracle ceiling before declaring impossibility.
+- [ ] Calibrate confidence / routing on dev with a dev-only budget-risk margin; freeze on test.
+- [ ] Prefer compressed, compact evidence; quantify gold-sentence recall on your own corpus.
 - [ ] Implement `SkillSelector` masking and budgeted context trimming.
-- [ ] Use a deterministic tool (AST-safe calculator, unit tests, solver)
-      whenever the task has a machine-checkable component.
-- [ ] Use a mean-budget governor rather than a rigid per-query cap.
+- [ ] Use a deterministic tool (AST-safe calculator, unit tests, solver) whenever the task has a machine-checkable component.
 - [ ] Monitor false-positive escalation rate and per-domain accuracy drift.
 - [ ] Re-measure with a semantic grader on real model outputs.
 
 ---
 
-## 5. Suggested next research steps
+## 6. Suggested next research steps
 
 1. **Real weak/strong pair ablation** with `run_real_models.py` (e.g.
    `Qwen2.5-3B-Instruct` vs `Qwen2.5-72B-Instruct` via vLLM + OpenAI-compatible
    server). This is the single highest-value missing experiment.
-2. **Learned capability router** replacing `triage()` + confidence threshold
-   with a small preference-trained classifier (RouteLLM style), trained on
-   dev query labels.
+2. **Online learned density router** with per-task cost prediction calibrated on
+   real API usage, replacing dev-only ridge weights.
 3. **Causal skill masking** automated via randomized masking on dev, following
    ASSAY, to prune negative-transfer skills.
-4. **Verifier-first generation**: obtain a machine-checkable certificate
-   before generation, then constrain the weak model to satisfy it.
+4. **Verifier-first generation**: obtain a machine-checkable certificate before
+   generation, then constrain the weak model to satisfy it.

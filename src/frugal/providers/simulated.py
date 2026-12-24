@@ -84,9 +84,17 @@ class SimulatedProvider(ModelProvider):
         self.eta_scale = eta_scale
         self.copula_rho = copula_rho
 
-    def _rng(self, key: str) -> random.Random:
-        """Common random numbers across methods for paired variance reduction."""
-        digest = hashlib.sha256(f"{self.seed}:{self.model_id}:{key}".encode()).digest()
+    def _rng(self, key: str, *, shared: bool = False) -> random.Random:
+        """Common random numbers across methods for paired variance reduction.
+
+        ``shared=True`` strips ``model_id`` so that two tiers with the same
+        ``seed`` genuinely share the same latent task-difficulty draw.  This is
+        what makes ``copula_rho`` a real weak/strong error correlation rather
+        than a no-op.  Model-specific streams (idiosyncratic noise, confidence
+        noise, distractors) keep ``model_id`` in the hash.
+        """
+        ident = "" if shared else f":{self.model_id}"
+        digest = hashlib.sha256(f"{self.seed}{ident}:{key}".encode()).digest()
         return random.Random(int.from_bytes(digest[:8], "big"))
 
     def probability(self, task: Task, boost: dict[str, float] | None = None) -> float:
@@ -125,7 +133,9 @@ class SimulatedProvider(ModelProvider):
         # Gaussian copula: shared task difficulty + model-specific noise.
         # Marginal is EXACTLY Uniform(0,1) so P(correct) == p, while errors
         # across models remain correlated (rho = 0.55) without being nested.
-        z_common = self._rng(f"common:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
+        z_common = self._rng(
+            f"common:{task.id}:{attempt}:{temperature:.2f}", shared=True
+        ).gauss(0, 1)
         z_model = self._rng(f"idiosyncratic:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
         rho = self.copula_rho
         z = math.sqrt(rho) * z_common + math.sqrt(1.0 - rho) * z_model
@@ -145,6 +155,11 @@ class SimulatedProvider(ModelProvider):
                 * (1.0 + thinking / 220.0)
             )
         )
+        # ``concision`` models a frontier configured with a brevity protocol
+        # (e.g. 1.10/1.35 of default verbosity) without changing its latent
+        # capability profile.  Real providers enforce brevity via max_tokens.
+        concision = float(meta.get("concision", 1.0))
+        out_tokens = int(round(out_tokens * concision))
         out_tokens = max(8, min(out_tokens, max_tokens))
 
         # Chain-of-thought / scratchpad text is emitted, not merely assumed.
