@@ -78,6 +78,15 @@
 - **Reconciliation**: Updated `README.md`, `docs/THEORY.md`, `docs/EXPERIMENTS.md`, `docs/LIMITS.md` to the Gaussian-copula-calibrated numbers; regenerated all 3 SVG figures; re-ran 18 unit tests + `frugal doctor` (all pass); Makefile targets `oracle`, `strong-audit`, `audit` added.
 - **Open threat not yet resolved**: all 8 attacks share the simulator's assumptions. Next planned attack: a *structural* falsification that varies the simulator's own generative assumptions (boost saturation, verbosity gap, correlation rho) to see whether the conclusion survives a different world model.
 
+## 01:08 – 01:15 | World-model stress test (questioning the simulator itself)
+- **Action**: Parameterised `SimulatedProvider` (`weakest_weight`, `eta_base`, `eta_scale`, `copula_rho`), wrote `experiments/world_model_stress.py` and `docs/WORLD_MODEL_STRESS.md`.
+- **Evidence**: 21 perturbed world models; 20/21 under budget, 19/21 near parity AND under budget.
+- **Two failures identify load-bearing assumptions**:
+  - `copula_rho=0.0` (independent weak/strong errors) → +6.7pp gap; prompt-only triage escalates too rarely.
+  - `strong_verbosity=1.0` (frontier not verbose) → −5.1% token saving; budget constraint fails.
+- **Actionable output**: a 3-step pre-flight feasibility test for any real weak/strong pair (verbosity ratio, error correlation ρ, task externalisability).
+- **Meta-critique**: one-at-a-time perturbation misses interactions; combined `rho=0` + `verbosity=1.0` would be worse. Still, it converts an opaque simulation result into two measurable real-world quantities.
+
 ---
 
 ## Log continuation rule

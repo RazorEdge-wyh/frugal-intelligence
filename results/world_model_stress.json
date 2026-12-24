@@ -1,0 +1,239 @@
+{
+  "note": "Structural falsification of the simulator's own assumptions.",
+  "n_worlds": 21,
+  "under_budget": 20,
+  "near_parity_and_under_budget": 19,
+  "rows": [
+    {
+      "world": "baseline",
+      "gap": -0.05,
+      "token_saving": 0.1512,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "copula_rho=0.0",
+      "gap": 0.0667,
+      "token_saving": 0.1512,
+      "exo_acc": 0.7833,
+      "strong_acc": 0.85,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": false
+    },
+    {
+      "world": "copula_rho=0.25",
+      "gap": -0.0167,
+      "token_saving": 0.1512,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.8,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "copula_rho=0.8",
+      "gap": 0.0,
+      "token_saving": 0.1621,
+      "exo_acc": 0.7833,
+      "strong_acc": 0.7833,
+      "exo_tok": 271.2,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "copula_rho=0.95",
+      "gap": -0.0667,
+      "token_saving": 0.1621,
+      "exo_acc": 0.8,
+      "strong_acc": 0.7333,
+      "exo_tok": 271.2,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "eta_base=0.15",
+      "gap": -0.05,
+      "token_saving": 0.1512,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "eta_base=0.25",
+      "gap": -0.05,
+      "token_saving": 0.1512,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "eta_base=0.85",
+      "gap": -0.0667,
+      "token_saving": 0.1512,
+      "exo_acc": 0.8333,
+      "strong_acc": 0.7667,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "eta_base=1.0",
+      "gap": -0.05,
+      "token_saving": 0.161,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 271.6,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "weakest_weight=0.0",
+      "gap": -0.0167,
+      "token_saving": 0.1732,
+      "exo_acc": 0.85,
+      "strong_acc": 0.8333,
+      "exo_tok": 267.6,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "weakest_weight=0.15",
+      "gap": -0.0833,
+      "token_saving": 0.1732,
+      "exo_acc": 0.85,
+      "strong_acc": 0.7667,
+      "exo_tok": 267.6,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "weakest_weight=0.6",
+      "gap": -0.0667,
+      "token_saving": 0.1408,
+      "exo_acc": 0.7667,
+      "strong_acc": 0.7,
+      "exo_tok": 278.1,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "weakest_weight=0.85",
+      "gap": -0.1333,
+      "token_saving": 0.151,
+      "exo_acc": 0.7333,
+      "strong_acc": 0.6,
+      "exo_tok": 274.8,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "strong_verbosity=1.0",
+      "gap": -0.05,
+      "token_saving": -0.0509,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 269.9,
+      "strong_tok": 256.9,
+      "under_budget": false,
+      "within_5pp": true
+    },
+    {
+      "world": "strong_verbosity=1.15",
+      "gap": -0.05,
+      "token_saving": 0.0472,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 272.0,
+      "strong_tok": 285.5,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "strong_verbosity=1.55",
+      "gap": -0.05,
+      "token_saving": 0.2329,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 277.5,
+      "strong_tok": 361.8,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "strong_verbosity=1.8",
+      "gap": -0.05,
+      "token_saving": 0.314,
+      "exo_acc": 0.8167,
+      "strong_acc": 0.7667,
+      "exo_tok": 280.9,
+      "strong_tok": 409.4,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "scale_diff=0.1",
+      "gap": -0.0167,
+      "token_saving": 0.1512,
+      "exo_acc": 0.9,
+      "strong_acc": 0.8833,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "scale_diff=0.16",
+      "gap": -0.05,
+      "token_saving": 0.1512,
+      "exo_acc": 0.85,
+      "strong_acc": 0.8,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "scale_diff=0.3",
+      "gap": -0.0667,
+      "token_saving": 0.1512,
+      "exo_acc": 0.7833,
+      "strong_acc": 0.7167,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    },
+    {
+      "world": "scale_diff=0.4",
+      "gap": -0.0667,
+      "token_saving": 0.1512,
+      "exo_acc": 0.6833,
+      "strong_acc": 0.6167,
+      "exo_tok": 274.7,
+      "strong_tok": 323.7,
+      "under_budget": true,
+      "within_5pp": true
+    }
+  ]
+}

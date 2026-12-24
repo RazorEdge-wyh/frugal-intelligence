@@ -54,7 +54,9 @@ The first condition holds on tasks with **high externalisability** (knowledge, e
 
 ![Per-domain breakdown](results/figures/domain_breakdown.svg)
 
-**Adversarial audit (8 attacks, 2 damaging):** across 15 seeds only 7/15 meet the strict 5pp-parity-and-under-budget bar; the token saving is robust (16.9% mean), but the accuracy claim is seed-sensitive. The claim also depends on once-only accounting. See [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) and [`results/adversarial_audit.json`](results/adversarial_audit.json).
+**Adversarial audit (8 attacks, 2 damaging):** across 15 seeds only 7/15 meet the strict 5pp-parity-and-under-budget bar; the token saving is robust (16.9% mean), but the accuracy claim is seed-sensitive. The claim also depends on once-only accounting. See [`docs/ADVERSARIAL_AUDIT.md`](docs/ADVERSARIAL_AUDIT.md) and [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md).
+
+**World-model stress test (21 perturbed worlds):** 20/21 under budget, 19/21 near parity. The two failures identify the load-bearing assumptions: frontier verbosity asymmetry and ≥0.25 error correlation. See [`docs/WORLD_MODEL_STRESS.md`](docs/WORLD_MODEL_STRESS.md) for a 3-step pre-flight feasibility test for your own model pair.
 **Other negative results:** unselective cascading costs +53% tokens; naive sentence-split corpus scaling *reduces* accuracy; plan caching yields only modest gains; EXO captures 71.7% of the exact-knapsack oracle gain at matched budget. See [`docs/LIMITS.md`](docs/LIMITS.md).
 
 ---
@@ -114,11 +116,12 @@ src/frugal/
   cli.py                 `frugal doctor` / `frugal benchmark`
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen EXO config
 experiments/             ablation, dev tuning, budget sweep, multi-seed, oracle ceiling,
-                         adversarial audit (A1-A8), strong-baseline decomposition, real models
+                         adversarial audit (A1-A8), strong-baseline decomposition,
+                         world-model stress, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
 tests/                   18 unit tests incl. information-boundary enforcement
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
-                         RESEARCH_LOG, ADVERSARIAL_AUDIT
+                         RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS
 ```
 
 ---

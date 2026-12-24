@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress real-smoke figures
 
 PYTHON ?= python
 export PYTHONPATH := src:$(PYTHONPATH)
@@ -34,6 +34,9 @@ strong-audit:
 
 audit: oracle strong-audit
 	$(PYTHON) experiments/adversarial_audit.py
+
+world-stress:
+	$(PYTHON) experiments/world_model_stress.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

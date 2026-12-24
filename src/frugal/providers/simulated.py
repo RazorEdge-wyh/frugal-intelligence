@@ -70,11 +70,19 @@ class SimulatedProvider(ModelProvider):
         seed: int = 20261225,
         scale_base: float = 0.075,
         scale_diff: float = 0.22,
+        weakest_weight: float = 0.35,
+        eta_base: float = 0.40,
+        eta_scale: float = 0.60,
+        copula_rho: float = 0.55,
     ) -> None:
         super().__init__(profile)
         self.seed = seed
         self.scale_base = scale_base
         self.scale_diff = scale_diff
+        self.weakest_weight = weakest_weight
+        self.eta_base = eta_base
+        self.eta_scale = eta_scale
+        self.copula_rho = copula_rho
 
     def _rng(self, key: str) -> random.Random:
         """Common random numbers across methods for paired variance reduction."""
@@ -86,12 +94,13 @@ class SimulatedProvider(ModelProvider):
         if boost:
             # External information is never a perfect substitute on tasks with
             # low externalizability; see docs/THEORY.md, Proposition 3.
-            eta = 0.40 + 0.60 * task.externalizable
+            eta = self.eta_base + self.eta_scale * task.externalizable
             for c, delta in boost.items():
                 if c in caps:
                     caps[c] = max(0.0, min(1.0, caps[c] + eta * delta))
         return solve_probability(
-            task, caps, scale_base=self.scale_base, scale_diff=self.scale_diff
+            task, caps, scale_base=self.scale_base, scale_diff=self.scale_diff,
+            weakest_weight=self.weakest_weight,
         )
 
     def generate(
@@ -118,7 +127,7 @@ class SimulatedProvider(ModelProvider):
         # across models remain correlated (rho = 0.55) without being nested.
         z_common = self._rng(f"common:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
         z_model = self._rng(f"idiosyncratic:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
-        rho = 0.55
+        rho = self.copula_rho
         z = math.sqrt(rho) * z_common + math.sqrt(1.0 - rho) * z_model
         u = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
         correct = u < p
