@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit real-smoke figures
 
 PYTHON ?= python
 export PYTHONPATH := src:$(PYTHONPATH)
@@ -25,6 +25,15 @@ sweep:
 
 multiseed:
 	$(PYTHON) experiments/run_multiseed.py
+
+oracle:
+	$(PYTHON) experiments/oracle_ceiling.py
+
+strong-audit:
+	$(PYTHON) experiments/strong_baseline_audit.py
+
+audit: oracle strong-audit
+	$(PYTHON) experiments/adversarial_audit.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

@@ -113,11 +113,14 @@ class SimulatedProvider(ModelProvider):
         task = task or Task(id="synthetic", prompt=prompt, answer="", difficulty=0.5)
 
         p = self.probability(task, boost)
-        # Shared task difficulty (CRN) + model-specific noise: errors are
-        # correlated but NOT nested across models.
-        u_common = self._rng(f"common:{task.id}:{attempt}:{temperature:.2f}").random()
-        u_model = self._rng(f"idiosyncratic:{task.id}:{attempt}:{temperature:.2f}").random()
-        u = 0.55 * u_common + 0.45 * u_model
+        # Gaussian copula: shared task difficulty + model-specific noise.
+        # Marginal is EXACTLY Uniform(0,1) so P(correct) == p, while errors
+        # across models remain correlated (rho = 0.55) without being nested.
+        z_common = self._rng(f"common:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
+        z_model = self._rng(f"idiosyncratic:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
+        rho = 0.55
+        z = math.sqrt(rho) * z_common + math.sqrt(1.0 - rho) * z_model
+        u = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
         correct = u < p
         rng = self._rng(f"aux:{task.id}:{attempt}:{temperature:.2f}")
         answer = task.answer if correct else self._distractor(task, rng, attempt)

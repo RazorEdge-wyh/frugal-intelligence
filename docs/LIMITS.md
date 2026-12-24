@@ -7,12 +7,16 @@
 
 ## 1. Where external scaffolding cannot close the gap
 
-1. **Low-externalisability reasoning.** Novel abstraction, creative synthesis,
-   long-horizon planning with many dependent decisions, and unindexed world
-   knowledge have $\eta(x)\approx 0$. In our held-out test, the
-   low-externalisability stratum shows EXO `0.600` vs frontier `0.800`.
-   No amount of prompt wording substitutes for missing internal capacity here;
-   the only lever is selective escalation, which costs frontier tokens.
+1. **Low-externalisability reasoning & seed sensitivity.** Novel abstraction,
+   creative synthesis, long-horizon planning with many dependent decisions,
+   and unindexed world knowledge have $\eta(x)\approx 0$. In our held-out test
+   the low-externalisability stratum has only 5 tasks (EXO `1.000` vs frontier
+   `1.000` on the main seed thanks to frontier routing — too small a sample to
+   generalise); across 15 seeds the overall accuracy gap is `+4.3pp ± 8.2pp`
+   with only 7/15 within 5pp parity (adversarial attack A1). Token saving
+   (16.9%) is robust, but **accuracy parity is not seed-robust**. No prompt
+   wording substitutes for missing internal capacity here; the only lever is
+   selective escalation, which costs frontier tokens.
 2. **Exact-match fragility on real models.** Scaffolded prompts change output
    style (citations, commentary, JSON wrappers). A real deployment must
    evaluate with a task-appropriate grader (semantic / unit test / schema
@@ -38,6 +42,17 @@
    `frontier_threshold`) depend on the weak model's calibration. On real
    models, self-reported confidence is often uncalibrated; use a trained or
    temperature-scaled router (RouteLLM-style) before production.
+8. **A concision-optimised frontier can win the token constraint.** Under
+   strict CRN pairing (`results/strong_baseline_audit.json`), reducing frontier
+   verbosity 1.35→1.10 cuts its tokens from 323.7→248.7 while keeping accuracy
+   0.767. Against that baseline EXO wins accuracy (0.817) but *loses* the
+   strict token comparison (274.7 > 248.7). The headline result therefore
+   depends on the frontier baseline being verbose — a realistic assumption for
+   reasoning models but not a universal one.
+9. **The claim depends on once-only accounting.** Attack A3 shows that under
+   punitive double-counting of injected text, EXO exceeds the token budget by
+   11.8%. Correct accounting is defensible, but results must always be reported
+   with the explicit counting convention.
 
 ---
 

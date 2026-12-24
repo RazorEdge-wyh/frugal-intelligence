@@ -1,26 +1,26 @@
 [
   {
     "repeat": 1,
-    "accuracy": 0.8667,
-    "mean_tokens": 316.37,
+    "accuracy": 0.8167,
+    "mean_tokens": 319.53,
     "cache_hit_rate": 0.0
   },
   {
     "repeat": 2,
-    "accuracy": 0.8667,
-    "mean_tokens": 308.9,
+    "accuracy": 0.8167,
+    "mean_tokens": 312.07,
     "cache_hit_rate": 0.4667
   },
   {
     "repeat": 4,
-    "accuracy": 0.8667,
-    "mean_tokens": 305.17,
+    "accuracy": 0.8167,
+    "mean_tokens": 308.33,
     "cache_hit_rate": 0.7
   },
   {
     "repeat": 8,
-    "accuracy": 0.8667,
-    "mean_tokens": 303.3,
+    "accuracy": 0.8167,
+    "mean_tokens": 306.47,
     "cache_hit_rate": 0.8167
   }
 ]

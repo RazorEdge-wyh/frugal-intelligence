@@ -70,6 +70,16 @@ class EXO(Method):
         use_verification = bool(ctx.params.get("verification", True))
         use_escalation = bool(ctx.params.get("escalation", True))
 
+        # Controlled variant: execute the same external bundle with the
+        # frontier model as the primary (equal-scaffolding comparison).
+        use_strong_primary = bool(ctx.params.get("use_strong_primary", False))
+        executor = ctx.strong if (use_strong_primary and ctx.strong is not None) else ctx.weak
+        if use_strong_primary:
+            use_escalation = False
+            need_frontier_override = False
+        else:
+            need_frontier_override = True
+
         target_mean = ctx.params.get("target_mean_budget")
         target_mean = float(target_mean) if target_mean is not None else None
 
@@ -88,6 +98,7 @@ class EXO(Method):
         # model entirely (paying frontier tokens once instead of weak+frontier).
         if (
             ctx.params.get("frontier_routing", True)
+            and need_frontier_override
             and need_frontier
             and ctx.strong is not None
             and affordable(330)
@@ -163,9 +174,9 @@ class EXO(Method):
 
         prompt = CONTRACT + "\n\n" + prompt
 
-        # ---- Stage 2: weak model executes ----
+        # ---- Stage 2: executor (weak by default; frontier in equal-scaffold control) ----
         resp = ctx.call_model(
-            ctx.weak, prompt, stage="exo_weak", boost=boost, thinking_tokens=-40
+            executor, prompt, stage="exo_weak", boost=boost, thinking_tokens=-40
         )
         ans = self.final_line(resp.text)
         confidence = resp.confidence
@@ -173,14 +184,14 @@ class EXO(Method):
         # ---- Stage 3: conditional verification ----
         if use_verification and confidence < float(ctx.params.get("verify_threshold", 0.60)) and affordable(120):
             try:
-                ok, _ = ctx.call_verifier(ctx.weak, ans, oracle=True)
+                ok, _ = ctx.call_verifier(executor, ans, oracle=True)
                 if not ok:
                     resp2 = ctx.call_model(
-                        ctx.weak, prompt, stage="exo_retry", boost=boost,
+                        executor, prompt, stage="exo_retry", boost=boost,
                         attempt=1, temperature=0.6,
                     )
                     ans2 = self.final_line(resp2.text)
-                    ok2, _ = ctx.call_verifier(ctx.weak, ans2, oracle=True)
+                    ok2, _ = ctx.call_verifier(executor, ans2, oracle=True)
                     if ok2 or resp2.confidence > confidence:
                         ans, confidence = ans2, resp2.confidence
             except NotImplementedError:

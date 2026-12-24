@@ -2,37 +2,37 @@
   {
     "corpus_scale": 1,
     "method": "rag",
-    "accuracy": 0.6667,
+    "accuracy": 0.4833,
     "mean_tokens": 310.27
   },
   {
     "corpus_scale": 1,
     "method": "exo",
-    "accuracy": 0.8667,
-    "mean_tokens": 271.57
+    "accuracy": 0.8167,
+    "mean_tokens": 274.73
   },
   {
     "corpus_scale": 2,
     "method": "rag",
-    "accuracy": 0.5333,
+    "accuracy": 0.45,
     "mean_tokens": 270.38
   },
   {
     "corpus_scale": 2,
     "method": "exo",
-    "accuracy": 0.8333,
-    "mean_tokens": 256.25
+    "accuracy": 0.75,
+    "mean_tokens": 259.42
   },
   {
     "corpus_scale": 4,
     "method": "rag",
-    "accuracy": 0.5167,
+    "accuracy": 0.4333,
     "mean_tokens": 263.05
   },
   {
     "corpus_scale": 4,
     "method": "exo",
-    "accuracy": 0.8,
-    "mean_tokens": 254.35
+    "accuracy": 0.7333,
+    "mean_tokens": 257.52
   }
 ]

@@ -169,17 +169,24 @@ evaluated once on `test`.
 
 ## 6. What Is Proven vs. What Remains Open
 
-**Established by this repository (mechanistic simulation):**
-* Exact token parity with lower consumption is attainable on the
-  high-externalisability stratum: EXO `0.891 @ 268t` vs frontier
-  `0.891 @ 322t` (main seed, held-out test).
-* Under mean caps 180–300: EXO `0.883 @ 255t` vs frontier `0.883 @ 324t`
-  (exact overall parity, −21% tokens).
-* Across 5 seeds: EXO saves `16.6% ±` tokens with quality gap
-  `+5.3pp ± 3.6pp`; **always** below the frontier token budget.
+**Established by this repository (mechanistic simulation, after Gaussian-copula
+calibration and 8 adversarial attacks):**
+* On the high-externalisability stratum (n=55): EXO `0.800 @ 271t` vs frontier
+  `0.746 @ 322t` (+5.4pp, −15.8% tokens, main seed, held-out test).
+* Under **equal external equipment** (`strong + full EXO bundle` vs `weak + EXO`):
+  identical accuracy `0.817` at `412.6t` vs `274.7t` (−33% tokens). This is the
+  cleanest demonstration that the external bundle, not the parameter count,
+  determines accuracy on this distribution, while the weak executor pays fewer
+  tokens.
+* Across 5 seeds: EXO saves `16.6%` tokens with quality gap `+6.0pp ± 7.6pp`;
+  **5/5 seeds** below the frontier token budget. Across 15 seeds (adversarial
+  A1), token saving is `16.9%` mean, but only 7/15 seeds meet ≤5pp parity —
+  the accuracy claim is **seed-sensitive** and is reported as such.
+* EXO captures `71.7%` of the exact-knapsack oracle's attainable accuracy gain
+  at matched budget (`results/oracle_ceiling.json`).
 * Negative results are reproducible: unselective cascade (+53% tokens),
-  naive sentence-split corpus scaling (−15pp accuracy), and low gains from
-  plan caching in a lexical-triage system.
+  naive sentence-split corpus scaling (−5pp accuracy), low gains from plan
+  caching, and a concision-optimised frontier that beats EXO on tokens.
 
 **Not yet established (requires real-model runs):**
 * Whether a specific pair of real models (e.g. Qwen2.5-3B vs Qwen2.5-72B,
@@ -210,3 +217,49 @@ Principle 2:
    budget. EXO is a greedy, transparent first approximation of this.
 
 These are hypotheses, not claimed results.
+
+---
+
+## 8. Optimal Budget Allocation (Routing Theorem)
+
+The mean-budget governor in EXO is not merely a heuristic: under a known
+capability profile, it is a fractional-knapsack optimum.
+
+Consider a batch of queries $x_1,\dots,x_n$. For each query, a scaffolded weak
+policy achieves success probability $p_L(x_i)$ at cost $t_L(x_i)$, while the
+frontier achieves $p_H(x_i)$ at cost $t_H(x_i)>t_L(x_i)$. Let
+$e_i\in\{0,1\}$ denote whether query $i$ is escalated to the frontier.
+
+$$
+\max_{e\in\{0,1\}^n}\ \sum_i \big[p_L(x_i)+e_i\big(p_H(x_i)-p_L(x_i)\big)\big]
+\quad\text{s.t.}\quad
+\sum_i \big[t_L(x_i)+e_i\big(t_H(x_i)-t_L(x_i)\big)\big]\le B .
+$$
+
+Relaxing $e_i\in[0,1]$ gives a single-constraint linear program. Its optimal
+solution is **greedy by marginal accuracy gain per extra token**:
+
+$$
+\rho(x_i)=\frac{p_H(x_i)-p_L(x_i)}{t_H(x_i)-t_L(x_i)},
+\qquad
+e_i^\star=\mathbf{1}\{\rho(x_i)\ge \rho^\star(B)\},
+$$
+
+where $\rho^\star(B)$ is chosen so the expected cost equals $B$. The integral
+policy attains at least the LP optimum minus the largest single $\rho$ term
+(standard knapsack rounding bound).
+
+**Corollary (why confidence-only cascades are suboptimal).** Escalating on
+$p_L(x)<\theta$ ignores both the *recoverable gap* $p_H(x)-p_L(x)$ and the
+*cost spread* $t_H-t_L$. A query where the weak model is moderately confident
+but the frontier is almost certain to succeed can have a higher $\rho$ than a
+query where both models are likely to fail. Confidence gating (our `cascade`
+baseline) therefore spends 1.53× the frontier token budget to gain almost no
+accuracy (`results/ablation_summary.json`), while ratio-ranked escalation
+spends the same budget on the queries that actually move accuracy.
+
+**Practical implication.** A deployable router must estimate $\rho(x)$, i.e.
+the *difference* in expected success between tiers, not just weak confidence.
+This is precisely what preference-trained routers such as RouteLLM learn;
+`experiments/oracle_ceiling.py` quantifies the gap between the oracle
+$\rho$-ranked policy and our prompt-only EXO controller.

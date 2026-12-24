@@ -1,0 +1,68 @@
+{
+  "note": "ORACLE UPPER BOUND using simulator latent probabilities; diagnostic only.",
+  "exo_weak_mean_tokens": 254.93,
+  "strong_mean_tokens": 323.67,
+  "strong_accuracy": 0.7667,
+  "exo_realized": {
+    "accuracy": 0.8167,
+    "tokens": 274.73
+  },
+  "knapsack_oracle": [
+    {
+      "target_mean_tokens": 255,
+      "escalate_count": 11,
+      "expected_accuracy": 0.7688,
+      "realized_accuracy": 0.7667,
+      "realized_tokens": 252.12
+    },
+    {
+      "target_mean_tokens": 270,
+      "escalate_count": 26,
+      "expected_accuracy": 0.8107,
+      "realized_accuracy": 0.8,
+      "realized_tokens": 267.12
+    },
+    {
+      "target_mean_tokens": 285,
+      "escalate_count": 39,
+      "expected_accuracy": 0.8356,
+      "realized_accuracy": 0.8333,
+      "realized_tokens": 282.12
+    },
+    {
+      "target_mean_tokens": 300,
+      "escalate_count": 49,
+      "expected_accuracy": 0.8468,
+      "realized_accuracy": 0.8167,
+      "realized_tokens": 295.95
+    },
+    {
+      "target_mean_tokens": 315,
+      "escalate_count": 55,
+      "expected_accuracy": 0.8492,
+      "realized_accuracy": 0.8,
+      "realized_tokens": 311.87
+    },
+    {
+      "target_mean_tokens": 325,
+      "escalate_count": 59,
+      "expected_accuracy": 0.8508,
+      "realized_accuracy": 0.7667,
+      "realized_tokens": 321.45
+    },
+    {
+      "target_mean_tokens": 340,
+      "escalate_count": 60,
+      "expected_accuracy": 0.8512,
+      "realized_accuracy": 0.7667,
+      "realized_tokens": 323.67
+    },
+    {
+      "target_mean_tokens": 360,
+      "escalate_count": 60,
+      "expected_accuracy": 0.8512,
+      "realized_accuracy": 0.7667,
+      "realized_tokens": 323.67
+    }
+  ]
+}

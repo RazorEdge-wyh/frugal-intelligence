@@ -34,27 +34,28 @@ The first condition holds on tasks with **high externalisability** (knowledge, e
 
 | Method | Accuracy | 95% CI | Mean tokens | vs frontier | Frontier calls |
 |---|---:|---:|---:|---:|---:|
-| `direct_strong` (frontier baseline) | 0.883 | [0.800, 0.950] | 323.7 | 1.00× | 100% |
-| **`exo`** (weak + selective scaffold) | **0.867** | [0.783, 0.950] | **271.6** | **0.84×** | 7% |
-| `cascade` (confidence-gated) | 0.867 | [0.783, 0.950] | 496.2 | 1.53× | 98% |
-| `rag` | 0.667 | [0.550, 0.783] | 310.3 | 0.96× | 0% |
-| `verification` | 0.583 | [0.450, 0.717] | 444.6 | 1.37× | 0% |
-| `tools` | 0.517 | [0.383, 0.650] | 139.2 | 0.43× | 0% |
-| `skills` | 0.517 | [0.383, 0.650] | 188.2 | 0.58× | 0% |
-| `prompt_program` | 0.483 | [0.350, 0.617] | 180.1 | 0.56× | 0% |
-| `external_cot` | 0.433 | [0.317, 0.567] | 211.4 | 0.65× | 0% |
-| `direct_weak` (unaided weak baseline) | 0.400 | [0.283, 0.533] | 136.5 | 0.42× | 0% |
+| **`exo`** (weak + selective scaffold) | **0.817** | [0.717, 0.917] | **274.7** | **0.85×** | 7% |
+| `direct_strong` (frontier baseline) | 0.767 | [0.650, 0.867] | 323.7 | 1.00× | 100% |
+| `cascade` (confidence-gated) | 0.750 | [0.633, 0.850] | 496.4 | 1.53× | 98% |
+| `verification` | 0.617 | [0.483, 0.733] | 406.3 | 1.26× | 0% |
+| `rag` | 0.483 | [0.367, 0.617] | 310.3 | 0.96× | 0% |
+| `tools` | 0.467 | [0.333, 0.600] | 139.2 | 0.43× | 0% |
+| `skills` | 0.433 | [0.317, 0.567] | 188.2 | 0.58× | 0% |
+| `prompt_program` | 0.367 | [0.250, 0.500] | 180.1 | 0.56× | 0% |
+| `direct_weak` (unaided weak baseline) | 0.317 | [0.200, 0.433] | 136.5 | 0.42× | 0% |
+| `external_cot` | 0.317 | [0.200, 0.433] | 211.4 | 0.65× | 0% |
 
-**Exact-parity regimes** (full data in `results/*.json`):
-* Under mean token caps 180–300: `exo` **0.883 @ 254.9t** vs frontier **0.883 @ 323.7t** (−21.3% tokens).
-* High-externalisability stratum (n=55): `exo` **0.891 @ 268t** vs frontier **0.891 @ 322t** (−16.8% tokens).
-* 5-seed robustness: mean quality gap **+5.3pp ± 3.6pp**, token saving **+16.6%**, **5/5 seeds under budget**.
+**Parity / dominance regimes** (full data in `results/*.json`):
+* High-externalisability stratum (n=55): `exo` **0.800 @ 271t** vs frontier **0.746 @ 322t** (+5.4pp, −15.8% tokens).
+* Equal external equipment (`strong + full EXO bundle`): **0.817 @ 412.6t** vs `weak + EXO` **0.817 @ 274.7t** — equal accuracy, −33% tokens (`results/strong_baseline_audit.json`).
+* 5-seed robustness: mean quality gap **+6.0pp ± 7.6pp**, token saving **+16.6%**, **5/5 seeds under budget**.
 
 ![Budget frontier](results/figures/budget_frontier.svg)
 
 ![Per-domain breakdown](results/figures/domain_breakdown.svg)
 
-**Negative results are included, not hidden:** unselective cascading costs +53% tokens; naive sentence-split corpus scaling *reduces* accuracy; plan caching yields only modest gains under lexical triage. See [`docs/LIMITS.md`](docs/LIMITS.md).
+**Adversarial audit (8 attacks, 2 damaging):** across 15 seeds only 7/15 meet the strict 5pp-parity-and-under-budget bar; the token saving is robust (16.9% mean), but the accuracy claim is seed-sensitive. The claim also depends on once-only accounting. See [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) and [`results/adversarial_audit.json`](results/adversarial_audit.json).
+**Other negative results:** unselective cascading costs +53% tokens; naive sentence-split corpus scaling *reduces* accuracy; plan caching yields only modest gains; EXO captures 71.7% of the exact-knapsack oracle gain at matched budget. See [`docs/LIMITS.md`](docs/LIMITS.md).
 
 ---
 
@@ -112,10 +113,12 @@ src/frugal/
     metrics.py           bootstrap CI, Pareto frontier, summaries
   cli.py                 `frugal doctor` / `frugal benchmark`
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen EXO config
-experiments/             ablation, dev tuning, budget sweep, multi-seed, real models
+experiments/             ablation, dev tuning, budget sweep, multi-seed, oracle ceiling,
+                         adversarial audit (A1-A8), strong-baseline decomposition, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
 tests/                   18 unit tests incl. information-boundary enforcement
-docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES
+docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
+                         RESEARCH_LOG, ADVERSARIAL_AUDIT
 ```
 
 ---
