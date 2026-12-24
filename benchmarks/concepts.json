@@ -1,0 +1,8 @@
+{
+  "source": "dev split only; hand-audited protocol rules",
+  "concepts": [
+    "Always respect operator precedence and sign.",
+    "Ground factual claims in the given passages only.",
+    "Emit valid JSON with exactly the requested keys."
+  ]
+}

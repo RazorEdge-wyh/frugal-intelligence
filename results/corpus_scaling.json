@@ -1,0 +1,38 @@
+[
+  {
+    "corpus_scale": 1,
+    "method": "rag",
+    "accuracy": 0.6667,
+    "mean_tokens": 310.27
+  },
+  {
+    "corpus_scale": 1,
+    "method": "exo",
+    "accuracy": 0.8667,
+    "mean_tokens": 271.57
+  },
+  {
+    "corpus_scale": 2,
+    "method": "rag",
+    "accuracy": 0.5333,
+    "mean_tokens": 270.38
+  },
+  {
+    "corpus_scale": 2,
+    "method": "exo",
+    "accuracy": 0.8333,
+    "mean_tokens": 256.25
+  },
+  {
+    "corpus_scale": 4,
+    "method": "rag",
+    "accuracy": 0.5167,
+    "mean_tokens": 263.05
+  },
+  {
+    "corpus_scale": 4,
+    "method": "exo",
+    "accuracy": 0.8,
+    "mean_tokens": 254.35
+  }
+]

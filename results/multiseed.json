@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    20261225,
+    1,
+    42,
+    1337,
+    9999
+  ],
+  "rows": [
+    {
+      "seed": 20261225,
+      "strong_acc": 0.8833,
+      "exo_acc": 0.8667,
+      "gap": 0.0167,
+      "strong_tokens": 323.67,
+      "exo_tokens": 271.57,
+      "token_saving": 0.161,
+      "under_budget": true,
+      "hi_strong_acc": 0.8909,
+      "hi_exo_acc": 0.8909,
+      "hi_gap": 0.0,
+      "hi_tokens": 267.65,
+      "hi_strong_tokens": 322.15
+    },
+    {
+      "seed": 1,
+      "strong_acc": 0.9667,
+      "exo_acc": 0.9,
+      "gap": 0.0667,
+      "strong_tokens": 323.67,
+      "exo_tokens": 267.6,
+      "token_saving": 0.1732,
+      "under_budget": true,
+      "hi_strong_acc": 0.9636,
+      "hi_exo_acc": 0.9091,
+      "hi_gap": 0.0545,
+      "hi_tokens": 263.33,
+      "hi_strong_tokens": 322.15
+    },
+    {
+      "seed": 42,
+      "strong_acc": 0.9333,
+      "exo_acc": 0.8667,
+      "gap": 0.0667,
+      "strong_tokens": 323.67,
+      "exo_tokens": 274.73,
+      "token_saving": 0.1512,
+      "under_budget": true,
+      "hi_strong_acc": 0.9273,
+      "hi_exo_acc": 0.8727,
+      "hi_gap": 0.0546,
+      "hi_tokens": 271.11,
+      "hi_strong_tokens": 322.15
+    },
+    {
+      "seed": 1337,
+      "strong_acc": 0.95,
+      "exo_acc": 0.85,
+      "gap": 0.1,
+      "strong_tokens": 323.67,
+      "exo_tokens": 268.03,
+      "token_saving": 0.1719,
+      "under_budget": true,
+      "hi_strong_acc": 0.9455,
+      "hi_exo_acc": 0.8364,
+      "hi_gap": 0.1091,
+      "hi_tokens": 263.33,
+      "hi_strong_tokens": 322.15
+    },
+    {
+      "seed": 9999,
+      "strong_acc": 0.9333,
+      "exo_acc": 0.9167,
+      "gap": 0.0167,
+      "strong_tokens": 323.67,
+      "exo_tokens": 268.03,
+      "token_saving": 0.1719,
+      "under_budget": true,
+      "hi_strong_acc": 0.9273,
+      "hi_exo_acc": 0.9091,
+      "hi_gap": 0.0182,
+      "hi_tokens": 263.33,
+      "hi_strong_tokens": 322.15
+    }
+  ],
+  "mean_hi_gap": 0.0473,
+  "std_hi_gap": 0.0419,
+  "mean_hi_token_saving": 0.1751,
+  "mean_gap": 0.0534,
+  "std_gap": 0.0361,
+  "mean_token_saving": 0.1658,
+  "all_under_budget": true
+}

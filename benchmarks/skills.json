@@ -1,0 +1,111 @@
+{
+  "arithmetic_protocol": {
+    "instruction": "Arithmetic protocol: extract the expression, respect operator precedence, check units and sign, then give one number.",
+    "targets": {
+      "computation": 0.3,
+      "format": 0.1
+    },
+    "triggers": [
+      "expr",
+      "计算",
+      "calculate",
+      "multiply",
+      "percent",
+      "total",
+      "remain"
+    ],
+    "negative_on": []
+  },
+  "evidence_grounding": {
+    "instruction": "Evidence protocol: answer strictly from the provided passages; cite the passage id; if absent, say unknown.",
+    "targets": {
+      "knowledge": 0.26,
+      "multi_hop": 0.14,
+      "format": 0.1
+    },
+    "triggers": [
+      "according to",
+      "passage",
+      "corpus",
+      "document",
+      "evidence",
+      "事实",
+      "根据"
+    ],
+    "negative_on": [
+      "pure_reasoning"
+    ]
+  },
+  "json_format": {
+    "instruction": "Format protocol: output valid JSON only, with exactly the requested keys and no prose.",
+    "targets": {
+      "format": 0.42,
+      "planning": 0.3
+    },
+    "triggers": [
+      "json",
+      "schema",
+      "keys",
+      "format",
+      "格式",
+      "表格"
+    ],
+    "negative_on": []
+  },
+  "step_decomposition": {
+    "instruction": "Decomposition protocol: enumerate short steps, verify each step, then commit to a single final answer.",
+    "targets": {
+      "planning": 0.42,
+      "reasoning": 0.2
+    },
+    "triggers": [
+      "steps",
+      "procedure",
+      "sequence",
+      "plan",
+      "步骤",
+      "流程",
+      "顺序"
+    ],
+    "negative_on": []
+  },
+  "logic_check": {
+    "instruction": "Logic protocol: state the premises, test the contrapositive, and avoid affirming the consequent.",
+    "targets": {
+      "reasoning": 0.24,
+      "format": 0.06
+    },
+    "triggers": [
+      "if ",
+      "all ",
+      "therefore",
+      "logical",
+      "valid",
+      "implication",
+      "推理",
+      "逻辑"
+    ],
+    "negative_on": []
+  },
+  "multi_hop_bridge": {
+    "instruction": "Bridge protocol: identify the intermediate entity from the first passage, then resolve the second passage.",
+    "targets": {
+      "multi_hop": 0.34,
+      "knowledge": 0.1
+    },
+    "triggers": [
+      "inventor",
+      "born",
+      "author",
+      "founded",
+      "then",
+      "bridge",
+      "who",
+      "哪一年",
+      "出生"
+    ],
+    "negative_on": [
+      "computation"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+"""External scaffolding methods."""
+
+from .base import Environment, Method, MethodContext, PublicTask
+from .cot_external import ExternalCoT
+from .direct import DirectStrong, DirectWeak
+from .exo import EXO
+from .prompt_program import PromptProgram
+from .rag import RAG
+from .routing import ConfidenceCascade
+from .skills import SkillRouted
+from .tools import ToolAugmented
+from .verification import AdaptiveVerification
+
+METHODS: dict[str, type[Method]] = {
+    "direct_weak": DirectWeak,
+    "direct_strong": DirectStrong,
+    "prompt_program": PromptProgram,
+    "external_cot": ExternalCoT,
+    "tools": ToolAugmented,
+    "skills": SkillRouted,
+    "rag": RAG,
+    "verification": AdaptiveVerification,
+    "cascade": ConfidenceCascade,
+    "exo": EXO,
+}
+
+__all__ = [
+    "Environment", "Method", "MethodContext", "PublicTask", "METHODS",
+    "DirectWeak", "DirectStrong", "PromptProgram", "ExternalCoT",
+    "ToolAugmented", "SkillRouted", "RAG", "AdaptiveVerification",
+    "ConfidenceCascade", "EXO",
+]

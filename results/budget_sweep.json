@@ -1,0 +1,78 @@
+{
+  "strong_accuracy": 0.8833,
+  "strong_mean_tokens": 323.67,
+  "points": [
+    {
+      "target_mean_budget": 180,
+      "accuracy": 0.8833,
+      "gap_vs_strong": 0.0,
+      "mean_tokens": 254.93,
+      "token_ratio_vs_strong": 0.7876,
+      "strong_call_rate": 0.0,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 220,
+      "accuracy": 0.8833,
+      "gap_vs_strong": 0.0,
+      "mean_tokens": 254.93,
+      "token_ratio_vs_strong": 0.7876,
+      "strong_call_rate": 0.0,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 260,
+      "accuracy": 0.8833,
+      "gap_vs_strong": 0.0,
+      "mean_tokens": 254.93,
+      "token_ratio_vs_strong": 0.7876,
+      "strong_call_rate": 0.0,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 300,
+      "accuracy": 0.8833,
+      "gap_vs_strong": 0.0,
+      "mean_tokens": 255.37,
+      "token_ratio_vs_strong": 0.789,
+      "strong_call_rate": 0.0,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 325,
+      "accuracy": 0.8667,
+      "gap_vs_strong": 0.0167,
+      "mean_tokens": 259.33,
+      "token_ratio_vs_strong": 0.8012,
+      "strong_call_rate": 0.0,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 360,
+      "accuracy": 0.8667,
+      "gap_vs_strong": 0.0167,
+      "mean_tokens": 271.57,
+      "token_ratio_vs_strong": 0.839,
+      "strong_call_rate": 0.0667,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 420,
+      "accuracy": 0.8667,
+      "gap_vs_strong": 0.0167,
+      "mean_tokens": 271.57,
+      "token_ratio_vs_strong": 0.839,
+      "strong_call_rate": 0.0667,
+      "under_budget": true
+    },
+    {
+      "target_mean_budget": 520,
+      "accuracy": 0.8667,
+      "gap_vs_strong": 0.0167,
+      "mean_tokens": 278.37,
+      "token_ratio_vs_strong": 0.86,
+      "strong_call_rate": 0.0667,
+      "under_budget": true
+    }
+  ]
+}

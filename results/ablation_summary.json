@@ -1,0 +1,192 @@
+{
+  "strong_accuracy": 0.8833,
+  "strong_mean_tokens": 323.67,
+  "strong_mean_cost_usd": 0.00274117,
+  "budget_limit": 323.67,
+  "methods": [
+    {
+      "method": "direct_weak",
+      "n": 60,
+      "accuracy": 0.4,
+      "ci95": [
+        0.2833,
+        0.5333
+      ],
+      "mean_tokens": 136.4667,
+      "mean_model_tokens": 136.4667,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 0.4216,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "prompt_program",
+      "n": 60,
+      "accuracy": 0.4833,
+      "ci95": [
+        0.35,
+        0.6167
+      ],
+      "mean_tokens": 180.1333,
+      "mean_model_tokens": 180.1333,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 0.5565,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "external_cot",
+      "n": 60,
+      "accuracy": 0.4333,
+      "ci95": [
+        0.3167,
+        0.5667
+      ],
+      "mean_tokens": 211.4333,
+      "mean_model_tokens": 211.4333,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 0.6532,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "tools",
+      "n": 60,
+      "accuracy": 0.5167,
+      "ci95": [
+        0.3833,
+        0.65
+      ],
+      "mean_tokens": 139.2,
+      "mean_model_tokens": 139.2,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 0.4301,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "skills",
+      "n": 60,
+      "accuracy": 0.5167,
+      "ci95": [
+        0.3833,
+        0.65
+      ],
+      "mean_tokens": 188.25,
+      "mean_model_tokens": 188.25,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 0.5816,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "rag",
+      "n": 60,
+      "accuracy": 0.6667,
+      "ci95": [
+        0.55,
+        0.7833
+      ],
+      "mean_tokens": 310.2667,
+      "mean_model_tokens": 310.2667,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0001,
+      "token_ratio_vs_strong": 0.9586,
+      "budget_pass_rate": 0.55,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "verification",
+      "n": 60,
+      "accuracy": 0.5833,
+      "ci95": [
+        0.45,
+        0.7167
+      ],
+      "mean_tokens": 444.5833,
+      "mean_model_tokens": 444.5833,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0001,
+      "token_ratio_vs_strong": 1.3736,
+      "budget_pass_rate": 0.4,
+      "strong_call_rate": 0.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "cascade",
+      "n": 60,
+      "accuracy": 0.8667,
+      "ci95": [
+        0.7833,
+        0.95
+      ],
+      "mean_tokens": 496.2333,
+      "mean_model_tokens": 496.2333,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0028,
+      "token_ratio_vs_strong": 1.5332,
+      "budget_pass_rate": 0.0167,
+      "strong_call_rate": 0.9833,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "exo",
+      "n": 60,
+      "accuracy": 0.8667,
+      "ci95": [
+        0.7833,
+        0.95
+      ],
+      "mean_tokens": 271.5667,
+      "mean_model_tokens": 271.5667,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0002,
+      "token_ratio_vs_strong": 0.839,
+      "budget_pass_rate": 0.7833,
+      "strong_call_rate": 0.0667,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "direct_strong",
+      "n": 60,
+      "accuracy": 0.8833,
+      "ci95": [
+        0.8,
+        0.95
+      ],
+      "mean_tokens": 323.6667,
+      "mean_model_tokens": 323.6667,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0027,
+      "token_ratio_vs_strong": 1.0,
+      "budget_pass_rate": 0.55,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  ],
+  "pareto": [
+    "direct_strong",
+    "direct_weak",
+    "exo",
+    "tools"
+  ],
+  "meta": {
+    "simulator": true,
+    "split": "test",
+    "seed": 20261225,
+    "corpus_scale": 1,
+    "repeat": 1,
+    "note": "Mechanistic simulation, not real-model empirical evidence."
+  }
+}

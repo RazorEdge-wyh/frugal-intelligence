@@ -1,0 +1,50 @@
+# Verified References
+
+arXiv IDs verified via `export.arxiv.org/api/query` on 2026-12-25. Numbers
+quoted in `docs/TAXONOMY.md` are as reported by the cited sources; several are
+preprints or industry reports and should be treated as directional until
+independently replicated.
+
+## Scaling, efficiency & small models
+- Belcak et al. (2025). *Small Language Models are the Future of Agentic AI.* [arXiv:2506.02153](https://arxiv.org/abs/2506.02153)
+- Snell et al. (2024). *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters.* [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
+- Sui et al. (2025). *Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models.* [arXiv:2503.16419](https://arxiv.org/abs/2503.16419)
+- *Reasoning on a Budget: A Survey of Adaptive and Controllable Test-Time Compute in LLMs.* [arXiv:2507.02076](https://arxiv.org/abs/2507.02076)
+- *Making Small Language Models Efficient Reasoners: Intervention, Supervision, Reinforcement* (TLDR). [arXiv:2505.07961](https://arxiv.org/abs/2505.07961)
+
+## Prompt programs & selective scaffolding
+- Kim et al. (2025). *Guiding Reasoning in Small Language Models with LLM Assistance* (SMART). [arXiv:2504.09923](https://arxiv.org/abs/2504.09923)
+- Yaron et al. (2025). *Humains-Junior: A 3.8B Language Model Achieving GPT-4o-Level Factual Accuracy by Directed Exoskeleton Reasoning.* [arXiv:2510.25933](https://arxiv.org/abs/2510.25933)
+- *Efficient Thought Space Exploration Through Strategic Intervention* (HPR, AAAI 2026). [arXiv:2511.10038](https://arxiv.org/abs/2511.10038)
+- *Evaluating the Effectiveness of Black-Box Prompt Optimization as the Scale of LLMs Continues to Grow.* [arXiv:2505.08303](https://arxiv.org/abs/2505.08303)
+- Khattab et al. (2023). *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.* [arXiv:2310.03714](https://arxiv.org/abs/2310.03714)
+
+## Tools & verification
+- Gao et al. (2022). *PAL: Program-aided Language Models.* [arXiv:2211.10435](https://arxiv.org/abs/2211.10435)
+- Chen et al. (2022). *Program of Thoughts Prompting* (PoT). [arXiv:2211.12588](https://arxiv.org/abs/2211.12588)
+- Yao et al. (2022). *ReAct: Synergizing Reasoning and Acting in Language Models.* [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
+- *T1: Tool-integrated Verification for Test-time Compute Scaling in Small Language Models.* [arXiv:2504.04718](https://arxiv.org/abs/2504.04718)
+- *R1-Code-Interpreter: LLMs Reason with Code via Supervised and Multi-stage Reinforcement Learning.* [arXiv:2505.21668](https://arxiv.org/abs/2505.21668)
+- Wang et al. (2022). *Self-Consistency Improves Chain of Thought Reasoning in Language Models.* [arXiv:2203.11171](https://arxiv.org/abs/2203.11171)
+- Yao et al. (2023). *Tree of Thoughts: Deliberate Problem Solving with Large Language Models.* [arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
+- *Incentivizing LLMs to Self-Verify Their Answers.* [arXiv:2506.01369](https://arxiv.org/abs/2506.01369)
+- *Sampling-Efficient Test-Time Scaling: Self-Estimating the Best-of-N Sampling in Early Decoding* (ST-BoN, NeurIPS 2025 Spotlight). [arXiv:2503.01422](https://arxiv.org/abs/2503.01422)
+- *Optimal Stopping vs Best-of-N* / Pandora's Box stopping. [arXiv:2510.01394](https://arxiv.org/abs/2510.01394)
+
+## Retrieval & memory
+- *Less LLM, More Documents: Searching for Improved RAG.* [arXiv:2510.02657](https://arxiv.org/abs/2510.02657)
+- *Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection.* [arXiv:2310.11511](https://arxiv.org/abs/2310.11511)
+- *Corrective Retrieval Augmented Generation* (CRAG). [arXiv:2401.15884](https://arxiv.org/abs/2401.15884)
+- *LazyLLM: Dynamic Token Pruning for Efficient Long Context LLM Inference.* [arXiv:2407.14057](https://arxiv.org/abs/2407.14057)
+- *Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents.* [arXiv:2506.14852](https://arxiv.org/abs/2506.14852)
+
+## Routing & cascading
+- Ong et al. (2025). *RouteLLM: Learning to Route LLMs with Preference Data* (ICLR 2025). [arXiv:2406.18665](https://arxiv.org/abs/2406.18665)
+- Chen et al. (2023). *FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance.* [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
+
+## Skills / agentic systems
+- ASSAY (2025/2026) — causal skill masking on AppWorld / tau-bench.
+- WebDev-Skills-Bench (2026) — controlled study of 31 public skills on 1,000 tasks.
+- AgentSlimming (ACL 2025/2026) — multi-agent workflow compression.
+- SUPERVISORAGENT (2025). [arXiv:2510.26585](https://arxiv.org/abs/2510.26585)
+- LatentMAS (2025). [arXiv:2511.20639](https://arxiv.org/abs/2511.20639)

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Frugal Intelligence: Token-Efficient External Scaffolding as a Substitute for Parametric Scale"
+message: "If you use this repository in research, please cite it."
+type: software
+authors:
+  - name: "Frugal Intelligence Research"
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+keywords:
+  - small language models
+  - external scaffolding
+  - token efficiency
+  - retrieval-augmented generation
+  - model routing
+  - test-time compute

@@ -1,0 +1,73 @@
+{
+  "strong_accuracy": 1.0,
+  "strong_mean_tokens": 56.0,
+  "strong_mean_cost_usd": 0.000185,
+  "budget_limit": 56.0,
+  "methods": [
+    {
+      "method": "direct_weak",
+      "n": 1,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_tokens": 56.0,
+      "mean_model_tokens": 56.0,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 1.0,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "exo",
+      "n": 1,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 239.0,
+      "mean_model_tokens": 225.0,
+      "mean_overhead_tokens": 14.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": 4.2679,
+      "budget_pass_rate": 0.0,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "direct_strong",
+      "n": 1,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_tokens": 56.0,
+      "mean_model_tokens": 56.0,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0002,
+      "token_ratio_vs_strong": 1.0,
+      "budget_pass_rate": 1.0,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  ],
+  "pareto": [
+    "direct_strong",
+    "direct_weak"
+  ],
+  "meta": {
+    "simulator": false,
+    "smoke": true,
+    "base_url": "https://text.pollinations.ai/openai",
+    "weak_model": "openai-fast",
+    "strong_model": "openai-fast",
+    "split": "test",
+    "n_tasks": 1,
+    "note": "Single-model smoke test; not a weak-vs-strong comparison."
+  }
+}
