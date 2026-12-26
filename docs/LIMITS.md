@@ -133,7 +133,10 @@ Final measured state:
     confidence is nearly calibrated.  With overconfidence bias 0.20 and noise
     0.25 it drops to 8/15 feasible seeds, while `blind_short` holds 15/15.
     Real small-model confidence is typically poorly calibrated, so confidence
-    routing alone is not a deployable substitute for a short judge.
+    routing alone is not a deployable substitute for a short judge.  Gating
+    the short judge on weak confidence is worse still (6/15 feasible seeds),
+    because overconfidence suppresses the judge calls that would have caught
+    the error.
 20. **Real short-judge protocol compliance** (`results/real_judge_probe.json`):
     a 4-call probe on the anonymous endpoint produced **0/4** ACCEPT/REJECT
     compliance — the model answered the question instead of judging, so

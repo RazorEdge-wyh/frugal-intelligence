@@ -182,6 +182,17 @@ def test_zero_judge_deployable_baseline_never_calls_frontier_judge():
     assert all(x.usage.total == x.meta["breakdown"]["strict_tokens"] for x in rows)
 
 
+def test_adaptive_judge_gate_controls_frontier_verdict_calls():
+    test = split_tasks("test")[:8]
+    for thr, expect_judge in ((0.0, False), (1.01, True)):
+        cfg = ExperimentConfig(method_params={"adaptive_judge_distill": {
+            "n_samples": 2, "confidence_threshold": thr,
+        }})
+        rows = build_runner(cfg).run("adaptive_judge_distill", test)
+        called = [any(e.stage == "teacher_verify" for e in x.events) for x in rows]
+        assert all(called) is expect_judge
+
+
 def test_confidence_overconfidence_degrades_confidence_routing():
     dev, test = split_tasks("dev"), split_tasks("test")
     r0 = build_runner(ExperimentConfig())

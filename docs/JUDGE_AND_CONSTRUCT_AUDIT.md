@@ -184,6 +184,23 @@ not rely on the weak model's self-assessment, it absorbs the miscalibration
 risk.  When the cheap tier is poorly calibrated, budget should go to the
 frontier's short verdict rather than to more weak samples plus self-scoring.
 
+**Can confidence cheaply gate the judge?** `AdaptiveJudgeDistill` tests this
+directly (accept best sample above a confidence threshold, call `blind_short`
+only below it).  Under `bias=0.20`, `noise=0.25`, 15 seeds (threshold 0.80):
+
+| Method | Mean accuracy | Mean cost × | Feasible seeds |
+|---|---:|---:|---:|
+| `tool_oracle_distill` (no judge) | 0.8456 | 0.079 | 8/15 |
+| `adaptive_judge_distill` (confidence-gated judge) | 0.8011 | 0.096 | **6/15** |
+| `hybrid_distill` (unconditional `blind_short`) | **0.9600** | 0.384 | **15/15** |
+
+Overconfidence suppresses judge calls (5% at threshold 0.80), so gating the
+judge on weak confidence **inherits the very miscalibration it was meant to
+avoid**.  Only threshold 1.01 (always judge) recovers 0.983 accuracy, at
+0.450× cost — worse than unconditional `hybrid_distill` (0.401×).  This is a
+structural, not a tuning, failure: if the cheap tier's self-score is
+unreliable, it cannot be trusted to decide when to buy a reliable signal.
+
 ---
 
 ## 7. Real-API short-judge probe (negative qualitative evidence)

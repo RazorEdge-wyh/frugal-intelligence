@@ -3,7 +3,10 @@
 from .base import Environment, Method, MethodContext, PublicTask
 from .cot_external import ExternalCoT
 from .direct import DirectStrong, DirectWeak
-from .distillation import HybridDistill, OfflineDistill, OnlineTeacherVerify, ToolOracleDistill
+from .distillation import (
+    AdaptiveJudgeDistill, HybridDistill, OfflineDistill,
+    OnlineTeacherVerify, ToolOracleDistill,
+)
 from .exo import EXO, EXOCompressed
 from .learned_router import BudgetedRouter, LearnedRouter
 from .prompt_program import PromptProgram
@@ -31,6 +34,7 @@ METHODS: dict[str, type[Method]] = {
     "online_teacher_verify": OnlineTeacherVerify,
     "hybrid_distill": HybridDistill,
     "tool_oracle_distill": ToolOracleDistill,
+    "adaptive_judge_distill": AdaptiveJudgeDistill,
 }
 
 __all__ = [
@@ -38,5 +42,6 @@ __all__ = [
     "DirectWeak", "DirectStrong", "PromptProgram", "ExternalCoT",
     "ToolAugmented", "SkillRouted", "RAG", "AdaptiveVerification",
     "ConfidenceCascade", "EXO", "EXOCompressed", "LearnedRouter", "BudgetedRouter",
-    "OfflineDistill", "OnlineTeacherVerify", "HybridDistill", "ToolOracleDistill",
+    "OfflineDistill", "OnlineTeacherVerify", "HybridDistill",
+    "ToolOracleDistill", "AdaptiveJudgeDistill",
 ]

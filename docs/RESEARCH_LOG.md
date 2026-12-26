@@ -175,6 +175,12 @@
 - **Validation**: 30/30 pytest, `frugal doctor` OK, 17 methods, information boundary clean.
 - **Real-API probe (completed 15:01)**: `experiments/real_judge_probe.py` (`make judge-probe`) ran 4 calls to the anonymous Pollinations endpoint. **Protocol compliance 0/4**: the model answered the question directly instead of emitting ACCEPT/REJECT, so judge sensitivity/specificity is undefined (not 0/1). Mean real input 62.8t / output 19.2t. Recorded as L-20: short verdicts presuppose a verifier-adapted frontier model, echoing L-12; too small a sample to quantify real judge accuracy.
 
+## 15:01 – 15:04 (2026-12-26) | Confidence-gated judge: structural falsification
+- **Question**: can weak confidence cheaply gate the short frontier judge and keep both low cost and miscalibration robustness?
+- **Action**: added `AdaptiveJudgeDistill` (accept best sample above `confidence_threshold`, call `blind_short` below, fallback if rejected) and D6 threshold/multiseed sweep in `experiments/deployable_ceiling.py`; added 1 regression test verifying the gate controls `teacher_verify` events (31/31 passing, 18 methods).
+- **Evidence**: `results/deployable_ceiling.json` D6 — under `bias=0.20`, `noise=0.25`, 15 seeds, threshold 0.80: `adaptive_judge_distill` **0.8011, 0.096×, 6/15 feasible** vs `tool_oracle_distill` 8/15 and unconditional `hybrid_distill` **0.9600, 0.384×, 15/15**. Overconfidence suppresses judge calls (5%), reproducing the very failure the judge was meant to fix. Only threshold 1.01 (always judge) recovers 0.983 at 0.450×, worse than `hybrid_distill` 0.401×.
+- **Conclusion**: structural (not tuning) failure — an unreliable cheap-tier self-score cannot be trusted to decide when to purchase a reliable signal. Recorded in `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` §6, `docs/LIMITS.md` L-19, `README.md`, `docs/EXPERIMENTS.md`.
+
 ---
 
 ## Log continuation rule

@@ -43,6 +43,13 @@ def method_params(n_samples: int = 4, conf_thr: float = 0.75, **kw) -> dict:
         "exo": dict(FROZEN),
         "offline_distill": {},
         "tool_oracle_distill": tool,
+        "adaptive_judge_distill": {
+            "n_samples": n_samples, "confidence_threshold": conf_thr,
+            "judge_mode": "blind_short",
+            "teacher_input_tokens": TEACHER_IN,
+            "teacher_output_tokens": TEACHER_OUT,
+            "teacher_fallback": True,
+        },
         "hybrid_distill": {
             "n_samples": 6, "teacher_input_tokens": TEACHER_IN,
             "teacher_output_tokens": TEACHER_OUT,
@@ -69,7 +76,10 @@ def run_all(
             output_per_m=sp.output_per_m * r_price,
             cached_input_per_m=sp.cached_input_per_m * r_price,
         )
-    names = ["direct_strong", "offline_distill", "tool_oracle_distill", "hybrid_distill"]
+    names = [
+        "direct_strong", "offline_distill", "tool_oracle_distill",
+        "adaptive_judge_distill", "hybrid_distill",
+    ]
     rows = build_runner(cfg).run_all(names, tasks or TEST)
     out = {}
     for name, rs in rows.items():
@@ -80,6 +90,8 @@ def run_all(
             "cost": sum(x.meta["cost_usd_allin"] for x in rs) / n,
             "strong_call_rate": round(sum(
                 any(e.stage == "teacher_fallback" for e in x.events) for x in rs) / n, 4),
+            "judge_call_rate": round(sum(
+                any(e.stage == "teacher_verify" for e in x.events) for x in rs) / n, 4),
             "tool_verified_rate": round(sum(
                 x.meta["breakdown"].get("by_category", {}).get("tool", 0) > 0
                 for x in rs) / n, 4),
@@ -160,12 +172,46 @@ def main() -> None:
           f"hybrid acc={sum(x['hybrid_accuracy'] for x in d5)/15:.4f} "
           f"cost×={sum(x['hybrid_cost_ratio'] for x in d5)/15:.3f} feasible={hwins}/15")
 
+    # D6: can confidence cheaply gate the short judge without inheriting
+    # miscalibration?  Sweep the gate threshold, then 15-seed at a fixed
+    # prior threshold (0.80) under miscalibration.
+    d6 = {"threshold_sweep": {}, "multiseed_miscalibrated": {}}
+    for bias in (0.0, 0.20):
+        for thr in (0.50, 0.65, 0.80, 0.90, 1.01):
+            r = run_all(b, method_params(n_samples=4, conf_thr=thr), bias=bias)
+            a = r["adaptive_judge_distill"]
+            d6["threshold_sweep"][f"bias={bias}_thr={thr}"] = a
+            print(f"D6 bias={bias:.2f} thr={thr:.2f} adaptive acc={a['accuracy']:.3f} "
+                  f"cost×={a['cost_ratio_vs_strong']:.3f} "
+                  f"judge_call={a['judge_call_rate']:.2f} ok={a['cost_feasible']}")
+    d6_rows = []
+    for i in range(15):
+        seed = 20261225 + i
+        r = run_all(bank(seed), method_params(n_samples=4, conf_thr=0.80),
+                    seed=seed, bias=0.20, conf_noise=0.25)
+        a, s = r["adaptive_judge_distill"], r["direct_strong"]
+        d6_rows.append({"seed": seed, "accuracy": a["accuracy"],
+                        "strong_accuracy": s["accuracy"],
+                        "cost_ratio": a["cost_ratio_vs_strong"],
+                        "feasible": a["cost_feasible"]})
+    d6["multiseed_miscalibrated"] = {
+        "rows": d6_rows, "feasible_count": sum(1 for x in d6_rows if x["feasible"]),
+        "n_seeds": len(d6_rows),
+        "mean_accuracy": round(sum(x["accuracy"] for x in d6_rows) / len(d6_rows), 4),
+        "mean_cost_ratio": round(sum(x["cost_ratio"] for x in d6_rows) / len(d6_rows), 4),
+    }
+    print(f"D6 15-seed adaptive (thr=0.80, bias=0.20, noise=0.25): "
+          f"acc={d6['multiseed_miscalibrated']['mean_accuracy']:.4f} "
+          f"cost×={d6['multiseed_miscalibrated']['mean_cost_ratio']:.3f} "
+          f"feasible={d6['multiseed_miscalibrated']['feasible_count']}/15")
+
     out = {
         "claim": "Zero-judge deployable ceiling under confidence miscalibration.",
         "D1_comparison": d1,
         "D2_threshold_by_samples": d2,
         "D3_confidence_miscalibration": d3,
         "D4_price_ratio": d4,
+        "D6_confidence_gated_judge": d6,
         "D5_multiseed_miscalibrated": {
             "rows": d5, "feasible_count": wins,
             "hybrid_feasible_count": hwins, "n_seeds": len(d5),

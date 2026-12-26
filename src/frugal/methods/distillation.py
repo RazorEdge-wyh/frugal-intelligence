@@ -183,6 +183,54 @@ class HybridDistill(OnlineTeacherVerify):
         return ans
 
 
+class AdaptiveJudgeDistill(_DistillBase):
+    """Confidence-gated short judge: pay for a verdict only when uncertain.
+
+    Tests whether confidence can cheaply gate the frontier judge without
+    inheriting confidence miscalibration.  Above ``confidence_threshold`` the
+    best weak sample is accepted directly; below it, the blind short judge
+    arbitrates, with a frontier fallback if all candidates are rejected.
+    """
+
+    name = "adaptive_judge_distill"
+
+    def solve(self, ctx: MethodContext) -> str:
+        prompt, boost = self.assemble(ctx)
+        n_samples = int(ctx.params.get("n_samples", 4))
+        conf_thr = float(ctx.params.get("confidence_threshold", 0.80))
+        judge_mode = str(ctx.params.get("judge_mode", "blind_short"))
+        t_in = int(ctx.params.get("teacher_input_tokens", 140))
+        t_out = int(ctx.params.get("teacher_output_tokens", 24))
+
+        candidates: list[tuple[str, float]] = []
+        for i in range(n_samples):
+            resp = ctx.call_model(
+                ctx.weak, prompt, stage="sample_weak", boost=boost,
+                attempt=i, temperature=0.0 if i == 0 else 0.4,
+                thinking_tokens=-40,
+            )
+            candidates.append((self.final_line(resp.text), resp.confidence))
+        best = max(candidates, key=lambda x: x[1])
+
+        if best[1] >= conf_thr or ctx.strong is None:
+            return best[0]
+
+        for i, (ans, _) in enumerate(candidates):
+            ok, _ = ctx.call_verifier(
+                ctx.strong, ans, oracle=False,
+                meta={"teacher": True, "judge_mode": judge_mode,
+                      "teacher_input_tokens": t_in, "teacher_output_tokens": t_out,
+                      "judge_capability": float(ctx.params.get("judge_capability", 1.0)),
+                      "attempt": i},
+            )
+            if ok:
+                return ans
+        if bool(ctx.params.get("teacher_fallback", True)):
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        return best[0]
+
+
 class ToolOracleDistill(_DistillBase):
     """Zero-judge deployable baseline: deterministic verifier + confidence gate.
 

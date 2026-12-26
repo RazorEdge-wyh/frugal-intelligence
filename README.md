@@ -2,7 +2,7 @@
 
 **Can a weak AI model match a frontier model by changing everything *around* the model — under strict full-system accounting, and with two different economic constraints?**
 
-This repository implements 17 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
+This repository implements 18 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
 
 | Objective | Constraint | Verdict (mechanistic simulation) |
 |---|---|---|
@@ -92,7 +92,7 @@ With the revised constraint — **more tokens and time are allowed, total USD co
 
 Under the most defensible accounting (`per_card` build + `blind_short`, `make fair-baseline`): **0.960 vs 0.880** mean accuracy over 15 seeds at **0.384×** cost, **15/15** feasible, **0/15** token-feasible. The feasibility map (`results/distillation_fair_baseline.json`) shows the exact boundary: cost dominance fails when judge input ≥ 560 tokens at *any* price ratio, or when short-judge capability drops below ~0.4–0.6.
 
-A stricter **zero-judge** system (`tool_oracle_distill`, deterministic calculator + confidence routing, `make deployable`) hits 0.983 @ 0.167× when weak confidence is calibrated — but under realistic overconfidence (`bias=0.20`, `noise=0.25`) it drops to **8/15** feasible seeds, while `blind_short` stays **15/15**. *Design principle:* confidence routing is cheap but fragile to miscalibration; when the cheap tier is poorly calibrated, spend the budget on a short frontier verdict rather than more weak samples plus self-scoring. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
+A stricter **zero-judge** system (`tool_oracle_distill`, deterministic calculator + confidence routing, `make deployable`) hits 0.983 @ 0.167× when weak confidence is calibrated — but under realistic overconfidence (`bias=0.20`, `noise=0.25`) it drops to **8/15** feasible seeds, while `blind_short` stays **15/15**. *Design principle:* confidence routing is cheap but fragile to miscalibration; when the cheap tier is poorly calibrated, spend the budget on a short frontier verdict rather than more weak samples plus self-scoring. Gating that verdict on weak confidence fails structurally (6/15 seeds), because overconfidence suppresses the judge calls that would catch the error. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
 
 ### Other findings
 
@@ -178,7 +178,7 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   30 unit tests incl. boundary, calibration, correlation, blind-judge, build-mode & zero-judge regressions
+tests/                   31 unit tests incl. boundary, calibration, correlation, blind-judge, build-mode & zero-judge regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,
                          EXTERNAL_DISTILLATION, JUDGE_AND_CONSTRUCT_AUDIT,

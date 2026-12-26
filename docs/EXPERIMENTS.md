@@ -356,9 +356,11 @@ Three audits attack the mechanisms that §9 took on faith:
   routing + fallback), reaching 0.983 @ 0.167× with calibrated confidence.
   Under realistic overconfidence (`bias=0.20`, `noise=0.25`) over 15 seeds it
   falls to **8/15** feasible, whereas `blind_short` holds **15/15** at
-  0.960 vs 0.880 and 0.384× cost.
+  0.960 vs 0.880 and 0.384× cost.  Confidence-gating the judge
+  (`adaptive_judge_distill`) is worse still at **6/15**: overconfidence
+  suppresses the judge calls that would catch the error.
 
-Backed by 6 new regression tests (30/30 passing), including a behavioural
+Backed by 7 new regression tests (31/31 passing), including a behavioural
 proof that `judge_capability=0` forces blind modes to reject all candidates
 while `oracle_leaky` still accepts ~50%, and that zero-judge routing never
 emits a `teacher_verify` ledger event.
@@ -370,7 +372,7 @@ emits a `teacher_verify` ledger event.
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 30 unit tests (incl. calibration, correlation, blind-judge, build-mode & zero-judge regressions)
+make test             # 31 unit tests (incl. calibration, correlation, blind-judge, build-mode & zero-judge regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
