@@ -1,0 +1,57 @@
+{
+  "strong_accuracy": 0.0,
+  "strong_mean_tokens": 0.0,
+  "strong_mean_cost_usd": 0.0,
+  "budget_limit": 0.0,
+  "methods": [
+    {
+      "method": "direct_weak",
+      "n": 4,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_tokens": 83.0,
+      "mean_model_tokens": 83.0,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": null,
+      "budget_pass_rate": 0.0,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "method": "exo",
+      "n": 4,
+      "accuracy": 0.75,
+      "ci95": [
+        0.25,
+        1.0
+      ],
+      "mean_tokens": 205.0,
+      "mean_model_tokens": 205.0,
+      "mean_overhead_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "token_ratio_vs_strong": null,
+      "budget_pass_rate": 0.0,
+      "strong_call_rate": 1.0,
+      "cache_hit_rate": 0.0
+    }
+  ],
+  "pareto": [
+    "direct_weak"
+  ],
+  "meta": {
+    "simulator": false,
+    "smoke": true,
+    "base_url": "https://text.pollinations.ai/openai",
+    "weak_model": "openai-fast",
+    "strong_model": "openai-fast",
+    "split": "test",
+    "n_tasks": 4,
+    "format": "prose",
+    "evidence_budget": 0,
+    "note": "Single-model smoke test; not a weak-vs-strong comparison."
+  }
+}

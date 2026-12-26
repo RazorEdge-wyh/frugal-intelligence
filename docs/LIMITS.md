@@ -80,6 +80,28 @@ Final measured state:
     double-counting of injected text, EXO exceeds the token budget by 9.4%.
     Correct accounting is defensible, but every result must state its
     counting convention.
+12. **Protocol-compliance assumption (construct validity, added after the
+    2026-12-26 literature audit).** Our simulator grants prompt-only scaffold
+    boosts without behavioural fine-tuning. The primary inspiration for `EXO`,
+    Humains-Junior (arXiv:2510.25933), reports the opposite: prompt-only
+    scaffolding on the small model was **not significant (p = 0.08, +3.5pp)**;
+    fine-tuning for protocol compliance alone added **0.0pp**; only the
+    combination yielded **+17.7pp (p < 0.001)**. Thus `EXO`'s accuracy numbers
+    presuppose a protocol-compliant weak executor and are **not** predictions
+    for an arbitrary off-the-shelf weak model. See
+    `docs/LITERATURE_AND_COMMUNITY_AUDIT.md` §2.
+13. **Second-order falsification of our own audit instruments**
+    (`results/deep_falsification.json`): a 7-domain cluster bootstrap gives a
+    gap 95% CI of `[-0.050, +0.217]` (only 49.2% probability of ≤5pp parity);
+    among 16 joint multi-parameter worlds only 8/16 stay under budget and 6/16
+    meet both parity and budget; replacing the logistic IRT link with probit or
+    clipped-linear changes accuracy by up to +8.3pp. Single-parameter world
+    stress therefore understates joint fragility.
+14. **Routing-estimator ceiling** (`results/router_rank_diagnostics.json`):
+    even escalating in *true* $\rho$ order up to the concise frontier's token
+    ceiling reaches expected accuracy 0.8128 vs frontier 0.8512 on test — a
+    3.84pp gap. On this benchmark the strict token budget, not only estimator
+    quality, binds.
 
 ---
 

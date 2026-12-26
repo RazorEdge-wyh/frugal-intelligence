@@ -39,8 +39,23 @@ independently replicated.
 - *Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents.* [arXiv:2506.14852](https://arxiv.org/abs/2506.14852)
 
 ## Routing & cascading
-- Ong et al. (2025). *RouteLLM: Learning to Route LLMs with Preference Data* (ICLR 2025). [arXiv:2406.18665](https://arxiv.org/abs/2406.18665)
+- Ong et al. (2025). *RouteLLM: Learning to Route LLMs with Preference Data* (ICLR 2025). [arXiv:2406.18665](https://arxiv.org/abs/2406.18665) · code: `lm-sys/RouteLLM`
 - Chen et al. (2023). *FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance.* [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
+- Dekoninck, Baader & Vechev (ICML 2025). *A Unified Approach to Routing and Cascading for LLMs.* [arXiv:2410.10347](https://arxiv.org/abs/2410.10347) · code: `eth-sri/cascade-routing`
+- Moslem & Kelleher. *Dynamic Model Routing and Cascading for Efficient LLM Inference: A Survey.* [arXiv:2603.04445](https://arxiv.org/abs/2603.04445)
+- Lu et al. *RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers.* [arXiv:2510.00202](https://arxiv.org/abs/2510.00202)
+
+## Prompt / context compression & protocol compliance
+- Jiang et al. (EMNLP 2023). *LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models.* [arXiv:2310.06830](https://arxiv.org/abs/2310.06830) · code: `microsoft/LLMLingua`
+- Jiang et al. (ICLR ME-FoMo 2024). *LongLLMLingua.* [arXiv:2310.06839](https://arxiv.org/abs/2310.06839)
+- Pan et al. (ACL 2024 Findings). *LLMLingua-2.* [arXiv:2403.12968](https://arxiv.org/abs/2403.12968)
+- Wen et al. (2025). *Reasoning Scaffolding: Distilling the Flow of Thought from LLMs.* [arXiv:2509.23619](https://arxiv.org/abs/2509.23619)
+
+## Open-source ecosystem (verified 2026-12-26)
+- `BerriAI/liteLLM` — MIT gateway, budgets, spend logs, Auto Router v2 (heuristic/classifier/keyword tiers, Thompson-sampled pools, session affinity).
+- `Portkey-AI/gateway` — MIT TypeScript stateless routing gateway.
+- `vLLM Semantic Router` — ModernBERT-based request classification for routing.
+- `eth-sri/cascade-routing`, `lm-sys/RouteLLM`, `microsoft/LLMLingua` — see above.
 
 ## Skills / agentic systems
 - ASSAY (2025/2026) — causal skill masking on AppWorld / tau-bench.

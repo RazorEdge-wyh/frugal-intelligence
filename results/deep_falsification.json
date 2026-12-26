@@ -1,0 +1,280 @@
+{
+  "claim": "Second-order falsification of our own audit instruments.",
+  "D1_cluster_bootstrap": {
+    "attack": "D1: domain-cluster bootstrap (resample 7 domains, not 60 i.i.d. tasks)",
+    "n_domains": 7,
+    "gap_ci95": [
+      -0.05,
+      0.2167
+    ],
+    "saving_ci95": [
+      0.046,
+      0.3309
+    ],
+    "P_gap_le_0.05": 0.492,
+    "P_saving_gt_0": 1.0,
+    "meta_critique": "With only 7 domains, cluster bootstrap estimates the sampling variance extremely coarsely; it is a stricter stress test, not a precise CI."
+  },
+  "D2_joint_worlds": {
+    "attack": "D2: 16 joint multi-parameter world perturbations",
+    "n_worlds": 16,
+    "under_budget": 8,
+    "near_parity_and_under_budget": 6,
+    "worst_token_saving_world": {
+      "copula_rho": 0.0,
+      "strong_verbosity": 1.0,
+      "eta_base": 0.15,
+      "weakest_weight": 0.85,
+      "gap": 0.0,
+      "saving": -0.0434,
+      "exo_tok": 268.0,
+      "strong_tok": 256.9,
+      "under_budget": false,
+      "within_5pp": true
+    },
+    "worst_accuracy_gap_world": {
+      "copula_rho": 0.55,
+      "strong_verbosity": 1.0,
+      "eta_base": 0.15,
+      "weakest_weight": 0.35,
+      "gap": 0.0667,
+      "saving": -0.0231,
+      "exo_tok": 262.8,
+      "strong_tok": 256.9,
+      "under_budget": false,
+      "within_5pp": false
+    },
+    "rows": [
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.15,
+        "weakest_weight": 0.35,
+        "gap": 0.05,
+        "saving": -0.0231,
+        "exo_tok": 262.8,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.15,
+        "weakest_weight": 0.85,
+        "gap": 0.0,
+        "saving": -0.0434,
+        "exo_tok": 268.0,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.4,
+        "weakest_weight": 0.35,
+        "gap": 0.05,
+        "saving": -0.0231,
+        "exo_tok": 262.8,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.4,
+        "weakest_weight": 0.85,
+        "gap": 0.0,
+        "saving": -0.0434,
+        "exo_tok": 268.0,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.15,
+        "weakest_weight": 0.35,
+        "gap": 0.05,
+        "saving": 0.1732,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.15,
+        "weakest_weight": 0.85,
+        "gap": 0.0,
+        "saving": 0.1531,
+        "exo_tok": 274.1,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.4,
+        "weakest_weight": 0.35,
+        "gap": 0.05,
+        "saving": 0.1732,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.0,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.4,
+        "weakest_weight": 0.85,
+        "gap": 0.0,
+        "saving": 0.1531,
+        "exo_tok": 274.1,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.15,
+        "weakest_weight": 0.35,
+        "gap": 0.0667,
+        "saving": -0.0231,
+        "exo_tok": 262.8,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": false
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.15,
+        "weakest_weight": 0.85,
+        "gap": -0.05,
+        "saving": -0.0434,
+        "exo_tok": 268.0,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.4,
+        "weakest_weight": 0.35,
+        "gap": 0.0667,
+        "saving": -0.0231,
+        "exo_tok": 262.8,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": false
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.0,
+        "eta_base": 0.4,
+        "weakest_weight": 0.85,
+        "gap": -0.05,
+        "saving": -0.0434,
+        "exo_tok": 268.0,
+        "strong_tok": 256.9,
+        "under_budget": false,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.15,
+        "weakest_weight": 0.35,
+        "gap": 0.0667,
+        "saving": 0.1732,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": false
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.15,
+        "weakest_weight": 0.85,
+        "gap": -0.05,
+        "saving": 0.1531,
+        "exo_tok": 274.1,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.4,
+        "weakest_weight": 0.35,
+        "gap": 0.0667,
+        "saving": 0.1732,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": false
+      },
+      {
+        "copula_rho": 0.55,
+        "strong_verbosity": 1.35,
+        "eta_base": 0.4,
+        "weakest_weight": 0.85,
+        "gap": -0.05,
+        "saving": 0.1531,
+        "exo_tok": 274.1,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      }
+    ],
+    "meta_critique": "16 corner points of a 4-dimensional hypercube are not a random sample of plausible worlds; they expose interactions but do not assign probabilities to worlds."
+  },
+  "D3_link_functions": {
+    "attack": "D3: replace logistic IRT link with probit and clipped-linear links",
+    "rows": [
+      {
+        "link": "logistic",
+        "exo_acc": 0.85,
+        "strong_acc": 0.9167,
+        "gap": 0.0667,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": false
+      },
+      {
+        "link": "probit",
+        "exo_acc": 0.9333,
+        "strong_acc": 0.9833,
+        "gap": 0.05,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": true
+      },
+      {
+        "link": "clipped_linear",
+        "exo_acc": 0.9167,
+        "strong_acc": 0.9833,
+        "gap": 0.0667,
+        "exo_tok": 267.6,
+        "strong_tok": 323.7,
+        "under_budget": true,
+        "within_5pp": false
+      }
+    ],
+    "meta_critique": "Link functions are varied while keeping margins and capability vectors fixed; a real model pair could violate the weakest-link aggregation itself, which this test does not cover."
+  },
+  "meta_meta_critique": "All three attacks still operate inside the mechanistic simulator. They can show that a conclusion is robust to statistical resampling, world interactions and link choice, but cannot substitute for real-model measurement."
+}

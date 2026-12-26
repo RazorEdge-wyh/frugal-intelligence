@@ -132,6 +132,26 @@
 - **Documentation**: Rewrote `README.md`, `docs/THEORY.md`, `docs/EXPERIMENTS.md`, `docs/LIMITS.md`, `docs/ADVERSARIAL_AUDIT.md`, `docs/WORLD_MODEL_STRESS.md` to the corrected science (5/8 attacks survive, 3 damage; 20/21 budget + 9/21 parity; headroom pre-flight 95.2% vs rho 42.9%; 20/42 EXO vs 38/42 oracle feasibility). Updated `tests/test_experiments.py` to lock the surviving weaker invariant instead of the falsified 5pp parity claim. Regenerated all figures and all JSON results.
 - **Verification**: 20/20 unit tests pass; `frugal doctor` OK (13 methods, accounting and information boundary clean).
 
+## 01:23 – 01:26 | Second-order falsification & router-rank diagnostics
+- **Action**: Wrote `experiments/deep_falsification.py` (D1 7-domain cluster bootstrap; D2 16 joint multi-parameter worlds; D3 probit / clipped-linear IRT links) and `experiments/router_rank_diagnostics.py` (Spearman, precision@10 and budget-limited expected accuracy of public-prompt ρ estimators vs true ρ).
+- **Evidence**: `results/deep_falsification.json` — cluster gap CI `[-0.050, +0.217]`, `P(≤5pp parity)=0.492`; 8/16 joint worlds under budget, 6/16 near parity + under budget; link change shifts accuracy up to +8.3pp. `results/router_rank_diagnostics.json` — test `dual_rho` Spearman +0.749 / P@10 0.70, but *true-ρ oracle* escalation yields only 0.8128 vs frontier 0.8512 under the token ceiling.
+- **Conclusion**: the strict token budget, not only estimator quality, binds on this distribution.
+
+## 01:23 – 01:26 | Real-API format control pilot
+- **Action**: `results/real_pilot_prose/` produced 4-task single-model evidence (`direct_weak` 4/4 @ 83.0t; `exo` 3/4 @ 205.0t), corroborating real HTTP usage accounting and citation normalisation. The companion compact+compressed run failed under the anonymous 402 `FREE_LIMIT` cap. No weak-vs-strong real claim is made.
+
+---
+
+## 01:26 – 00:29 (+1 day) | Involuntary rate-limit gap — NO work performed
+- **Recorded honestly**: API rate limit (HTTP 429, reset 2026-12-26 00:29:18 UTC+8) blocked further execution for ~9 hours. No experiments, edits, or claims occurred in this interval. Multiple continuation attempts returned 429.
+
+## 13:58 – 14:00 (2026-12-26) | Retrospective literature & open-source audit
+- **Trigger**: user asked whether the route was correct, whether we stood on the shoulders of giants, whether behaviour was fully recorded, whether records are evidence-based, whether literature and the open-source community were broadly read, and whether all requirements were met.
+- **Action**: verified primary sources via web search (arXiv abstract/PDF pages, official LiteLLM release notes, LLMLingua README, gateway comparisons) and wrote `docs/LITERATURE_AND_COMMUNITY_AUDIT.md`; added 9 verified prior-art entries + 6 open-source projects to `docs/REFERENCES.md`; added L-12..L-14 to `docs/LIMITS.md`; added §8.8–8.10 to `docs/EXPERIMENTS.md`; added `router-rank` Makefile target; updated `README.md`.
+- **Key self-critique found**: Humains-Junior (our primary inspiration) reports prompt-only scaffolding on small models was **not significant (p=0.08, +3.5pp)** without protocol-compliance fine-tuning; our simulator grants prompt-only boosts freely. Recorded as construct-validity limit L-12; all `EXO` accuracy results are conditional on a protocol-compliant weak executor.
+- **Prior art initially missed**: Dekoninck et al. ICML 2025 (optimal routing/cascading), RouterArena, LLMLingua series, Reasoning Scaffolding, and the production open-source ecosystem (`lm-sys/RouteLLM`, `BerriAI/liteLLM`, `eth-sri/cascade-routing`, `microsoft/LLMLingua`, `Portkey-AI/gateway`, `vLLM Semantic Router`). Documented rather than hidden.
+- **Termination condition**: start 00:29 (2026-12-25) → 05:00 (2026-12-26) has passed; research may now be concluded with the honest negative result and feasibility map.
+
 ---
 
 ## Log continuation rule

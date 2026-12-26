@@ -81,6 +81,8 @@ Giving the frontier the **same** cheap prompt protocol and concision (no capabil
 * **World-model stress (21 perturbed worlds)**: 20/21 under budget, **9/21** near parity (`results/world_model_stress.json`).
 * **Pre-flight test validation** (`results/preflight_validation.json`): the token-headroom check predicts budget success with **95.2%** accuracy (20 TP, 1 FP), but the binary error-correlation criterion predicts parity at only **42.9%** — our own diagnostic was falsified and is marked unreliable in `docs/WORLD_MODEL_STRESS.md`.
 * **Overhead tax** (`results/scaffold_abundance.json`): retrieval `top_k` 2→6 adds 0pp accuracy for +15t; Best-of-N verification `n=2` already breaks the budget; 16 external-CoT steps add 0pp for +195t.
+* **Second-order falsification** (`results/deep_falsification.json`): domain-cluster bootstrap gap CI `[-0.050, +0.217]` with `P(≤5pp parity)=0.492`; only 6/16 joint world perturbations satisfy both parity and budget; link-function choice shifts accuracy up to +8.3pp.
+* **Router estimator ceiling** (`results/router_rank_diagnostics.json`): even *oracle-ranked* escalation under the concise frontier token ceiling reaches expected 0.8128 vs frontier 0.8512 — the token budget itself binds on this task distribution.
 
 ---
 
@@ -169,9 +171,11 @@ docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
 
 ---
 
-## Literature grounding
+## Literature & open-source grounding
 
-Core references include SMART (arXiv:2504.09923), Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), HPR (arXiv:2511.10038), T1 (arXiv:2504.04718), Less LLM More Documents (arXiv:2510.02657), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), SLMs are the Future of Agentic AI (arXiv:2506.02153), and 20+ more — see [`docs/REFERENCES.md`](docs/REFERENCES.md).
+42 verified references — including Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), SMART (arXiv:2504.09923), HPR (arXiv:2511.10038), Dekoninck et al. on optimal routing/cascading (arXiv:2410.10347), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), RouterArena (arXiv:2510.00202), LLMLingua (arXiv:2310.06830), and Reasoning Scaffolding (arXiv:2509.23619) — are listed in [`docs/REFERENCES.md`](docs/REFERENCES.md).
+
+**Important caveat surfaced by our retrospective audit:** Humains-Junior found that *prompt-only* scaffolding on small models was not significant (p = 0.08) without protocol-compliance fine-tuning, whereas our simulator grants prompt-only boosts. All `EXO` accuracy numbers therefore presuppose a protocol-compliant weak executor. Prior art we initially missed, the open-source ecosystem (`lm-sys/RouteLLM`, `BerriAI/liteLLM`, `eth-sri/cascade-routing`, `microsoft/LLMLingua`, `Portkey-AI/gateway`, `vLLM Semantic Router`), and what is genuinely ours are documented honestly in [`docs/LITERATURE_AND_COMMUNITY_AUDIT.md`](docs/LITERATURE_AND_COMMUNITY_AUDIT.md).
 
 ## Citation
 
