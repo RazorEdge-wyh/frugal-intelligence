@@ -81,6 +81,9 @@ fair-baseline:
 deployable:
 	$(PYTHON) experiments/deployable_ceiling.py
 
+judge-probe:
+	$(PYTHON) experiments/real_judge_probe.py --limit 2
+
 figures:
 	$(PYTHON) scripts/make_figures.py
 

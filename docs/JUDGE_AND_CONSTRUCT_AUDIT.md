@@ -186,11 +186,35 @@ frontier's short verdict rather than to more weak samples plus self-scoring.
 
 ---
 
-## 7. Reproduce
+## 7. Real-API short-judge probe (negative qualitative evidence)
+
+`experiments/real_judge_probe.py` (`make judge-probe`) sent 4 short
+ACCEPT/REJECT verdict requests to the anonymous Pollinations endpoint, two
+with the gold answer and two with a distractor.  Result
+(`results/real_judge_probe.json`):
+
+* **Protocol compliance 0/4.** The model ignored the verifier contract and
+  answered the question directly (`FINAL ANSWER: APOLLO 11`, etc.).
+  Sensitivity/specificity are therefore **undefined**, not 0/1.
+* Mean real input 62.8 tokens, output 19.2 tokens — cheap, but not a verdict.
+
+This is a small, single-model probe and does **not** refute a frontier model
+explicitly trained or constrained to act as a verifier.  It does show that the
+simulator's `blind_short` assumption — a 24-token, discriminative verdict from
+an unadapted model — is **not free in practice**, echoing the Humains-Junior
+finding (L-12) that prompt-only protocol compliance on small models was not
+significant (p=0.08).  Combined with §2's input-length boundary, this is the
+main reason the cost-dominated result remains conditional on deploying a
+*verifier-adapted* frontier model.
+
+---
+
+## 8. Reproduce
 
 ```bash
 make judge-audit       # results/judge_leakage_audit.json
 make construct-audit   # results/distillation_construct_validity.json
 make fair-baseline     # results/distillation_fair_baseline.json
 make deployable        # results/deployable_ceiling.json
+make judge-probe       # results/real_judge_probe.json (real API, rate-limited)
 ```

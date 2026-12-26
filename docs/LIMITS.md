@@ -134,6 +134,14 @@ Final measured state:
     0.25 it drops to 8/15 feasible seeds, while `blind_short` holds 15/15.
     Real small-model confidence is typically poorly calibrated, so confidence
     routing alone is not a deployable substitute for a short judge.
+20. **Real short-judge protocol compliance** (`results/real_judge_probe.json`):
+    a 4-call probe on the anonymous endpoint produced **0/4** ACCEPT/REJECT
+    compliance — the model answered the question instead of judging, so
+    sensitivity/specificity were undefined.  Combined with L-12
+    (Humains-Junior's non-significant prompt-only compliance), this means
+    `blind_short`'s cheap discriminative verdict presupposes a
+    **verifier-adapted** frontier model, not an arbitrary off-the-shelf one.
+    The probe is too small to quantify real judge accuracy.
 
 ---
 

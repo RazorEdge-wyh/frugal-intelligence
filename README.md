@@ -140,7 +140,7 @@ python experiments/run_real_models.py --smoke --limit 4 --methods direct_weak ex
   --no-escalation --format compact --evidence-budget 80 --out results/real_pilot_compact
 ```
 
-The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. No real weak-vs-strong empirical claim is made in this repository without user-supplied API credentials.
+The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. A 4-call short-judge probe (`make judge-probe`) found **0/4 ACCEPT/REJECT protocol compliance** — the model answered the question directly — so real short-judge accuracy remains unmeasured. No real weak-vs-strong empirical claim is made in this repository without user-supplied API credentials.
 
 ---
 

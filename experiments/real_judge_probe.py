@@ -68,7 +68,8 @@ def main() -> None:
             try:
                 resp = provider.generate(prompt, ledger, stage="short_judge", max_tokens=16)
                 text = resp.text.strip().upper()
-                verdict = text.startswith("ACCEPT")
+                compliant = text.startswith("ACCEPT") or text.startswith("REJECT")
+                verdict = text.startswith("ACCEPT") if compliant else None
                 err = None
             except Exception as exc:  # noqa: BLE001
                 text, verdict, err = f"ERROR: {exc}", None, str(exc)
@@ -76,7 +77,8 @@ def main() -> None:
             entry = {
                 "task_id": t.id, "kind": label, "is_good": is_good,
                 "candidate": candidate, "gold": t.answer,
-                "verdict_text": text[:80], "verdict": verdict,
+                "verdict_text": text[:80], "protocol_compliant": compliant,
+                "verdict": verdict,
                 "input_tokens": sum(e.input_tokens for e in ledger.entries),
                 "output_tokens": sum(e.output_tokens for e in ledger.entries),
                 "elapsed_s": elapsed, "error": err,
@@ -95,12 +97,14 @@ def main() -> None:
         "claim": "Single-model real-API short-judge calibration probe.",
         "endpoint": SMOKE_URL, "model": args.model, "n_calls": len(rows),
         "n_valid": len(valid),
-        "mean_input_tokens": round(sum(r["input_tokens"] for r in valid) / max(1, len(valid)), 1),
-        "mean_output_tokens": round(sum(r["output_tokens"] for r in valid) / max(1, len(valid)), 1),
+        "protocol_compliance_rate": round(
+            sum(1 for r in rows if r.get("protocol_compliant")) / max(1, len(rows)), 4),
+        "mean_input_tokens": round(sum(r["input_tokens"] for r in rows) / max(1, len(rows)), 1),
+        "mean_output_tokens": round(sum(r["output_tokens"] for r in rows) / max(1, len(rows)), 1),
         "confusion": {
             "tp": tp, "fn": fn, "fp": fp, "tn": tn,
-            "sensitivity": round(tp / max(1, tp + fn), 4),
-            "specificity": round(tn / max(1, tn + fp), 4),
+            "sensitivity": round(tp / max(1, tp + fn), 4) if tp + fn else None,
+            "specificity": round(tn / max(1, tn + fp), 4) if tn + fp else None,
         },
         "rows": rows,
         "meta_critique": (

@@ -1,0 +1,77 @@
+{
+  "claim": "Single-model real-API short-judge calibration probe.",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "model": "openai",
+  "n_calls": 4,
+  "n_valid": 0,
+  "mean_input_tokens": 62.8,
+  "mean_output_tokens": 19.2,
+  "confusion": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "sensitivity": null,
+    "specificity": null
+  },
+  "rows": [
+    {
+      "task_id": "t061",
+      "kind": "good",
+      "is_good": true,
+      "candidate": "Apollo 11",
+      "gold": "Apollo 11",
+      "verdict_text": "FINAL ANSWER: APOLLO 11",
+      "verdict": null,
+      "input_tokens": 61,
+      "output_tokens": 8,
+      "elapsed_s": 5.96,
+      "error": null,
+      "protocol_compliant": false
+    },
+    {
+      "task_id": "t061",
+      "kind": "bad",
+      "is_good": false,
+      "candidate": "ALT(1997)",
+      "gold": "Apollo 11",
+      "verdict_text": "FINAL ANSWER: APOLLO 11",
+      "verdict": null,
+      "input_tokens": 64,
+      "output_tokens": 8,
+      "elapsed_s": 45.96,
+      "error": null,
+      "protocol_compliant": false
+    },
+    {
+      "task_id": "t062",
+      "kind": "good",
+      "is_good": true,
+      "candidate": "156",
+      "gold": "156",
+      "verdict_text": "THE FRENCH REVOLUTION BEGAN IN 1789, AND ENIAC WAS COMPLETED IN 1945. THE DIFFER",
+      "verdict": null,
+      "input_tokens": 63,
+      "output_tokens": 53,
+      "elapsed_s": 45.85,
+      "error": null,
+      "protocol_compliant": false
+    },
+    {
+      "task_id": "t062",
+      "kind": "bad",
+      "is_good": false,
+      "candidate": "136",
+      "gold": "156",
+      "verdict_text": "FINAL ANSWER: 136",
+      "verdict": null,
+      "input_tokens": 63,
+      "output_tokens": 8,
+      "elapsed_s": 45.7,
+      "error": null,
+      "protocol_compliant": false
+    }
+  ],
+  "meta_critique": "Single anonymous model, 4 calls, no weak/strong pair. Protocol compliance was 0/4: the model answered the question instead of emitting ACCEPT/REJECT, so judge sensitivity/specificity is undefined. This is qualitative evidence that short-judge protocol compliance is NOT free on real models, echoing the Humains-Junior finding (L-12). It does not refute a frontier model that is explicitly trained/instructed to act as a verifier.",
+  "protocol_compliance_rate": 0.0
+}
