@@ -1,7 +1,7 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill real-smoke figures
 
 PYTHON ?= python
-export PYTHONPATH := src:$(PYTHONPATH)
+export PYTHONPATH := src
 
 all: data doctor test ablation sweep multiseed figures
 
@@ -65,6 +65,9 @@ preflight:
 
 phase:
 	$(PYTHON) experiments/feasibility_phase.py
+
+distill:
+	$(PYTHON) experiments/external_distillation.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

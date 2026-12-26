@@ -51,6 +51,14 @@ independently replicated.
 - Pan et al. (ACL 2024 Findings). *LLMLingua-2.* [arXiv:2403.12968](https://arxiv.org/abs/2403.12968)
 - Wen et al. (2025). *Reasoning Scaffolding: Distilling the Flow of Thought from LLMs.* [arXiv:2509.23619](https://arxiv.org/abs/2509.23619)
 
+## External distillation, self-training & verification (verified 2026-12-26 via arXiv API)
+- Hsieh et al. (Findings of ACL 2023). *Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes.* [arXiv:2305.02301](https://arxiv.org/abs/2305.02301) · code: `google-research/distilling-step-by-step`
+- Zelikman, Wu, Mu & Goodman (NeurIPS 2022). *STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning.* [arXiv:2203.14465](https://arxiv.org/abs/2203.14465)
+- Gulcehre et al. (2023). *Reinforced Self-Training (ReST) for Language Modeling.* [arXiv:2308.08998](https://arxiv.org/abs/2308.08998)
+- Singh et al. (TMLR 2024). *Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models* (ReST-EM). [arXiv:2312.06585](https://arxiv.org/abs/2312.06585)
+- Cobbe et al. (2021). *Training Verifiers to Solve Math Word Problems* (GSM8K verifiers). [arXiv:2110.14168](https://arxiv.org/abs/2110.14168)
+- Zheng et al. (NeurIPS 2023 D&B). *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* [arXiv:2306.05685](https://arxiv.org/abs/2306.05685) · code: `lm-sys/FastChat`
+
 ## Open-source ecosystem (verified 2026-12-26)
 - `BerriAI/liteLLM` — MIT gateway, budgets, spend logs, Auto Router v2 (heuristic/classifier/keyword tiers, Thompson-sampled pools, session affinity).
 - `Portkey-AI/gateway` — MIT TypeScript stateless routing gateway.

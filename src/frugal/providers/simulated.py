@@ -219,23 +219,40 @@ class SimulatedProvider(ModelProvider):
             ledger.add("tool", 12, 8, stage="verify", label="oracle")
             return is_correct, 1.0
 
-        ledger.add(
-            "verification", 0, verify_tokens,
-            stage="verify", label=self.model_id, price=self.price,
-            detail="self-verification",
-        )
-        if is_correct:
-            sens = min(
-                0.98,
-                0.52 + 0.40 * caps["reasoning"] + self.profile.verify_bias,
+        teacher = bool(meta.get("teacher", False))
+        if teacher:
+            # A frontier teacher acting as a short verifier/judge pays only a
+            # small judgement token budget at frontier prices, not a full
+            # generation.  This is the verification-asymmetry lever that makes
+            # cost-dominated external distillation viable.
+            t_in = int(meta.get("teacher_input_tokens", 28))
+            t_out = int(meta.get("teacher_output_tokens", 12))
+            ledger.add(
+                "verification", t_in, t_out,
+                stage="teacher_verify", label=self.model_id, price=self.price,
+                detail="teacher judgement",
             )
-            verdict = rng.random() < sens
         else:
-            spec = min(
-                0.98,
-                0.48 + 0.40 * caps["knowledge"] + self.profile.verify_bias,
+            ledger.add(
+                "verification", 0, verify_tokens,
+                stage="verify", label=self.model_id, price=self.price,
+                detail="self-verification",
             )
-            verdict = rng.random() > spec
+        sens = min(
+            0.98,
+            0.52 + 0.40 * caps["reasoning"] + self.profile.verify_bias,
+        )
+        spec = min(
+            0.98,
+            0.48 + 0.40 * caps["knowledge"] + self.profile.verify_bias,
+        )
+        if teacher:
+            reliability = min(1.0, max(0.0, float(meta.get("teacher_reliability", 1.0))))
+            # Reliability < 1 models an imperfect / uncalibrated judge by
+            # shrinking its discriminative power toward a coin flip.
+            sens = 0.5 + reliability * (sens - 0.5)
+            spec = 0.5 + reliability * (spec - 0.5)
+        verdict = rng.random() < sens if is_correct else rng.random() > spec
         return verdict, (sens if is_correct else spec)
 
     @staticmethod

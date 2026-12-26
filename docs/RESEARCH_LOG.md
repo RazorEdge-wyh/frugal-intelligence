@@ -152,6 +152,14 @@
 - **Prior art initially missed**: Dekoninck et al. ICML 2025 (optimal routing/cascading), RouterArena, LLMLingua series, Reasoning Scaffolding, and the production open-source ecosystem (`lm-sys/RouteLLM`, `BerriAI/liteLLM`, `eth-sri/cascade-routing`, `microsoft/LLMLingua`, `Portkey-AI/gateway`, `vLLM Semantic Router`). Documented rather than hidden.
 - **Termination condition**: start 00:29 (2026-12-25) → 05:00 (2026-12-26) has passed; research may now be concluded with the honest negative result and feasibility map.
 
+## 14:08 – 14:16 (2026-12-26) | Objective revision: cost-dominated external distillation
+- **Trigger**: user clarified the intended constraint — the weak model MAY consume more tokens and time because its unit price is lower, with the frontier's intelligence transferred "like external distillation". This changes the dominant variable from token count to total USD cost.
+- **Action**: added `src/frugal/distillation.py` (`DistillateBank`, public-prompt-only build, build-cost ledger, amortisation), `src/frugal/methods/distillation.py` (`offline_distill`, `online_teacher_verify`, `hybrid_distill`), teacher-judge channel in `SimulatedProvider.verify`, `distillate_bank` / `amortized_usd` / `cost_usd_allin` in runner and metrics (USD amortisation never pollutes the token invariant), Theorem 9 in `docs/THEORY.md`, `docs/EXTERNAL_DISTILLATION.md`, `experiments/external_distillation.py`, 4 new regression tests, `make distill`, and 6 verified distillation/verification references.
+- **Self-critique before accepting the favourable result**: (1) initial teacher judge charged only 40 tokens (~12% of a frontier generation) — raised to a conservative 140 in + 24 out (~50%); (2) initial EXO baseline used default params rather than the frozen dev config — fixed to `benchmarks/exo_config.json`; (3) amortisation was initially charged to all methods — fixed to "who uses, who pays" via `used_distillate`.
+- **Evidence**: `results/external_distillation.json` — main seed `hybrid_distill` 0.983 @ 573.4t (1.77× frontier tokens) at 0.644× frontier cost vs `direct_strong` 0.917 @ 323.7t; 15 seeds 0.961 vs 0.880, 0.652× cost, **15/15 cost-dominant feasible, 0/15 token-feasible**. Seven meta-audits M1–M7: survives brevity-optimised frontier, partial card coverage, weak distillation quality, weak compliance, judge reliability ≥ 0.2, judge cost ≤ 2×; collapses at price ratio 1.0, judge reliability 0.0, judge cost 4× (1.462×).
+- **Construct validity**: judge consults latent gold answer with noisy sens/spec; valid only on verifiable task distributions. Recorded as L-15/L-16 in `docs/LIMITS.md`. No real weak/strong pair evidence yet.
+- **Validation**: 24/24 pytest, `frugal doctor` OK, 21/21 result JSONs referenced in docs.
+
 ---
 
 ## Log continuation rule

@@ -313,3 +313,40 @@ that the price of not knowing $p_H-p_L$ and $\Delta t$ per query is larger than
 the price of the external scaffolds themselves. Future gains therefore come
 primarily from **better online estimation of $\rho(x)$**, not from adding more
 external structure.
+
+---
+
+## 7. Theorem 9: cost-dominated feasibility and external distillation
+
+The original objective constrains **tokens**. If the economic constraint is
+instead **total USD cost** — so that the cheap tier may spend more tokens and
+wall-clock time because $c_L \ll c_H$ — the feasibility condition changes.
+Let $r=c_L/c_H$, $T_H$ be frontier direct-answer tokens, $T_L$ cheap-tier
+tokens, $T_J$ short frontier *judgement* tokens (billed at $c_H$), and $B$ the
+one-off teacher build cost amortised over $N$ uses:
+
+$$
+\frac{\mathrm{Cost}(\Pi\circ M_L)}{\mathrm{Cost}(M_H)}
+= r\frac{T_L}{T_H} + \frac{T_J + B/N}{T_H} < 1
+\iff
+T_L < \frac{T_H - T_J - B/N}{r},
+$$
+
+with the hard necessary condition $T_J + B/N < T_H$. As $r\to0$, cheap-token
+spending may expand by $1/r$, but frontier-priced judgement and amortisation
+**cannot be diluted by $r$**. This separates two qualitatively different
+strategies:
+
+* **Pure weak scaling** (long CoT, unjudged Best-of-N): only $T_L$ grows,
+  with weak marginal accuracy returns (`results/scaffold_abundance.json`).
+* **External distillation**: teacher intelligence is converted into reusable
+  artefacts ($B/N \to 0$) and short accept/reject judgements ($T_J \ll T_H$),
+  letting $T_L$ expand until quality parity is reached.
+
+Under the mechanistic world model, this second strategy satisfies
+$Q(\Pi\circ M_L)\ge Q(M_H)-0.05$ and $\mathrm{Cost}<\mathrm{Cost}(M_H)$ in
+**15/15 seeds** (`docs/EXTERNAL_DISTILLATION.md`), whose two empirical breaking
+points are precisely the two frontier-priced terms: teacher-judge reliability
+and teacher-judge cost. The quality half additionally presupposes **task
+verifiability**; on unverifiable distributions the judge degenerates into
+another uncertain generation and Theorem 9 gives no free lunch.

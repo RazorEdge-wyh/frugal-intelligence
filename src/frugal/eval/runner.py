@@ -132,6 +132,9 @@ class ExperimentConfig:
     weak_provider: ModelProvider | None = None
     strong_provider: ModelProvider | None = None
     output_weight: float = 1.0
+    # Optional amortised teacher bank (external distillation).
+    distillate_bank: Any = None
+    distill_n_uses: int = 1
 
 
 class ExperimentRunner:
@@ -207,6 +210,7 @@ class ExperimentRunner:
                 env=env,
                 params=extra,
                 compressor=compressor,
+                distillate_bank=self.cfg.distillate_bank,
             )
             answer = method.solve(ctx)
             env.spent_tokens += ledger.strict_tokens
@@ -217,8 +221,21 @@ class ExperimentRunner:
                 for e in ledger.entries
             )
             # Strong-model calls are billed at the frontier price in cost_usd.
+            # Teacher build cost is amortised separately so strict token
+            # accounting is never polluted by a dollar-denominated amortisation.
+            # Only methods that actually consumed a teacher artefact pay the
+            # amortised build cost ("who uses, who pays").
+            used_distillate = any(e.stage == "distill_card" for e in ledger.entries)
+            amortized = (
+                self.cfg.distillate_bank.amortized_usd(self.cfg.distill_n_uses)
+                if (self.cfg.distillate_bank is not None and used_distillate)
+                else 0.0
+            )
             meta = {
                 "cost_usd": ledger.cost_usd,
+                "amortized_usd": amortized,
+                "cost_usd_allin": ledger.cost_usd + amortized,
+                "used_distillate": used_distillate,
                 "strong_called": strong_called,
                 "cache_hit": any(e.stage == "cache" for e in ledger.entries),
                 "breakdown": ledger.snapshot(),

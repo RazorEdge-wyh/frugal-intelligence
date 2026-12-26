@@ -302,14 +302,37 @@ binds on this task distribution**.
   provider now retries 402/429 with `Retry-after` backoff. No real
   weak-vs-strong empirical claim is made without user-supplied credentials.
 
+## 9. Cost-dominated external distillation (`results/external_distillation.json`)
+
+After the user clarified that the economic constraint is **total USD cost**
+(weak model may spend more tokens and wall-clock time because its unit price
+is lower), `experiments/external_distillation.py` implements and audits
+Theorem 9 (`docs/THEORY.md` §7):
+
+* `offline_distill`: teacher protocol cards built once on dev prompts
+  (`DistillateBank.build`, $B=\$0.06920$) and amortised over $N$ uses;
+  dollar amortisation lives in `meta["cost_usd_allin"]`, never in the token
+  ledger.
+* `online_teacher_verify`: 6 cheap weak samples + a conservative 164-token
+  frontier judge (140 in / 24 out).
+* `hybrid_distill`: both plus an optional frontier fallback.
+
+Main seed (test $n=60$): `hybrid_distill` **0.983 @ 573.4t (1.77× frontier
+tokens)** at **0.644× frontier cost** vs `direct_strong` 0.917 @ 323.7t.
+15 seeds: **0.961 vs 0.880 accuracy, 0.652× cost, 15/15 cost-dominant
+feasible, 0/15 token-feasible**. Seven meta-audits (M1–M7) locate collapse at
+judge reliability 0.0 and judge cost ×4, plus price-ratio parity at $r=1.0$.
+See `docs/EXTERNAL_DISTILLATION.md` for the full boundary analysis and
+construct-validity caveats.
+
 ---
 
-## 9. Reproducing everything
+## 10. Reproducing everything
 
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 20 unit tests (incl. calibration & correlation regressions)
+make test             # 24 unit tests (incl. calibration, correlation & distillation regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -327,5 +350,6 @@ make compress         # evidence compression + gold-sentence recall audit
 make formats          # representation format ablation
 make preflight        # empirical validation of pre-flight criteria
 make phase            # feasibility phase diagram
+make distill          # cost-dominated external distillation + 7 meta-audits
 make figures          # SVG figures
 ```

@@ -1,10 +1,15 @@
 # Frugal Intelligence
 
-**Can a weak AI model match a frontier model while consuming fewer tokens — by changing everything *around* the model, not the model itself?**
+**Can a weak AI model match a frontier model by changing everything *around* the model — under strict full-system accounting, and with two different economic constraints?**
 
-This repository formalises that question, implements 13 external-scaffolding methods under strict full-system token accounting, and then **tries hard to falsify its own claims**. The headline finding after two major simulator-bug fixes and a strengthened frontier baseline is a **qualified negative result plus a precise feasibility map**:
+This repository implements 16 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
 
-> In a calibrated correlated-error world model, a weak model plus prompt-only external scaffolding (`EXO`) **cannot** match a frontier model that is *also* optimised for brevity and protocol compliance. It *can* satisfy the strict inequality against an unoptimised frontier when the parametric capability gap is modest and the router is good enough — but the binding constraint is **routing quality**, not the availability of external formats.
+| Objective | Constraint | Verdict (mechanistic simulation) |
+|---|---|---|
+| **Token-dominated** | $T(\Pi\circ M_L) < T(M_H)$ | **Falsified** for the naive claim: a brevity-optimised frontier wins 15/15 seeds over prompt-only `EXO`. |
+| **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens unrestricted | **Feasible via external distillation**: weak multi-sampling + short frontier judge + amortised teacher artefacts reach **0.961 vs 0.880** accuracy at **0.652× cost** using **1.77× tokens**, **15/15 seeds** (`results/external_distillation.json`). |
+
+The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements rather than paid for on every full generation. See [`docs/EXTERNAL_DISTILLATION.md`](docs/EXTERNAL_DISTILLATION.md) for Theorem 9 and the verifiability conditions.
 
 ---
 
@@ -73,6 +78,18 @@ Giving the frontier the **same** cheap prompt protocol and concision (no capabil
 * mean tokens **266.4** vs concise frontier **276.0** (**−3.5%**);
 * main-seed realized **0.9167 @ 266.4t**; 15-seed realized mean **0.8478** (still below the protocol-optimised frontier's 0.8800, honestly reported).
 
+### Cost-dominated external distillation (`make distill`)
+
+With the revised constraint — **more tokens and time are allowed, total USD cost must be lower** — the frontier teacher is used as (a) a one-off producer of reusable protocol cards (`DistillateBank`, amortised $B/N$) and (b) a short accept/reject judge over many cheap weak samples. Test set, main seed, 60 dev prompts to build the bank, conservative 164-token judge (~50% of a frontier generation):
+
+| Method | Accuracy | Tokens | Token × frontier | All-in cost × frontier | Cost-dominant feasible |
+|---|---:|---:|---:|---:|---|
+| `direct_strong` | 0.917 | 323.7 | 1.00 | 1.000 | — |
+| `offline_distill` | 0.883 | 291.1 | 0.90 | 0.367 | yes |
+| `hybrid_distill` | **0.983** | 573.4 | **1.77** | **0.644** | **yes** |
+
+Across 15 seeds: **0.961** mean accuracy vs **0.880** frontier, **0.652×** cost, **15/15** seeds cost-dominant feasible, **0/15** token-feasible. Seven meta-audits locate the two breaking points: judge reliability → 0.0 collapses the claim, and judge cost ×4 raises cost to 1.462×. **Construct-validity caveat:** the simulated judge assumes the task is *verifiable*; on open-ended tasks without a correctness criterion, this result must not be extrapolated.
+
 ### Other findings
 
 * **Evidence compression** (`results/evidence_compression.json`): sentence-level extraction driven only by the public prompt preserves answer-bearing facts (gold-sentence recall **1.00** at 85t budget), cuts injected tokens **99.1 → 63.4** (0.64×), and keeps identical accuracy **0.850** across all 5 tested seeds while saving **35.8 tokens**.
@@ -99,7 +116,7 @@ frugal benchmark --split test    # run full ablation
 make data && make doctor && make test && make ablation && make sweep && make multiseed \
   && make oracle && make strong-audit && make audit && make world-stress \
   && make budgeted-router && make compress && make formats && make preflight \
-  && make phase && make figures
+  && make phase && make distill && make figures
 ```
 
 ### Validate on real models
@@ -130,6 +147,7 @@ src/frugal/
   types.py               Task, TokenUsage, Price, EvalResult
   features.py            19 public-prompt features for learned routing
   formats.py             6 semantically equivalent encoding formats
+  distillation.py        DistillateBank: amortised teacher artefacts
   resources.py           BM25 + EvidenceCompressor, SkillSelector, AST-safe tools, PlanCache
   providers/
     base.py              ModelProvider ABC + ModelProfile
@@ -147,6 +165,7 @@ src/frugal/
     routing.py           confidence-gated weak→strong cascade
     exo.py               EXO + EXOCompressed integrated controllers
     learned_router.py    LearnedRouter + BudgetedRouter (Theorem 8 density rule)
+    distillation.py      OfflineDistill, OnlineTeacherVerify, HybridDistill (Theorem 9)
   eval/
     runner.py            ExperimentRunner, true batch mean-budget governor, loaders
     metrics.py           bootstrap CI, Pareto frontier, summaries
@@ -154,9 +173,10 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   20 unit tests incl. boundary, calibration & error-correlation regressions
+tests/                   24 unit tests incl. boundary, calibration, correlation & distillation regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
-                         RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS
+                         RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,
+                         EXTERNAL_DISTILLATION, LITERATURE_AND_COMMUNITY_AUDIT
 ```
 
 ---
@@ -173,7 +193,7 @@ docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
 
 ## Literature & open-source grounding
 
-42 verified references — including Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), SMART (arXiv:2504.09923), HPR (arXiv:2511.10038), Dekoninck et al. on optimal routing/cascading (arXiv:2410.10347), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), RouterArena (arXiv:2510.00202), LLMLingua (arXiv:2310.06830), and Reasoning Scaffolding (arXiv:2509.23619) — are listed in [`docs/REFERENCES.md`](docs/REFERENCES.md).
+48 verified references — including Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), SMART (arXiv:2504.09923), HPR (arXiv:2511.10038), Dekoninck et al. on optimal routing/cascading (arXiv:2410.10347), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), Distilling Step-by-Step (arXiv:2305.02301), STaR (arXiv:2203.14465), ReST-EM (arXiv:2312.06585), GSM8K verifiers (arXiv:2110.14168), LLM-as-a-Judge (arXiv:2306.05685), LLMLingua (arXiv:2310.06830), and Reasoning Scaffolding (arXiv:2509.23619) — are listed in [`docs/REFERENCES.md`](docs/REFERENCES.md).
 
 **Important caveat surfaced by our retrospective audit:** Humains-Junior found that *prompt-only* scaffolding on small models was not significant (p = 0.08) without protocol-compliance fine-tuning, whereas our simulator grants prompt-only boosts. All `EXO` accuracy numbers therefore presuppose a protocol-compliant weak executor. Prior art we initially missed, the open-source ecosystem (`lm-sys/RouteLLM`, `BerriAI/liteLLM`, `eth-sri/cascade-routing`, `microsoft/LLMLingua`, `Portkey-AI/gateway`, `vLLM Semantic Router`), and what is genuinely ours are documented honestly in [`docs/LITERATURE_AND_COMMUNITY_AUDIT.md`](docs/LITERATURE_AND_COMMUNITY_AUDIT.md).
 

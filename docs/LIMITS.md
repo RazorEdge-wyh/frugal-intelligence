@@ -102,6 +102,19 @@ Final measured state:
     ceiling reaches expected accuracy 0.8128 vs frontier 0.8512 on test — a
     3.84pp gap. On this benchmark the strict token budget, not only estimator
     quality, binds.
+15. **Verifier-grounding / construct validity of cost-dominated distillation**
+    (`docs/EXTERNAL_DISTILLATION.md`): the simulated short frontier judge
+    decides correctness against the latent gold answer with noisy
+    sensitivity/specificity. This is a *verifiability* assumption valid for
+    factual, arithmetic, code-with-tests and schema tasks, but not for
+    open-ended generation or novel abstraction where no cheap correctness
+    criterion exists. Meta-audit M6 shows the cost-dominance claim collapses
+    when judge reliability approaches 0.
+16. **Amortisation and judge-cost sensitivity** (`results/external_distillation.json`):
+    offline teacher artefacts cost 21× the frontier at $N=1$ use and only
+    break even near $N\approx30$–60; a teacher judge priced 4× higher than
+    modelled raises all-in cost to 1.462× frontier. The cost-dominated result
+    therefore requires both deployment scale and a genuinely cheap judge.
 
 ---
 

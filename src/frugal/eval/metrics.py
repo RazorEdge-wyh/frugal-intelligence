@@ -36,7 +36,10 @@ class MethodStats:
     mean_model_tokens: float
     mean_overhead_tokens: float
     mean_cost_usd: float
+    mean_amortized_usd: float
+    mean_cost_allin_usd: float
     token_ratio_vs_strong: float | None
+    cost_ratio_vs_strong: float | None
     budget_pass_rate: float
     strong_call_rate: float
     cache_hit_rate: float
@@ -44,7 +47,12 @@ class MethodStats:
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["ci95"] = [round(x, 4) for x in self.ci95]
-        return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in d.items()}
+        cost_keys = {"mean_cost_usd", "mean_amortized_usd", "mean_cost_allin_usd"}
+        return {
+            k: (round(v, 8) if k in cost_keys else round(v, 4))
+            if isinstance(v, float) else v
+            for k, v in d.items()
+        }
 
 
 @dataclass
@@ -79,7 +87,8 @@ def summarize(
     strong_acc = sum(1 for r in strong if r.correct) / len(strong) if strong else 0.0
     strong_tok = sum(r.usage.total for r in strong) / len(strong) if strong else 0.0
     strong_cost = (
-        sum(r.meta.get("cost_usd", 0.0) for r in strong) / len(strong)
+        sum(r.meta.get("cost_usd_allin", r.meta.get("cost_usd", 0.0)) for r in strong)
+        / len(strong)
         if strong else 0.0
     )
     limit = float(budget_limit) if budget_limit is not None else strong_tok
@@ -107,9 +116,20 @@ def summarize(
                     for r in rows
                 ) / n,
                 mean_cost_usd=sum(r.meta.get("cost_usd", 0.0) for r in rows) / n,
+                mean_amortized_usd=sum(r.meta.get("amortized_usd", 0.0) for r in rows) / n,
+                mean_cost_allin_usd=sum(
+                    r.meta.get("cost_usd_allin", r.meta.get("cost_usd", 0.0))
+                    for r in rows
+                ) / n,
                 token_ratio_vs_strong=(
                     (sum(r.usage.total for r in rows) / n) / strong_tok
                     if strong_tok > 0 else None
+                ),
+                cost_ratio_vs_strong=(
+                    (
+                        sum(r.meta.get("cost_usd_allin", r.meta.get("cost_usd", 0.0))
+                            for r in rows) / n
+                    ) / strong_cost if strong_cost > 0 else None
                 ),
                 budget_pass_rate=sum(1 for r in rows if r.usage.total <= limit) / n,
                 strong_call_rate=sum(

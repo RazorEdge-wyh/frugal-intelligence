@@ -53,6 +53,7 @@ class MethodContext:
     params: dict[str, Any] = field(default_factory=dict)
     last_retrieved: list[str] = field(default_factory=list)
     compressor: EvidenceCompressor | None = None
+    distillate_bank: Any = None
 
     def call_model(
         self,
