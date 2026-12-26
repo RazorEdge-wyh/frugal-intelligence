@@ -1,0 +1,371 @@
+{
+  "claim": "Fair-baseline, externalisability and two-dimensional feasibility audit.",
+  "F1_fair_baselines": {
+    "direct_strong": {
+      "accuracy": 0.9167,
+      "mean_tokens": 323.7,
+      "cost_ratio_vs_strong": 1.0,
+      "cost_feasible": false
+    },
+    "offline_distill": {
+      "accuracy": 0.8833,
+      "mean_tokens": 291.1,
+      "cost_ratio_vs_strong": 0.0395,
+      "cost_feasible": true
+    },
+    "hybrid_distill": {
+      "accuracy": 0.9833,
+      "mean_tokens": 725.1,
+      "cost_ratio_vs_strong": 0.4009,
+      "cost_feasible": true
+    },
+    "strong_exo": {
+      "accuracy": 0.9167,
+      "mean_tokens": 321.3,
+      "cost_ratio_vs_strong": 0.8574,
+      "cost_feasible": true
+    }
+  },
+  "F2_externalisability_strata": {
+    "median_externalizable": 0.92,
+    "high": {
+      "n": 36,
+      "results": {
+        "direct_strong": {
+          "accuracy": 0.8889,
+          "mean_tokens": 315.9,
+          "cost_ratio_vs_strong": 1.0,
+          "cost_feasible": false
+        },
+        "offline_distill": {
+          "accuracy": 0.9444,
+          "mean_tokens": 297.0,
+          "cost_ratio_vs_strong": 0.0399,
+          "cost_feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 651.1,
+          "cost_ratio_vs_strong": 0.3667,
+          "cost_feasible": true
+        },
+        "strong_exo": {
+          "accuracy": 0.8889,
+          "mean_tokens": 316.4,
+          "cost_ratio_vs_strong": 0.8598,
+          "cost_feasible": true
+        }
+      }
+    },
+    "low": {
+      "n": 24,
+      "results": {
+        "direct_strong": {
+          "accuracy": 0.9583,
+          "mean_tokens": 335.3,
+          "cost_ratio_vs_strong": 1.0,
+          "cost_feasible": false
+        },
+        "offline_distill": {
+          "accuracy": 0.7917,
+          "mean_tokens": 282.3,
+          "cost_ratio_vs_strong": 0.039,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9583,
+          "mean_tokens": 836.0,
+          "cost_ratio_vs_strong": 0.4489,
+          "cost_feasible": true
+        },
+        "strong_exo": {
+          "accuracy": 0.9583,
+          "mean_tokens": 335.1,
+          "cost_ratio_vs_strong": 0.8599,
+          "cost_feasible": true
+        }
+      }
+    }
+  },
+  "F3_price_by_judge_input_map": {
+    "cells": [
+      {
+        "r": 0.03,
+        "judge_input_tokens": 140,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.3979,
+        "feasible": true
+      },
+      {
+        "r": 0.03,
+        "judge_input_tokens": 280,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.6065,
+        "feasible": true
+      },
+      {
+        "r": 0.03,
+        "judge_input_tokens": 420,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.815,
+        "feasible": true
+      },
+      {
+        "r": 0.03,
+        "judge_input_tokens": 560,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.0236,
+        "feasible": false
+      },
+      {
+        "r": 0.08,
+        "judge_input_tokens": 140,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.4366,
+        "feasible": true
+      },
+      {
+        "r": 0.08,
+        "judge_input_tokens": 280,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.6451,
+        "feasible": true
+      },
+      {
+        "r": 0.08,
+        "judge_input_tokens": 420,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.8537,
+        "feasible": true
+      },
+      {
+        "r": 0.08,
+        "judge_input_tokens": 560,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.0622,
+        "feasible": false
+      },
+      {
+        "r": 0.15,
+        "judge_input_tokens": 140,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.4906,
+        "feasible": true
+      },
+      {
+        "r": 0.15,
+        "judge_input_tokens": 280,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.6992,
+        "feasible": true
+      },
+      {
+        "r": 0.15,
+        "judge_input_tokens": 420,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.9077,
+        "feasible": true
+      },
+      {
+        "r": 0.15,
+        "judge_input_tokens": 560,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.1163,
+        "feasible": false
+      },
+      {
+        "r": 0.3,
+        "judge_input_tokens": 140,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.6065,
+        "feasible": true
+      },
+      {
+        "r": 0.3,
+        "judge_input_tokens": 280,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.815,
+        "feasible": true
+      },
+      {
+        "r": 0.3,
+        "judge_input_tokens": 420,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.0236,
+        "feasible": false
+      },
+      {
+        "r": 0.3,
+        "judge_input_tokens": 560,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.2321,
+        "feasible": false
+      },
+      {
+        "r": 0.5,
+        "judge_input_tokens": 140,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.761,
+        "feasible": true
+      },
+      {
+        "r": 0.5,
+        "judge_input_tokens": 280,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.9695,
+        "feasible": true
+      },
+      {
+        "r": 0.5,
+        "judge_input_tokens": 420,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.178,
+        "feasible": false
+      },
+      {
+        "r": 0.5,
+        "judge_input_tokens": 560,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 1.3866,
+        "feasible": false
+      }
+    ],
+    "feasible_cells": 13,
+    "total_cells": 20
+  },
+  "F4_multiseed_defensible_accounting": {
+    "rows": [
+      {
+        "seed": 20261225,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.4009,
+        "feasible": true
+      },
+      {
+        "seed": 20261226,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.3817,
+        "feasible": true
+      },
+      {
+        "seed": 20261227,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.3779,
+        "feasible": true
+      },
+      {
+        "seed": 20261228,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.95,
+        "cost_ratio": 0.417,
+        "feasible": true
+      },
+      {
+        "seed": 20261229,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8667,
+        "cost_ratio": 0.3548,
+        "feasible": true
+      },
+      {
+        "seed": 20261230,
+        "accuracy": 0.9167,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.3934,
+        "feasible": true
+      },
+      {
+        "seed": 20261231,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.3857,
+        "feasible": true
+      },
+      {
+        "seed": 20261232,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8333,
+        "cost_ratio": 0.3744,
+        "feasible": true
+      },
+      {
+        "seed": 20261233,
+        "accuracy": 1.0,
+        "strong_accuracy": 0.9,
+        "cost_ratio": 0.3868,
+        "feasible": true
+      },
+      {
+        "seed": 20261234,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.3661,
+        "feasible": true
+      },
+      {
+        "seed": 20261235,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8,
+        "cost_ratio": 0.4049,
+        "feasible": true
+      },
+      {
+        "seed": 20261236,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8333,
+        "cost_ratio": 0.3975,
+        "feasible": true
+      },
+      {
+        "seed": 20261237,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8167,
+        "cost_ratio": 0.3761,
+        "feasible": true
+      },
+      {
+        "seed": 20261238,
+        "accuracy": 1.0,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.351,
+        "feasible": true
+      },
+      {
+        "seed": 20261239,
+        "accuracy": 0.8833,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.3928,
+        "feasible": true
+      }
+    ],
+    "feasible_count": 15,
+    "n_seeds": 15,
+    "mean_accuracy": 0.96,
+    "mean_strong_accuracy": 0.88,
+    "mean_cost_ratio": 0.3841
+  },
+  "meta_critique": "F1 checks whether the frontier's own external bundle closes the gap; F3 shows that cost dominance is a joint property of the price ratio and the judge's input footprint, not of distillation alone.  If a real judge must read full candidate reasoning traces (t_in >= 560), the economic advantage disappears in this world model."
+}

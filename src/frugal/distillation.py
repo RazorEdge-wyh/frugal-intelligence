@@ -112,14 +112,20 @@ class DistillateBank:
         teacher: ModelProvider,
         *,
         teacher_demonstration: bool = True,
+        build_mode: str = "per_prompt",
     ) -> "DistillateBank":
         """Build a bank from public prompts only; teacher calls are charged.
 
-        ``teacher_demonstration=True`` also asks the teacher to emit one short
-        demonstration per prompt, which is charged at frontier prices and
-        stored as a generic index target (never as a test answer).  The
-        demonstration text is discarded after indexing; only the protocol
-        cards are used at inference time, so test items cannot be memorised.
+        ``per_prompt`` (legacy, conservative) charges one short teacher
+        demonstration per public prompt, even though only four generic cards
+        are ultimately stored.  ``per_card`` charges one teacher call per
+        distinct card type actually emitted, which better reflects the cost of
+        inducing reusable protocols.  Both are reported in the construct-
+        validity audit; ``per_prompt`` remains the default so all previously
+        reported results stay reproducible.
+
+        Demonstration text is discarded after indexing; only the protocol cards
+        are used at inference time, so test items cannot be memorised.
         """
         ledger = TokenLedger(price=teacher.price)
         seen: set[str] = set()
@@ -129,7 +135,7 @@ class DistillateBank:
                 if weight >= 0.5 and key in CARD_SPECS:
                     seen.add(key)
             seen.add("protocol")
-            if teacher_demonstration:
+            if teacher_demonstration and build_mode == "per_prompt":
                 # Real teacher compute: a short rationale/demonstration draft
                 # used to derive and validate the protocol cards.  task=None
                 # ensures no latent task state is read.
@@ -139,6 +145,17 @@ class DistillateBank:
                     stage="distill_build",
                     max_tokens=96,
                 )
+        if teacher_demonstration and build_mode == "per_card":
+            for key in sorted(seen):
+                teacher.generate(
+                    f"Induce and validate one reusable solving protocol of type "
+                    f"'{key}' from the observed prompt distribution.",
+                    ledger,
+                    stage="distill_build",
+                    max_tokens=96,
+                )
+        elif teacher_demonstration and build_mode != "per_prompt":
+            raise ValueError(f"unknown build_mode: {build_mode}")
         entries: list[Distillate] = []
         for key in sorted(seen):
             spec = CARD_SPECS[key]

@@ -160,6 +160,14 @@
 - **Construct validity**: judge consults latent gold answer with noisy sens/spec; valid only on verifiable task distributions. Recorded as L-15/L-16 in `docs/LIMITS.md`. No real weak/strong pair evidence yet.
 - **Validation**: 24/24 pytest, `frugal doctor` OK, 21/21 result JSONs referenced in docs.
 
+## 14:49 – 14:56 (2026-12-26) | Second-order audit: ground-truth leak in our own judge
+- **Trigger**: user instructed not to stop and to continue questioning, verifying and iterating.
+- **Discovery**: `SimulatedProvider.verify()` computed `is_correct = extracted == task.answer` even in `teacher=True` mode, then added sens/spec noise. The "short frontier judge" was reading the ground truth — a **deployability-invalidating leak** that the earlier 7 meta-audits (which only perturbed reliability and token cost) failed to catch.
+- **Action**: implemented `judge_mode` ∈ {`oracle_leaky` (upper bound, undeployable), `blind_short`, `blind_compare`}, `judge_capability`, `judge_difficulty_decay`, `sample_rho` (correlated weak sampling), and `build_mode` ∈ {`per_prompt`, `per_card`} in `DistillateBank.build`. Added 4 regression tests incl. a behavioural proof that `judge_capability=0` forces blind modes to reject everything while `oracle_leaky` still accepts ~50%. Fixed a `judge_capability=0` calibration defect caught by that test.
+- **Evidence**: `results/judge_leakage_audit.json` — honest `blind_compare` costs **2.107×** (fails cost dominance); `blind_short` 0.728× (15/15 seeds, 0.960 vs 0.880); short-judge capability < 0.4 collapses cost; correlated sampling `sample_rho=1` drops accuracy 0.983→0.900 but does not collapse. `results/distillation_construct_validity.json` — offline cards are hand-authored templates contributing +5.0pp; `per_prompt` vs `per_card` build changes hybrid cost 0.728×→0.401×; Theorem-9 floor verified as r→0 (0.3748). `results/distillation_fair_baseline.json` — frontier with equal external bundle 0.917 @ 0.857×; low-externalisability stratum gets equal accuracy at 0.449× cost; **15-cell r×judge-input map fails every cell at t_in=560**; 15-seed `per_card` + `blind_short` = 0.960 vs 0.880 at **0.384×** cost, 15/15 feasible.
+- **Revision**: corrected Theorem 9 to use expected frontier-priced judgement spend $\bar T_J$, not a single verdict's token count; rewrote `docs/EXTERNAL_DISTILLATION.md`, `docs/EXPERIMENTS.md` §11, `docs/LIMITS.md` L-15..L-18, `README.md`, and wrote `docs/JUDGE_AND_CONSTRUCT_AUDIT.md`. Added `make judge-audit`, `make construct-audit`, `make fair-baseline` and CI steps.
+- **Validation**: 28/28 pytest, `frugal doctor` OK, 16 methods, information boundary clean. No real weak/strong pair evidence yet.
+
 ---
 
 ## Log continuation rule

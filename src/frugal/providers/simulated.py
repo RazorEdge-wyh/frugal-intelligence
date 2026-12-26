@@ -74,6 +74,7 @@ class SimulatedProvider(ModelProvider):
         eta_base: float = 0.40,
         eta_scale: float = 0.60,
         copula_rho: float = 0.55,
+        sample_rho: float = 0.0,
     ) -> None:
         super().__init__(profile)
         self.seed = seed
@@ -83,6 +84,10 @@ class SimulatedProvider(ModelProvider):
         self.eta_base = eta_base
         self.eta_scale = eta_scale
         self.copula_rho = copula_rho
+        # Correlation across repeated samples of the *same* model on the same
+        # task.  0 = independent draws (optimistic for Best-of-N); 1 = all
+        # attempts share the same latent difficulty draw (sampling cannot help).
+        self.sample_rho = sample_rho
 
     def _rng(self, key: str, *, shared: bool = False) -> random.Random:
         """Common random numbers across methods for paired variance reduction.
@@ -133,9 +138,14 @@ class SimulatedProvider(ModelProvider):
         # Gaussian copula: shared task difficulty + model-specific noise.
         # Marginal is EXACTLY Uniform(0,1) so P(correct) == p, while errors
         # across models remain correlated (rho = 0.55) without being nested.
-        z_common = self._rng(
+        z_task = self._rng(
+            f"common:{task.id}:{temperature:.2f}", shared=True
+        ).gauss(0, 1)
+        z_attempt = self._rng(
             f"common:{task.id}:{attempt}:{temperature:.2f}", shared=True
         ).gauss(0, 1)
+        sr = self.sample_rho
+        z_common = math.sqrt(sr) * z_task + math.sqrt(1.0 - sr) * z_attempt
         z_model = self._rng(f"idiosyncratic:{task.id}:{attempt}:{temperature:.2f}").gauss(0, 1)
         rho = self.copula_rho
         z = math.sqrt(rho) * z_common + math.sqrt(1.0 - rho) * z_model
@@ -206,31 +216,44 @@ class SimulatedProvider(ModelProvider):
     ) -> tuple[bool, float]:
         """Cheap self-verification (literature: ~24-35% of solving tokens)."""
         meta = meta or {}
-        rng = self._rng(f"verify:{task.id}:{int(meta.get('attempt', 0))}")
+        attempt = int(meta.get("attempt", 0))
+        rng = self._rng(f"verify:{task.id}:{attempt}")
         caps = self.profile.with_capabilities()
         oracle = bool(meta.get("oracle", False))
-        is_correct = self._extract_answer(candidate) == task.answer
+        judge_mode = str(meta.get("judge_mode", "oracle_leaky"))
+        extracted = self._extract_answer(candidate)
+        is_correct = extracted == task.answer
 
         verify_tokens = max(
             10, int(round(self.profile.output_tokens_base * self.profile.verbosity * 0.30))
         )
         if oracle and task.gold_expr:
             # Deterministic tool oracle (e.g. calculator / unit test).
+            # This is the ONLY fully deployable, zero-leakage exact verifier.
             ledger.add("tool", 12, 8, stage="verify", label="oracle")
             return is_correct, 1.0
 
         teacher = bool(meta.get("teacher", False))
+        t_in = int(meta.get("teacher_input_tokens", 28))
+        t_out = int(meta.get("teacher_output_tokens", 12))
         if teacher:
-            # A frontier teacher acting as a short verifier/judge pays only a
-            # small judgement token budget at frontier prices, not a full
-            # generation.  This is the verification-asymmetry lever that makes
-            # cost-dominated external distillation viable.
-            t_in = int(meta.get("teacher_input_tokens", 28))
-            t_out = int(meta.get("teacher_output_tokens", 12))
+            # A frontier teacher acting as a verifier pays frontier prices.
+            # Its output token count depends on the judging protocol:
+            #   blind_compare = independent solve + compare (full generation)
+            #   blind_short / oracle_leaky = short verdict
+            if judge_mode == "blind_compare":
+                solve_out = max(8, int(round(
+                    self.profile.output_tokens_base
+                    * self.profile.verbosity
+                    * (0.65 + 0.85 * task.difficulty)
+                )))
+                out_tok = int(round(solve_out * float(meta.get("judge_output_scale", 1.0))))
+            else:
+                out_tok = t_out
             ledger.add(
-                "verification", t_in, t_out,
+                "verification", t_in, out_tok,
                 stage="teacher_verify", label=self.model_id, price=self.price,
-                detail="teacher judgement",
+                detail=f"teacher judgement ({judge_mode})",
             )
         else:
             ledger.add(
@@ -238,6 +261,7 @@ class SimulatedProvider(ModelProvider):
                 stage="verify", label=self.model_id, price=self.price,
                 detail="self-verification",
             )
+
         sens = min(
             0.98,
             0.52 + 0.40 * caps["reasoning"] + self.profile.verify_bias,
@@ -246,14 +270,61 @@ class SimulatedProvider(ModelProvider):
             0.98,
             0.48 + 0.40 * caps["knowledge"] + self.profile.verify_bias,
         )
+        cap_scale = min(1.0, max(0.0, float(meta.get("judge_capability", 1.0))))
+        # Short judges degrade on hard items faster than full solvers.
+        decay = max(0.0, float(meta.get("judge_difficulty_decay", 0.0)))
+        cap_scale *= max(0.0, 1.0 - decay * task.difficulty)
         if teacher:
             reliability = min(1.0, max(0.0, float(meta.get("teacher_reliability", 1.0))))
             # Reliability < 1 models an imperfect / uncalibrated judge by
             # shrinking its discriminative power toward a coin flip.
             sens = 0.5 + reliability * (sens - 0.5)
             spec = 0.5 + reliability * (spec - 0.5)
-        verdict = rng.random() < sens if is_correct else rng.random() > spec
-        return verdict, (sens if is_correct else spec)
+
+        if judge_mode == "oracle_leaky":
+            # NOT DEPLOYABLE: reads task.answer directly.  Kept only as an
+            # upper-bound reference for the cost asymmetry argument.
+            verdict = rng.random() < sens if is_correct else rng.random() > spec
+            return verdict, (sens if is_correct else spec)
+
+        # ---- Deployable blind judges: no ground-truth answer in the verdict ----
+        # The judge's own independent solve draw, correlated with its direct
+        # generation through the same shared task-difficulty stream.
+        z_task = self._rng("common:" + task.id + ":0.00", shared=True).gauss(0, 1)
+        z_att = self._rng(
+            f"common:{task.id}:judge_solve:{attempt}:{self.copula_rho:.2f}", shared=True
+        ).gauss(0, 1)
+        sr = self.sample_rho
+        z_common = math.sqrt(sr) * z_task + math.sqrt(1.0 - sr) * z_att
+        z_model = self._rng(
+            f"idiosyncratic:{task.id}:judge_solve:{attempt}:{self.copula_rho:.2f}"
+        ).gauss(0, 1)
+        z = math.sqrt(self.copula_rho) * z_common + math.sqrt(1.0 - self.copula_rho) * z_model
+        u = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+        # cap_scale is the judge's effective probability of independently
+        # solving the item, relative to the frontier profile: 0 means it never
+        # knows the answer, 1 means full frontier capability.
+        p_judge = cap_scale * self.probability(task)
+        judge_solved = u < p_judge
+
+        if judge_mode == "blind_compare":
+            # Independent solve + string comparison against the candidate.
+            # The verdict depends on the judge's own answer, never on whether
+            # the candidate equals task.answer.
+            judge_answer = task.answer if judge_solved else self._distractor(task, rng, attempt)
+            verdict = judge_answer == extracted
+            return verdict, (sens if is_correct else spec)
+
+        if judge_mode == "blind_short":
+            # Optimistic short verdict without a reference answer: the judge
+            # can discriminate only when its own solve succeeds; otherwise it
+            # abstains (rejects).  False negatives are therefore unavoidable.
+            if not judge_solved:
+                return False, 0.0
+            verdict = rng.random() < sens if is_correct else rng.random() > spec
+            return verdict, (sens if is_correct else spec)
+
+        raise ValueError(f"unknown judge_mode: {judge_mode}")
 
     @staticmethod
     def _extract_answer(text: str) -> str:

@@ -1,0 +1,222 @@
+{
+  "claim": "Construct-validity audit of external distillation mechanisms.",
+  "V1_bank_attribution": {
+    "q=1.0_bundle=True": {
+      "accuracy": 0.8833,
+      "mean_tokens": 291.1,
+      "cost_ratio_vs_strong": 0.3669,
+      "token_ratio_vs_strong": 0.8995,
+      "cost_feasible": true
+    },
+    "q=1.0_bundle=False": {
+      "accuracy": 0.6333,
+      "mean_tokens": 218.1,
+      "cost_ratio_vs_strong": 0.3643,
+      "token_ratio_vs_strong": 0.6738,
+      "cost_feasible": false
+    },
+    "q=0.5_bundle=True": {
+      "accuracy": 0.8667,
+      "mean_tokens": 291.1,
+      "cost_ratio_vs_strong": 0.3669,
+      "token_ratio_vs_strong": 0.8995,
+      "cost_feasible": true
+    },
+    "q=0.5_bundle=False": {
+      "accuracy": 0.5833,
+      "mean_tokens": 218.1,
+      "cost_ratio_vs_strong": 0.3643,
+      "token_ratio_vs_strong": 0.6738,
+      "cost_feasible": false
+    },
+    "q=0.0_bundle=True": {
+      "accuracy": 0.8333,
+      "mean_tokens": 291.1,
+      "cost_ratio_vs_strong": 0.3669,
+      "token_ratio_vs_strong": 0.8995,
+      "cost_feasible": false
+    },
+    "q=0.0_bundle=False": {
+      "accuracy": 0.45,
+      "mean_tokens": 218.1,
+      "cost_ratio_vs_strong": 0.3643,
+      "token_ratio_vs_strong": 0.6738,
+      "cost_feasible": false
+    },
+    "no_bank_bundle=True": {
+      "accuracy": 0.8333,
+      "mean_tokens": 223.7,
+      "cost_ratio_vs_strong": 0.0139,
+      "token_ratio_vs_strong": 0.691,
+      "cost_feasible": false
+    }
+  },
+  "V2_build_cost_semantics": {
+    "per_prompt": {
+      "build_cost_usd": 0.0691975,
+      "build_tokens": 10399,
+      "amortized_over_60": 0.0011532916666666666,
+      "evaluation": {
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.7,
+        "strong_cost": 0.002741166666666667,
+        "methods": {
+          "direct_strong": {
+            "accuracy": 0.9167,
+            "mean_tokens": 323.7,
+            "cost_ratio_vs_strong": 1.0,
+            "token_ratio_vs_strong": 1.0,
+            "cost_feasible": false
+          },
+          "offline_distill": {
+            "accuracy": 0.8833,
+            "mean_tokens": 291.1,
+            "cost_ratio_vs_strong": 0.3669,
+            "token_ratio_vs_strong": 0.8995,
+            "cost_feasible": true
+          },
+          "hybrid_distill": {
+            "accuracy": 0.9833,
+            "mean_tokens": 725.1,
+            "cost_ratio_vs_strong": 0.7283,
+            "token_ratio_vs_strong": 2.2402,
+            "cost_feasible": true
+          }
+        }
+      }
+    },
+    "per_card": {
+      "build_cost_usd": 0.0045825,
+      "build_tokens": 681,
+      "amortized_over_60": 7.6375e-05,
+      "evaluation": {
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.7,
+        "strong_cost": 0.002741166666666667,
+        "methods": {
+          "direct_strong": {
+            "accuracy": 0.9167,
+            "mean_tokens": 323.7,
+            "cost_ratio_vs_strong": 1.0,
+            "token_ratio_vs_strong": 1.0,
+            "cost_feasible": false
+          },
+          "offline_distill": {
+            "accuracy": 0.8833,
+            "mean_tokens": 291.1,
+            "cost_ratio_vs_strong": 0.0395,
+            "token_ratio_vs_strong": 0.8995,
+            "cost_feasible": true
+          },
+          "hybrid_distill": {
+            "accuracy": 0.9833,
+            "mean_tokens": 725.1,
+            "cost_ratio_vs_strong": 0.4009,
+            "token_ratio_vs_strong": 2.2402,
+            "cost_feasible": true
+          }
+        }
+      }
+    }
+  },
+  "V3_judge_realism": {
+    "difficulty_decay": {
+      "0.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.4009,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      },
+      "0.3": {
+        "accuracy": 0.9833,
+        "mean_tokens": 800.6,
+        "cost_ratio_vs_strong": 0.4396,
+        "token_ratio_vs_strong": 2.4736,
+        "cost_feasible": true
+      },
+      "0.6": {
+        "accuracy": 0.9667,
+        "mean_tokens": 939.8,
+        "cost_ratio_vs_strong": 0.5473,
+        "token_ratio_vs_strong": 2.9036,
+        "cost_feasible": true
+      },
+      "1.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1437.8,
+        "cost_ratio_vs_strong": 0.9468,
+        "token_ratio_vs_strong": 4.4424,
+        "cost_feasible": true
+      }
+    },
+    "teacher_input_tokens": {
+      "140": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.4009,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      },
+      "280": {
+        "accuracy": 0.9833,
+        "mean_tokens": 953.8,
+        "cost_ratio_vs_strong": 0.6095,
+        "token_ratio_vs_strong": 2.9467,
+        "cost_feasible": true
+      },
+      "560": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1411.1,
+        "cost_ratio_vs_strong": 1.0266,
+        "token_ratio_vs_strong": 4.3597,
+        "cost_feasible": false
+      },
+      "1120": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2325.8,
+        "cost_ratio_vs_strong": 1.8608,
+        "token_ratio_vs_strong": 7.1856,
+        "cost_feasible": false
+      }
+    }
+  },
+  "V4_theorem9_floor": {
+    "0.03": {
+      "accuracy": 0.9833,
+      "mean_tokens": 725.1,
+      "cost_ratio_vs_strong": 0.3979,
+      "token_ratio_vs_strong": 2.2402,
+      "cost_feasible": true
+    },
+    "0.01": {
+      "accuracy": 0.9833,
+      "mean_tokens": 725.1,
+      "cost_ratio_vs_strong": 0.3825,
+      "token_ratio_vs_strong": 2.2402,
+      "cost_feasible": true
+    },
+    "0.001": {
+      "accuracy": 0.9833,
+      "mean_tokens": 725.1,
+      "cost_ratio_vs_strong": 0.3755,
+      "token_ratio_vs_strong": 2.2402,
+      "cost_feasible": true
+    },
+    "0.0001": {
+      "accuracy": 0.9833,
+      "mean_tokens": 725.1,
+      "cost_ratio_vs_strong": 0.3748,
+      "token_ratio_vs_strong": 2.2402,
+      "cost_feasible": true
+    },
+    "theorem9_floor_prediction": {
+      "T_J": 164,
+      "T_H": 323.7,
+      "T_L": 725.1,
+      "predicted_floor_cost_ratio": 0.5345,
+      "observed_at_r_1e4": 0.3748
+    }
+  },
+  "meta_critique": "CARD_SPECS targets are hand-authored world-model parameters; DistillateBank.build charges teacher calls but the stored cards are fixed templates, not learned from teacher outputs.  V1 tests whether the cards add anything beyond the EXO bundle; V2 exposes the arbitrary per-prompt vs per-card build accounting.  The honest interpretation is that this repository models the *cost structure* of distillation, not a trained teacher-to-student distillation pipeline."
+}

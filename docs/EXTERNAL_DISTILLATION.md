@@ -11,6 +11,15 @@ request.
 > simulator (`src/frugal/providers/simulated.py`).  They are reproducible
 > evidence about *accounting, control logic and feasibility boundaries*, not
 > empirical measurements of named real models.
+>
+> **Important revision (second-order audit).** The main numbers below use the
+> legacy `oracle_leaky` judge, which reads `task.answer` and is **not
+> deployable**.  After removing that leak, an honest solve-and-compare judge
+> costs **2.107×** and fails cost dominance; an optimistic short blind judge
+> survives at **0.728×** (or **0.401×** under `per_card` build cost) but
+> requires judge input ≤ ~420–560 tokens.  See
+> [`JUDGE_AND_CONSTRUCT_AUDIT.md`](JUDGE_AND_CONSTRUCT_AUDIT.md) for the full
+> boundary map and the corrected Theorem 9.
 
 ---
 
@@ -36,8 +45,9 @@ the scaffolded system's tokens into
 
 * $T_L$: cheap-tier generation plus externally injected retrieval / skills /
   protocols / distillate cards, billed at $c_L$;
-* $T_J$: short frontier **judgement** calls (verification / critique), billed
-  at $c_H$;
+* $T_J$: **expected** frontier-priced judgement and fallback expenditure per
+  task, i.e. $\mathbb{E}[\#\text{judge calls}]\cdot(t_{in}+t_{out}) +
+  \mathbb{E}[\#\text{fallbacks}]\cdot T_H$, billed at $c_H$;
 * $B$: one-off teacher build cost for reusable external artefacts, amortised
   over $N$ deployments.
 
@@ -163,12 +173,12 @@ The two real breaking points are exactly the two terms in Theorem 9:
 
 Be explicit about the strongest assumption in this line:
 
-* The simulated teacher judge decides accept/reject by comparing a candidate
-  with the latent gold answer (with sensitivity ≈ 0.89, specificity ≈ 0.86
-  for the frontier profile).  This is a **verifiability** assumption: it is
-  reasonable for factual QA, arithmetic, code with tests, and schema
-  compliance, but **not** for open-ended generation, taste, or novel
-  abstraction where no cheap correctness criterion exists.
+* The legacy `oracle_leaky` judge decides accept/reject by comparing a
+  candidate with the latent gold answer (sensitivity 0.900, specificity 0.867).
+  **This is ground-truth leakage and is not deployable.**  It is retained only
+  as an upper bound.  Deployable blind judges (`blind_short`, `blind_compare`)
+  and their breaking points are audited in
+  [`JUDGE_AND_CONSTRUCT_AUDIT.md`](JUDGE_AND_CONSTRUCT_AUDIT.md).
 * On such unverifiable tasks, a real frontier judge has no oracle access; its
   reliability degrades toward the quality of its own generation, which is
   precisely the M6 collapse regime.  Do not extrapolate the +8.1pp result to

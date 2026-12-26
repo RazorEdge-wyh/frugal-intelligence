@@ -121,8 +121,12 @@ class OnlineTeacherVerify(_DistillBase):
         prompt, boost = self.assemble(ctx)
         n_samples = int(ctx.params.get("n_samples", 6))
         reliability = float(ctx.params.get("teacher_reliability", 1.0))
+        judge_mode = str(ctx.params.get("judge_mode", "oracle_leaky"))
         t_in = int(ctx.params.get("teacher_input_tokens", 28))
         t_out = int(ctx.params.get("teacher_output_tokens", 12))
+        judge_output_scale = float(ctx.params.get("judge_output_scale", 1.0))
+        judge_capability = float(ctx.params.get("judge_capability", 1.0))
+        judge_difficulty_decay = float(ctx.params.get("judge_difficulty_decay", 0.0))
 
         best = ""
         best_conf = -1.0
@@ -144,6 +148,10 @@ class OnlineTeacherVerify(_DistillBase):
                     "teacher_reliability": reliability,
                     "teacher_input_tokens": t_in,
                     "teacher_output_tokens": t_out,
+                    "judge_mode": judge_mode,
+                    "judge_output_scale": judge_output_scale,
+                    "judge_capability": judge_capability,
+                    "judge_difficulty_decay": judge_difficulty_decay,
                     "attempt": i,
                 },
             )

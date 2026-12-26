@@ -22,3 +22,9 @@ jobs:
         run: python experiments/run_ablation.py --split test
       - name: Budget sweep
         run: python experiments/run_budget_sweep.py
+      - name: Judge leakage audit
+        run: python experiments/judge_leakage_audit.py
+      - name: Construct validity audit
+        run: python experiments/distillation_construct_validity.py
+      - name: Fair baseline and feasibility map
+        run: python experiments/distillation_fair_baseline.py

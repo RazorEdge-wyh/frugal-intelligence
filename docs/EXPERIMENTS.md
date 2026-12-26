@@ -317,13 +317,42 @@ Theorem 9 (`docs/THEORY.md` §7):
   frontier judge (140 in / 24 out).
 * `hybrid_distill`: both plus an optional frontier fallback.
 
-Main seed (test $n=60$): `hybrid_distill` **0.983 @ 573.4t (1.77× frontier
-tokens)** at **0.644× frontier cost** vs `direct_strong` 0.917 @ 323.7t.
-15 seeds: **0.961 vs 0.880 accuracy, 0.652× cost, 15/15 cost-dominant
-feasible, 0/15 token-feasible**. Seven meta-audits (M1–M7) locate collapse at
-judge reliability 0.0 and judge cost ×4, plus price-ratio parity at $r=1.0$.
-See `docs/EXTERNAL_DISTILLATION.md` for the full boundary analysis and
-construct-validity caveats.
+Main seed (test $n=60$, legacy `oracle_leaky` judge): `hybrid_distill`
+**0.983 @ 573.4t (1.77× frontier tokens)** at **0.644× frontier cost** vs
+`direct_strong` 0.917 @ 323.7t.  15 seeds: **0.961 vs 0.880 accuracy,
+0.652× cost, 15/15 cost-dominant feasible, 0/15 token-feasible**.  Seven
+meta-audits (M1–M7) locate collapse at judge reliability 0.0 and judge cost ×4.
+
+**Second-order audit (§11) supersedes the headline interpretation:** the
+legacy judge read `task.answer` (undeployable).  The deployable boundary and
+corrected accounting are in §11 and `docs/JUDGE_AND_CONSTRUCT_AUDIT.md`.
+
+---
+
+## 11. Second-order audit of the judge and the teacher bank
+
+Three audits attack the mechanisms that §9 took on faith:
+
+* `experiments/judge_leakage_audit.py` (`make judge-audit`,
+  `results/judge_leakage_audit.json`): introduces `blind_short` and
+  `blind_compare`, `judge_capability`, `judge_difficulty_decay`, and
+  `sample_rho`.  Honest solve-and-compare costs **2.107×** and fails;
+  `blind_short` survives at **0.728×** (15/15 seeds, 0.960 vs 0.880) but
+  collapses once capability < 0.4 or weak samples are perfectly correlated.
+* `experiments/distillation_construct_validity.py` (`make construct-audit`,
+  `results/distillation_construct_validity.json`): shows the four offline
+  cards are hand-authored templates (+5.0pp over no-bank), exposes the
+  `per_prompt` vs `per_card` build convention (0.728× vs 0.401×), and
+  numerically verifies the corrected Theorem-9 floor as $r\to0$ (0.3748).
+* `experiments/distillation_fair_baseline.py` (`make fair-baseline`,
+  `results/distillation_fair_baseline.json`): gives the frontier the same
+  external bundle (0.917 @ 0.857×), stratifies by externalisability (low
+  stratum: equal accuracy at 0.449× cost), and produces the 15-cell
+  $r\times t_{in}$ feasibility map — **every cell fails at $t_{in}=560$**.
+
+Backed by 4 new regression tests (28/28 passing), including a behavioural
+proof that `judge_capability=0` forces blind modes to reject all candidates
+while `oracle_leaky` still accepts ~50%.
 
 ---
 
@@ -332,7 +361,7 @@ construct-validity caveats.
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 24 unit tests (incl. calibration, correlation & distillation regressions)
+make test             # 28 unit tests (incl. calibration, correlation, blind-judge & build-mode regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -351,5 +380,8 @@ make formats          # representation format ablation
 make preflight        # empirical validation of pre-flight criteria
 make phase            # feasibility phase diagram
 make distill          # cost-dominated external distillation + 7 meta-audits
+make judge-audit      # ground-truth leakage & blind-judge audit
+make construct-audit  # teacher-bank attribution, build cost, Theorem-9 floor
+make fair-baseline    # fair frontier baseline + r x judge-input feasibility map
 make figures          # SVG figures
 ```

@@ -135,6 +135,8 @@ class ExperimentConfig:
     # Optional amortised teacher bank (external distillation).
     distillate_bank: Any = None
     distill_n_uses: int = 1
+    # Correlation across repeated samples of the same model on one task.
+    sample_rho: float = 0.0
 
 
 class ExperimentRunner:
@@ -151,8 +153,10 @@ class ExperimentRunner:
         # Same seed for both tiers: the shared `common` noise stream induces
         # the configured copula_rho error correlation, while idiosyncratic
         # streams remain distinct via model_id.
-        self.weak = self.cfg.weak_provider or SimulatedProvider(self.cfg.weak_profile, seed=self.cfg.seed)
-        self.strong = self.cfg.strong_provider or SimulatedProvider(self.cfg.strong_profile, seed=self.cfg.seed)
+        self.weak = self.cfg.weak_provider or SimulatedProvider(
+            self.cfg.weak_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho)
+        self.strong = self.cfg.strong_provider or SimulatedProvider(
+            self.cfg.strong_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho)
         self.tools = ToolRegistry()
         self.cache = PlanCache()
         self._strong_label = self.strong.model_id.lower()

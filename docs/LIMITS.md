@@ -102,19 +102,32 @@ Final measured state:
     ceiling reaches expected accuracy 0.8128 vs frontier 0.8512 on test — a
     3.84pp gap. On this benchmark the strict token budget, not only estimator
     quality, binds.
-15. **Verifier-grounding / construct validity of cost-dominated distillation**
-    (`docs/EXTERNAL_DISTILLATION.md`): the simulated short frontier judge
-    decides correctness against the latent gold answer with noisy
-    sensitivity/specificity. This is a *verifiability* assumption valid for
-    factual, arithmetic, code-with-tests and schema tasks, but not for
-    open-ended generation or novel abstraction where no cheap correctness
-    criterion exists. Meta-audit M6 shows the cost-dominance claim collapses
-    when judge reliability approaches 0.
+15. **Ground-truth leakage in the original short judge (corrected)**
+    (`docs/JUDGE_AND_CONSTRUCT_AUDIT.md`): the legacy `oracle_leaky` judge
+    directly compared the candidate with `task.answer` before adding noise.
+    This is **not deployable**.  Removing the leak gives three regimes:
+    `blind_short` (0.728× cost, optimistic), `blind_compare` (2.107×, fails),
+    and `oracle_leaky` (0.644×, upper bound only).  The surviving result
+    depends on a short judge that can discriminate without re-solving.
 16. **Amortisation and judge-cost sensitivity** (`results/external_distillation.json`):
-    offline teacher artefacts cost 21× the frontier at $N=1$ use and only
-    break even near $N\approx30$–60; a teacher judge priced 4× higher than
-    modelled raises all-in cost to 1.462× frontier. The cost-dominated result
-    therefore requires both deployment scale and a genuinely cheap judge.
+    offline teacher artefacts cost 21× the frontier at $N=1$ use under
+    `per_prompt` build and only break even near $N\approx30$–60; a teacher
+    judge priced 4× higher raises all-in cost to 1.462× frontier.
+17. **Judge input footprint and capability boundary**
+    (`results/distillation_fair_baseline.json`, `results/judge_leakage_audit.json`):
+    cost dominance fails at *every* tested price ratio when judge input reaches
+    560 tokens (i.e. when the judge must read full candidate reasoning traces),
+    and collapses when short-judge capability drops below ~0.4–0.6.  The
+    feasible region is a joint constraint on $r$, judge input length, and
+    judge capability — not a property of distillation alone.
+18. **Offline bank is a template model, not learned distillation**
+    (`results/distillation_construct_validity.json`): `CARD_SPECS` boosts are
+    hand-authored world-model parameters and the 4 stored cards are fixed
+    templates; teacher calls in `DistillateBank.build` are charged but their
+    generated text is discarded.  `per_prompt` vs `per_card` build conventions
+    change hybrid cost from 0.728× to 0.401× with identical accuracy.
+    This repository models distillation *cost structure*, not a trained
+    teacher-to-student artefact pipeline.
 
 ---
 

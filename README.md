@@ -7,9 +7,9 @@ This repository implements 16 external-scaffolding / external-distillation metho
 | Objective | Constraint | Verdict (mechanistic simulation) |
 |---|---|---|
 | **Token-dominated** | $T(\Pi\circ M_L) < T(M_H)$ | **Falsified** for the naive claim: a brevity-optimised frontier wins 15/15 seeds over prompt-only `EXO`. |
-| **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens unrestricted | **Feasible via external distillation**: weak multi-sampling + short frontier judge + amortised teacher artefacts reach **0.961 vs 0.880** accuracy at **0.652× cost** using **1.77× tokens**, **15/15 seeds** (`results/external_distillation.json`). |
+| **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens unrestricted | **Conditionally feasible**: with a *leak-free short blind judge* + amortised teacher artefacts, **0.960 vs 0.880** accuracy at **0.384× cost**, **15/15 seeds** (`results/distillation_fair_baseline.json`). An honest solve-and-compare judge costs **2.107×** and fails. |
 
-The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements rather than paid for on every full generation. See [`docs/EXTERNAL_DISTILLATION.md`](docs/EXTERNAL_DISTILLATION.md) for Theorem 9 and the verifiability conditions.
+The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements rather than paid for on every full generation. **Second-order audit caveat:** the original short judge read `task.answer` (ground-truth leak, undeployable); removing it yields a sharp feasibility boundary in judge capability, price ratio, and judge input length. See [`docs/JUDGE_AND_CONSTRUCT_AUDIT.md`](docs/JUDGE_AND_CONSTRUCT_AUDIT.md) and [`docs/EXTERNAL_DISTILLATION.md`](docs/EXTERNAL_DISTILLATION.md) for Theorem 9 and the corrected conditions.
 
 ---
 
@@ -80,15 +80,17 @@ Giving the frontier the **same** cheap prompt protocol and concision (no capabil
 
 ### Cost-dominated external distillation (`make distill`)
 
-With the revised constraint — **more tokens and time are allowed, total USD cost must be lower** — the frontier teacher is used as (a) a one-off producer of reusable protocol cards (`DistillateBank`, amortised $B/N$) and (b) a short accept/reject judge over many cheap weak samples. Test set, main seed, 60 dev prompts to build the bank, conservative 164-token judge (~50% of a frontier generation):
+With the revised constraint — **more tokens and time are allowed, total USD cost must be lower** — the frontier teacher is used as (a) a one-off producer of reusable protocol cards (`DistillateBank`, amortised $B/N$) and (b) a short accept/reject judge over many cheap weak samples.
 
-| Method | Accuracy | Tokens | Token × frontier | All-in cost × frontier | Cost-dominant feasible |
-|---|---:|---:|---:|---:|---|
-| `direct_strong` | 0.917 | 323.7 | 1.00 | 1.000 | — |
-| `offline_distill` | 0.883 | 291.1 | 0.90 | 0.367 | yes |
-| `hybrid_distill` | **0.983** | 573.4 | **1.77** | **0.644** | **yes** |
+**Second-order correction.** The first version of the judge read `task.answer` directly (ground-truth leak, undeployable). Under three judge protocols (`make judge-audit`):
 
-Across 15 seeds: **0.961** mean accuracy vs **0.880** frontier, **0.652×** cost, **15/15** seeds cost-dominant feasible, **0/15** token-feasible. Seven meta-audits locate the two breaking points: judge reliability → 0.0 collapses the claim, and judge cost ×4 raises cost to 1.462×. **Construct-validity caveat:** the simulated judge assumes the task is *verifiable*; on open-ended tasks without a correctness criterion, this result must not be extrapolated.
+| Judge | Accuracy | Tokens | All-in cost × frontier | Cost-dominant |
+|---|---:|---:|---:|---|
+| `oracle_leaky` (undeployable upper bound) | 0.983 | 573.4 | 0.644 | upper bound only |
+| `blind_short` (optimistic, no gold answer) | 0.983 | 725.1 | 0.728 (0.401 under `per_card` build) | **yes** |
+| `blind_compare` (honest solve-and-compare) | 0.983 | 1067.9 | **2.107** | **no** |
+
+Under the most defensible accounting (`per_card` build + `blind_short`, `make fair-baseline`): **0.960 vs 0.880** mean accuracy over 15 seeds at **0.384×** cost, **15/15** feasible, **0/15** token-feasible. The feasibility map (`results/distillation_fair_baseline.json`) shows the exact boundary: cost dominance fails when judge input ≥ 560 tokens at *any* price ratio, or when short-judge capability drops below ~0.4–0.6. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
 
 ### Other findings
 
@@ -116,7 +118,8 @@ frugal benchmark --split test    # run full ablation
 make data && make doctor && make test && make ablation && make sweep && make multiseed \
   && make oracle && make strong-audit && make audit && make world-stress \
   && make budgeted-router && make compress && make formats && make preflight \
-  && make phase && make distill && make figures
+  && make phase && make distill && make judge-audit && make construct-audit \
+  && make fair-baseline && make figures
 ```
 
 ### Validate on real models
@@ -173,10 +176,11 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   24 unit tests incl. boundary, calibration, correlation & distillation regressions
+tests/                   28 unit tests incl. boundary, calibration, correlation, blind-judge & build-mode regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,
-                         EXTERNAL_DISTILLATION, LITERATURE_AND_COMMUNITY_AUDIT
+                         EXTERNAL_DISTILLATION, JUDGE_AND_CONSTRUCT_AUDIT,
+                         LITERATURE_AND_COMMUNITY_AUDIT
 ```
 
 ---

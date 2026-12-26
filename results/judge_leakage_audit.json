@@ -1,0 +1,708 @@
+{
+  "claim": "Auditing ground-truth leakage in the short frontier judge.",
+  "J0_leakage_vs_blind": {
+    "oracle_leaky": {
+      "confusion": {
+        "sensitivity": 0.9,
+        "specificity": 0.8667,
+        "false_reject_rate": 0.1,
+        "false_accept_rate": 0.1333
+      },
+      "suite": {
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.7,
+        "strong_cost": 0.002741166666666667,
+        "methods": {
+          "direct_strong": {
+            "accuracy": 0.9167,
+            "mean_tokens": 323.7,
+            "cost_ratio_vs_strong": 1.0,
+            "token_ratio_vs_strong": 1.0,
+            "cost_feasible": false
+          },
+          "exo": {
+            "accuracy": 0.85,
+            "mean_tokens": 267.6,
+            "cost_ratio_vs_strong": 0.0852,
+            "token_ratio_vs_strong": 0.8268,
+            "cost_feasible": false
+          },
+          "offline_distill": {
+            "accuracy": 0.8833,
+            "mean_tokens": 291.1,
+            "cost_ratio_vs_strong": 0.3669,
+            "token_ratio_vs_strong": 0.8995,
+            "cost_feasible": true
+          },
+          "online_teacher_verify": {
+            "accuracy": 0.9833,
+            "mean_tokens": 573.4,
+            "cost_ratio_vs_strong": 0.6438,
+            "token_ratio_vs_strong": 1.7714,
+            "cost_feasible": true
+          },
+          "hybrid_distill": {
+            "accuracy": 0.9833,
+            "mean_tokens": 573.4,
+            "cost_ratio_vs_strong": 0.6438,
+            "token_ratio_vs_strong": 1.7714,
+            "cost_feasible": true
+          }
+        }
+      }
+    },
+    "blind_short": {
+      "confusion": {
+        "sensitivity": 0.6667,
+        "specificity": 0.9,
+        "false_reject_rate": 0.3333,
+        "false_accept_rate": 0.1
+      },
+      "suite": {
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.7,
+        "strong_cost": 0.002741166666666667,
+        "methods": {
+          "direct_strong": {
+            "accuracy": 0.9167,
+            "mean_tokens": 323.7,
+            "cost_ratio_vs_strong": 1.0,
+            "token_ratio_vs_strong": 1.0,
+            "cost_feasible": false
+          },
+          "exo": {
+            "accuracy": 0.85,
+            "mean_tokens": 267.6,
+            "cost_ratio_vs_strong": 0.0852,
+            "token_ratio_vs_strong": 0.8268,
+            "cost_feasible": false
+          },
+          "offline_distill": {
+            "accuracy": 0.8833,
+            "mean_tokens": 291.1,
+            "cost_ratio_vs_strong": 0.3669,
+            "token_ratio_vs_strong": 0.8995,
+            "cost_feasible": true
+          },
+          "online_teacher_verify": {
+            "accuracy": 0.9833,
+            "mean_tokens": 725.1,
+            "cost_ratio_vs_strong": 0.7283,
+            "token_ratio_vs_strong": 2.2402,
+            "cost_feasible": true
+          },
+          "hybrid_distill": {
+            "accuracy": 0.9833,
+            "mean_tokens": 725.1,
+            "cost_ratio_vs_strong": 0.7283,
+            "token_ratio_vs_strong": 2.2402,
+            "cost_feasible": true
+          }
+        }
+      }
+    },
+    "blind_compare": {
+      "confusion": {
+        "sensitivity": 0.75,
+        "specificity": 0.8833,
+        "false_reject_rate": 0.25,
+        "false_accept_rate": 0.1167
+      },
+      "suite": {
+        "strong_accuracy": 0.9167,
+        "strong_tokens": 323.7,
+        "strong_cost": 0.002741166666666667,
+        "methods": {
+          "direct_strong": {
+            "accuracy": 0.9167,
+            "mean_tokens": 323.7,
+            "cost_ratio_vs_strong": 1.0,
+            "token_ratio_vs_strong": 1.0,
+            "cost_feasible": false
+          },
+          "exo": {
+            "accuracy": 0.85,
+            "mean_tokens": 267.6,
+            "cost_ratio_vs_strong": 0.0852,
+            "token_ratio_vs_strong": 0.8268,
+            "cost_feasible": false
+          },
+          "offline_distill": {
+            "accuracy": 0.8833,
+            "mean_tokens": 291.1,
+            "cost_ratio_vs_strong": 0.3669,
+            "token_ratio_vs_strong": 0.8995,
+            "cost_feasible": true
+          },
+          "online_teacher_verify": {
+            "accuracy": 0.9833,
+            "mean_tokens": 1061.8,
+            "cost_ratio_vs_strong": 2.0873,
+            "token_ratio_vs_strong": 3.2804,
+            "cost_feasible": false
+          },
+          "hybrid_distill": {
+            "accuracy": 0.9833,
+            "mean_tokens": 1067.9,
+            "cost_ratio_vs_strong": 2.1068,
+            "token_ratio_vs_strong": 3.2994,
+            "cost_feasible": false
+          }
+        }
+      }
+    }
+  },
+  "J1_capability_cost_frontier": {
+    "short_judge_capability_sweep": {
+      "1.0": {
+        "confusion": {
+          "sensitivity": 0.6667,
+          "specificity": 0.9,
+          "false_reject_rate": 0.3333,
+          "false_accept_rate": 0.1
+        },
+        "hybrid": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 0.7283,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": true
+        }
+      },
+      "0.8": {
+        "confusion": {
+          "sensitivity": 0.5667,
+          "specificity": 0.9167,
+          "false_reject_rate": 0.4333,
+          "false_accept_rate": 0.0833
+        },
+        "hybrid": {
+          "accuracy": 0.9833,
+          "mean_tokens": 831.0,
+          "cost_ratio_vs_strong": 0.7956,
+          "token_ratio_vs_strong": 2.5676,
+          "cost_feasible": true
+        }
+      },
+      "0.6": {
+        "confusion": {
+          "sensitivity": 0.4833,
+          "specificity": 0.9167,
+          "false_reject_rate": 0.5167,
+          "false_accept_rate": 0.0833
+        },
+        "hybrid": {
+          "accuracy": 0.9667,
+          "mean_tokens": 1048.6,
+          "cost_ratio_vs_strong": 0.957,
+          "token_ratio_vs_strong": 3.2398,
+          "cost_feasible": true
+        }
+      },
+      "0.4": {
+        "confusion": {
+          "sensitivity": 0.35,
+          "specificity": 0.95,
+          "false_reject_rate": 0.65,
+          "false_accept_rate": 0.05
+        },
+        "hybrid": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1446.9,
+          "cost_ratio_vs_strong": 1.228,
+          "token_ratio_vs_strong": 4.4703,
+          "cost_feasible": false
+        }
+      },
+      "0.2": {
+        "confusion": {
+          "sensitivity": 0.0833,
+          "specificity": 0.9833,
+          "false_reject_rate": 0.9167,
+          "false_accept_rate": 0.0167
+        },
+        "hybrid": {
+          "accuracy": 0.9667,
+          "mean_tokens": 2170.1,
+          "cost_ratio_vs_strong": 1.8541,
+          "token_ratio_vs_strong": 6.7047,
+          "cost_feasible": false
+        }
+      },
+      "0.0": {
+        "confusion": {
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "false_reject_rate": 1.0,
+          "false_accept_rate": 0.0
+        },
+        "hybrid": {
+          "accuracy": 0.9167,
+          "mean_tokens": 2984.5,
+          "cost_ratio_vs_strong": 2.7374,
+          "token_ratio_vs_strong": 9.2208,
+          "cost_feasible": false
+        }
+      }
+    },
+    "compare_judge_output_sweep": {
+      "1.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1067.9,
+        "cost_ratio_vs_strong": 2.1068,
+        "token_ratio_vs_strong": 3.2994,
+        "cost_feasible": false
+      },
+      "0.7": {
+        "accuracy": 0.9833,
+        "mean_tokens": 943.7,
+        "cost_ratio_vs_strong": 1.6536,
+        "token_ratio_vs_strong": 2.9156,
+        "cost_feasible": false
+      },
+      "0.5": {
+        "accuracy": 0.9833,
+        "mean_tokens": 860.6,
+        "cost_ratio_vs_strong": 1.3507,
+        "token_ratio_vs_strong": 2.659,
+        "cost_feasible": false
+      },
+      "0.3": {
+        "accuracy": 0.9833,
+        "mean_tokens": 777.8,
+        "cost_ratio_vs_strong": 1.0485,
+        "token_ratio_vs_strong": 2.4031,
+        "cost_feasible": false
+      }
+    }
+  },
+  "J2_correlated_sampling": {
+    "0.0": {
+      "oracle_leaky": {
+        "accuracy": 0.9833,
+        "mean_tokens": 573.4,
+        "cost_ratio_vs_strong": 0.6438,
+        "token_ratio_vs_strong": 1.7714,
+        "cost_feasible": true
+      },
+      "blind_short": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.7283,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      }
+    },
+    "0.3": {
+      "oracle_leaky": {
+        "accuracy": 0.9667,
+        "mean_tokens": 590.9,
+        "cost_ratio_vs_strong": 0.6552,
+        "token_ratio_vs_strong": 1.8256,
+        "cost_feasible": true
+      },
+      "blind_short": {
+        "accuracy": 0.9667,
+        "mean_tokens": 757.2,
+        "cost_ratio_vs_strong": 0.7474,
+        "token_ratio_vs_strong": 2.3394,
+        "cost_feasible": true
+      }
+    },
+    "0.6": {
+      "oracle_leaky": {
+        "accuracy": 0.95,
+        "mean_tokens": 590.1,
+        "cost_ratio_vs_strong": 0.6552,
+        "token_ratio_vs_strong": 1.8233,
+        "cost_feasible": true
+      },
+      "blind_short": {
+        "accuracy": 0.95,
+        "mean_tokens": 791.1,
+        "cost_ratio_vs_strong": 0.7816,
+        "token_ratio_vs_strong": 2.4442,
+        "cost_feasible": true
+      }
+    },
+    "0.9": {
+      "oracle_leaky": {
+        "accuracy": 0.9667,
+        "mean_tokens": 596.1,
+        "cost_ratio_vs_strong": 0.659,
+        "token_ratio_vs_strong": 1.8416,
+        "cost_feasible": true
+      },
+      "blind_short": {
+        "accuracy": 0.9167,
+        "mean_tokens": 840.3,
+        "cost_ratio_vs_strong": 0.8228,
+        "token_ratio_vs_strong": 2.5963,
+        "cost_feasible": true
+      }
+    },
+    "1.0": {
+      "oracle_leaky": {
+        "accuracy": 0.9667,
+        "mean_tokens": 575.7,
+        "cost_ratio_vs_strong": 0.6475,
+        "token_ratio_vs_strong": 1.7787,
+        "cost_feasible": true
+      },
+      "blind_short": {
+        "accuracy": 0.9,
+        "mean_tokens": 811.1,
+        "cost_ratio_vs_strong": 0.818,
+        "token_ratio_vs_strong": 2.506,
+        "cost_feasible": true
+      }
+    }
+  },
+  "J3_samples_and_price": {
+    "n_samples": {
+      "1": {
+        "accuracy": 0.95,
+        "mean_tokens": 598.3,
+        "cost_ratio_vs_strong": 1.0254,
+        "token_ratio_vs_strong": 1.8485,
+        "cost_feasible": false
+      },
+      "2": {
+        "accuracy": 0.9833,
+        "mean_tokens": 683.2,
+        "cost_ratio_vs_strong": 0.8088,
+        "token_ratio_vs_strong": 2.1108,
+        "cost_feasible": true
+      },
+      "4": {
+        "accuracy": 0.9833,
+        "mean_tokens": 720.9,
+        "cost_ratio_vs_strong": 0.7397,
+        "token_ratio_vs_strong": 2.2272,
+        "cost_feasible": true
+      },
+      "6": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.7283,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      },
+      "10": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.7283,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      },
+      "16": {
+        "accuracy": 0.9833,
+        "mean_tokens": 725.1,
+        "cost_ratio_vs_strong": 0.7283,
+        "token_ratio_vs_strong": 2.2402,
+        "cost_feasible": true
+      }
+    },
+    "price_ratio": {
+      "0.03": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 0.7253,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": true
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.0836,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      },
+      "0.08": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 0.764,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": true
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.1047,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      },
+      "0.15": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 0.818,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": true
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.1343,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      },
+      "0.3": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 0.9339,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": true
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.1975,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      },
+      "0.5": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 1.0883,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": false
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.2819,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      },
+      "1.0": {
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 725.1,
+          "cost_ratio_vs_strong": 1.4745,
+          "token_ratio_vs_strong": 2.2402,
+          "cost_feasible": false
+        },
+        "exo": {
+          "accuracy": 0.85,
+          "mean_tokens": 267.6,
+          "cost_ratio_vs_strong": 0.4928,
+          "token_ratio_vs_strong": 0.8268,
+          "cost_feasible": false
+        }
+      }
+    }
+  },
+  "J4_verifiability_strata": {
+    "n_verifiable": 17,
+    "n_unverifiable": 43,
+    "verifiable": {
+      "strong_accuracy": 0.8235,
+      "strong_tokens": 326.8,
+      "strong_cost": 0.002786029411764706,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.8235,
+          "mean_tokens": 326.8,
+          "cost_ratio_vs_strong": 1.0,
+          "token_ratio_vs_strong": 1.0,
+          "cost_feasible": false
+        },
+        "exo": {
+          "accuracy": 0.7647,
+          "mean_tokens": 202.3,
+          "cost_ratio_vs_strong": 0.013,
+          "token_ratio_vs_strong": 0.619,
+          "cost_feasible": false
+        },
+        "offline_distill": {
+          "accuracy": 0.8235,
+          "mean_tokens": 248.3,
+          "cost_ratio_vs_strong": 0.2338,
+          "token_ratio_vs_strong": 0.7597,
+          "cost_feasible": true
+        },
+        "online_teacher_verify": {
+          "accuracy": 0.9412,
+          "mean_tokens": 619.4,
+          "cost_ratio_vs_strong": 0.5777,
+          "token_ratio_vs_strong": 1.8952,
+          "cost_feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9412,
+          "mean_tokens": 619.4,
+          "cost_ratio_vs_strong": 0.5777,
+          "token_ratio_vs_strong": 1.8952,
+          "cost_feasible": true
+        }
+      }
+    },
+    "unverifiable": {
+      "strong_accuracy": 0.9535,
+      "strong_tokens": 322.4,
+      "strong_cost": 0.0027234302325581396,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.9535,
+          "mean_tokens": 322.4,
+          "cost_ratio_vs_strong": 1.0,
+          "token_ratio_vs_strong": 1.0,
+          "cost_feasible": false
+        },
+        "exo": {
+          "accuracy": 0.8837,
+          "mean_tokens": 282.1,
+          "cost_ratio_vs_strong": 0.0658,
+          "token_ratio_vs_strong": 0.875,
+          "cost_feasible": false
+        },
+        "offline_distill": {
+          "accuracy": 0.907,
+          "mean_tokens": 308.1,
+          "cost_ratio_vs_strong": 0.4208,
+          "token_ratio_vs_strong": 0.9555,
+          "cost_feasible": true
+        },
+        "online_teacher_verify": {
+          "accuracy": 1.0,
+          "mean_tokens": 766.9,
+          "cost_ratio_vs_strong": 0.7892,
+          "token_ratio_vs_strong": 2.3785,
+          "cost_feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 766.9,
+          "cost_ratio_vs_strong": 0.7892,
+          "token_ratio_vs_strong": 2.3785,
+          "cost_feasible": true
+        }
+      }
+    }
+  },
+  "J5_multiseed_blind_short": {
+    "rows": [
+      {
+        "seed": 20261225,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.7283,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261226,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.7091,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261227,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.7053,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261228,
+        "accuracy": 0.9833,
+        "strong_accuracy": 0.95,
+        "cost_ratio": 0.7444,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261229,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8667,
+        "cost_ratio": 0.6822,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261230,
+        "accuracy": 0.9167,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.7208,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261231,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.7131,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261232,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8333,
+        "cost_ratio": 0.7018,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261233,
+        "accuracy": 1.0,
+        "strong_accuracy": 0.9,
+        "cost_ratio": 0.7142,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261234,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.6935,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261235,
+        "accuracy": 0.95,
+        "strong_accuracy": 0.8,
+        "cost_ratio": 0.7323,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261236,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8333,
+        "cost_ratio": 0.7249,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261237,
+        "accuracy": 0.9667,
+        "strong_accuracy": 0.8167,
+        "cost_ratio": 0.7034,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261238,
+        "accuracy": 1.0,
+        "strong_accuracy": 0.9167,
+        "cost_ratio": 0.6784,
+        "cost_feasible": true
+      },
+      {
+        "seed": 20261239,
+        "accuracy": 0.8833,
+        "strong_accuracy": 0.8833,
+        "cost_ratio": 0.7202,
+        "cost_feasible": true
+      }
+    ],
+    "mean_accuracy": 0.96,
+    "mean_strong_accuracy": 0.88,
+    "mean_cost_ratio": 0.7115,
+    "cost_feasible_count": 15,
+    "n_seeds": 15
+  },
+  "meta_critique": "blind_short remains optimistic: its latent judge_solved draw is independent of the 24 output tokens actually emitted, so it still credits the judge with solving the problem 'for free' inside its hidden states.  J1's capability sweep prices out this optimism, while blind_compare prices the honest solve-and-compare protocol. Neither mode reads task.answer in its verdict."
+}

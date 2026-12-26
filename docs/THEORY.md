@@ -322,17 +322,20 @@ The original objective constrains **tokens**. If the economic constraint is
 instead **total USD cost** — so that the cheap tier may spend more tokens and
 wall-clock time because $c_L \ll c_H$ — the feasibility condition changes.
 Let $r=c_L/c_H$, $T_H$ be frontier direct-answer tokens, $T_L$ cheap-tier
-tokens, $T_J$ short frontier *judgement* tokens (billed at $c_H$), and $B$ the
-one-off teacher build cost amortised over $N$ uses:
+tokens, $\bar T_J = \mathbb{E}[\#\text{judge calls}](t_{in}+t_{out}) +
+\mathbb{E}[\#\text{fallbacks}]T_H$ the **expected** frontier-priced judgement
+and fallback expenditure per task (billed at $c_H$ — note that this is an
+expectation, not a single verdict's token count), and $B$ the one-off teacher
+build cost amortised over $N$ uses:
 
 $$
 \frac{\mathrm{Cost}(\Pi\circ M_L)}{\mathrm{Cost}(M_H)}
-= r\frac{T_L}{T_H} + \frac{T_J + B/N}{T_H} < 1
+= r\frac{T_L}{T_H} + \frac{\bar T_J + B/N}{T_H} < 1
 \iff
-T_L < \frac{T_H - T_J - B/N}{r},
+T_L < \frac{T_H - \bar T_J - B/N}{r},
 $$
 
-with the hard necessary condition $T_J + B/N < T_H$. As $r\to0$, cheap-token
+with the hard necessary condition $\bar T_J + B/N < T_H$. As $r\to0$, cheap-token
 spending may expand by $1/r$, but frontier-priced judgement and amortisation
 **cannot be diluted by $r$**. This separates two qualitatively different
 strategies:
@@ -340,13 +343,17 @@ strategies:
 * **Pure weak scaling** (long CoT, unjudged Best-of-N): only $T_L$ grows,
   with weak marginal accuracy returns (`results/scaffold_abundance.json`).
 * **External distillation**: teacher intelligence is converted into reusable
-  artefacts ($B/N \to 0$) and short accept/reject judgements ($T_J \ll T_H$),
+  artefacts ($B/N \to 0$) and short accept/reject judgements ($\bar T_J \ll T_H$),
   letting $T_L$ expand until quality parity is reached.
 
-Under the mechanistic world model, this second strategy satisfies
-$Q(\Pi\circ M_L)\ge Q(M_H)-0.05$ and $\mathrm{Cost}<\mathrm{Cost}(M_H)$ in
-**15/15 seeds** (`docs/EXTERNAL_DISTILLATION.md`), whose two empirical breaking
-points are precisely the two frontier-priced terms: teacher-judge reliability
-and teacher-judge cost. The quality half additionally presupposes **task
-verifiability**; on unverifiable distributions the judge degenerates into
-another uncertain generation and Theorem 9 gives no free lunch.
+**Second-order correction.** The initial teacher judge read `task.answer`
+directly, which is ground-truth leakage.  With leak-free judges the theorem's
+hard condition becomes the operative boundary: an honest independent
+solve-and-compare judge costs $\bar T_J > T_H$ and gives **2.107×** cost
+(fails); a short blind judge gives 0.401–0.728× cost (survives) but only while
+its input footprint stays below ~420–560 tokens and its effective capability
+stays above ~0.4–0.6 (`docs/JUDGE_AND_CONSTRUCT_AUDIT.md`, 15/15 seeds at
+0.960 vs 0.880 accuracy and 0.384× cost under `per_card` + `blind_short`).
+The quality half additionally presupposes **task verifiability**; on
+unverifiable distributions the judge degenerates into another uncertain
+generation and Theorem 9 gives no free lunch.

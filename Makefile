@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline real-smoke figures
 
 PYTHON ?= python
 export PYTHONPATH := src
@@ -68,6 +68,15 @@ phase:
 
 distill:
 	$(PYTHON) experiments/external_distillation.py
+
+judge-audit:
+	$(PYTHON) experiments/judge_leakage_audit.py
+
+construct-audit:
+	$(PYTHON) experiments/distillation_construct_validity.py
+
+fair-baseline:
+	$(PYTHON) experiments/distillation_fair_baseline.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

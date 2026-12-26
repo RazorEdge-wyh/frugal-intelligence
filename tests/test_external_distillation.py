@@ -79,6 +79,7 @@ def test_cost_dominated_feasibility_on_main_seed():
             "exo": {},
             "online_teacher_verify": {
                 "n_samples": 6, "teacher_input_tokens": 140, "teacher_output_tokens": 24,
+                "judge_mode": "blind_short",
             },
         },
     )
@@ -89,3 +90,86 @@ def test_cost_dominated_feasibility_on_main_seed():
     assert h.accuracy >= st.accuracy - 0.05
     assert h.mean_cost_allin_usd < st.mean_cost_allin_usd
     assert h.mean_tokens > st.mean_tokens  # more tokens, lower cost
+
+
+def test_blind_judges_do_not_read_ground_truth():
+    """A zero-capability blind judge must never accept the right answer.
+
+    With ``judge_capability=0`` the judge has no discriminative power; the
+    oracle-leaky mode still accepts ~50% of correct candidates because it reads
+    ``task.answer``, while both deployable blind modes reject everything.  This
+    behaviourally certifies that the blind verdict is not driven by
+    ``is_correct``.
+    """
+    from frugal.accounting import TokenLedger
+    from frugal.providers.simulated import SimulatedProvider
+    from frugal.types import Task
+
+    cfg = ExperimentConfig()
+    judge = SimulatedProvider(cfg.strong_profile, seed=cfg.seed)
+    tasks = split_tasks("test")[:20]
+    for mode in ("blind_short", "blind_compare"):
+        accepted = 0
+        for t in tasks:
+            ok, _ = judge.verify(
+                t.answer, t, TokenLedger(price=judge.price),
+                meta={"teacher": True, "judge_mode": mode, "judge_capability": 0.0},
+            )
+            accepted += int(ok)
+        assert accepted == 0, (mode, accepted)
+    leaky_accepted = sum(
+        int(judge.verify(
+            t.answer, t, TokenLedger(price=judge.price),
+            meta={"teacher": True, "judge_mode": "oracle_leaky", "judge_capability": 0.0},
+        )[0])
+        for t in tasks
+    )
+    assert leaky_accepted >= 5
+
+
+def test_blind_compare_charges_full_solve_output():
+    from frugal.accounting import TokenLedger
+    from frugal.providers.simulated import SimulatedProvider
+    from frugal.types import Task
+
+    cfg = ExperimentConfig()
+    judge = SimulatedProvider(cfg.strong_profile, seed=cfg.seed)
+    t = Task(id="t-out", prompt="q", answer="7", difficulty=0.8)
+    out = {}
+    for mode in ("blind_short", "blind_compare"):
+        led = TokenLedger(price=judge.price)
+        judge.verify(
+            "7", t, led,
+            meta={"teacher": True, "judge_mode": mode,
+                  "teacher_input_tokens": 140, "teacher_output_tokens": 24},
+        )
+        out[mode] = [e.output_tokens for e in led.entries if e.category == "verification"][0]
+    assert out["blind_short"] == 24
+    assert out["blind_compare"] > 200
+
+
+def test_sample_rho_preserves_calibration():
+    from frugal.accounting import TokenLedger
+    from frugal.providers.simulated import SimulatedProvider
+
+    cfg = ExperimentConfig()
+    tasks = split_tasks("test")
+    for rho in (0.0, 0.5, 1.0):
+        w = SimulatedProvider(cfg.weak_profile, seed=cfg.seed, sample_rho=rho)
+        realized, expected = [], []
+        for i in range(5):
+            for t in tasks:
+                resp = w.generate(t.prompt, TokenLedger(), task=t, meta={"attempt": i})
+                realized.append(int(resp.meta["correct"]))
+                expected.append(w.probability(t))
+        assert abs(sum(realized) / len(realized) - sum(expected) / len(expected)) < 0.05
+
+
+def test_build_modes_have_same_cards_different_cost():
+    dev = split_tasks("dev")
+    r = build_runner(ExperimentConfig())
+    bp = DistillateBank.build([t.prompt for t in dev], r.strong, build_mode="per_prompt")
+    bc = DistillateBank.build([t.prompt for t in dev], r.strong, build_mode="per_card")
+    assert bp.build_tokens > bc.build_tokens
+    assert [e.id for e in bp.entries] == [e.id for e in bc.entries]
+
