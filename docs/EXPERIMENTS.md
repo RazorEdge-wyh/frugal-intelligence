@@ -350,9 +350,18 @@ Three audits attack the mechanisms that §9 took on faith:
   stratum: equal accuracy at 0.449× cost), and produces the 15-cell
   $r\times t_{in}$ feasibility map — **every cell fails at $t_{in}=560$**.
 
-Backed by 4 new regression tests (28/28 passing), including a behavioural
+* `experiments/deployable_ceiling.py` (`make deployable`,
+  `results/deployable_ceiling.json`): `ToolOracleDistill` removes the frontier
+  judge completely (deterministic calculator on 28% of items + weak confidence
+  routing + fallback), reaching 0.983 @ 0.167× with calibrated confidence.
+  Under realistic overconfidence (`bias=0.20`, `noise=0.25`) over 15 seeds it
+  falls to **8/15** feasible, whereas `blind_short` holds **15/15** at
+  0.960 vs 0.880 and 0.384× cost.
+
+Backed by 6 new regression tests (30/30 passing), including a behavioural
 proof that `judge_capability=0` forces blind modes to reject all candidates
-while `oracle_leaky` still accepts ~50%.
+while `oracle_leaky` still accepts ~50%, and that zero-judge routing never
+emits a `teacher_verify` ledger event.
 
 ---
 
@@ -361,7 +370,7 @@ while `oracle_leaky` still accepts ~50%.
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 28 unit tests (incl. calibration, correlation, blind-judge & build-mode regressions)
+make test             # 30 unit tests (incl. calibration, correlation, blind-judge, build-mode & zero-judge regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -383,5 +392,6 @@ make distill          # cost-dominated external distillation + 7 meta-audits
 make judge-audit      # ground-truth leakage & blind-judge audit
 make construct-audit  # teacher-bank attribution, build cost, Theorem-9 floor
 make fair-baseline    # fair frontier baseline + r x judge-input feasibility map
+make deployable       # zero-judge deployable ceiling + confidence miscalibration
 make figures          # SVG figures
 ```

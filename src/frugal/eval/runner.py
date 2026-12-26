@@ -137,6 +137,8 @@ class ExperimentConfig:
     distill_n_uses: int = 1
     # Correlation across repeated samples of the same model on one task.
     sample_rho: float = 0.0
+    # Weak-model confidence miscalibration (0 = calibrated).
+    weak_confidence_bias: float = 0.0
 
 
 class ExperimentRunner:
@@ -154,7 +156,8 @@ class ExperimentRunner:
         # the configured copula_rho error correlation, while idiosyncratic
         # streams remain distinct via model_id.
         self.weak = self.cfg.weak_provider or SimulatedProvider(
-            self.cfg.weak_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho)
+            self.cfg.weak_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho,
+            confidence_bias=self.cfg.weak_confidence_bias)
         self.strong = self.cfg.strong_provider or SimulatedProvider(
             self.cfg.strong_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho)
         self.tools = ToolRegistry()

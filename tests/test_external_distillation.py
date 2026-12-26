@@ -165,6 +165,39 @@ def test_sample_rho_preserves_calibration():
         assert abs(sum(realized) / len(realized) - sum(expected) / len(expected)) < 0.05
 
 
+def test_zero_judge_deployable_baseline_never_calls_frontier_judge():
+    dev, test = split_tasks("dev"), split_tasks("test")
+    r0 = build_runner(ExperimentConfig())
+    bank = DistillateBank.build([t.prompt for t in dev], r0.strong, build_mode="per_card")
+    cfg = ExperimentConfig(
+        distillate_bank=bank, distill_n_uses=60,
+        method_params={"tool_oracle_distill": {
+            "n_samples": 2, "confidence_threshold": 0.75,
+        }},
+    )
+    rows = build_runner(cfg).run("tool_oracle_distill", test)
+    assert all(not any(e.stage == "teacher_verify" for e in x.events) for x in rows)
+    assert any(x.meta["breakdown"]["by_category"].get("tool", 0) > 0 for x in rows)
+    # Only the public prompt may drive the calculator / routing decision.
+    assert all(x.usage.total == x.meta["breakdown"]["strict_tokens"] for x in rows)
+
+
+def test_confidence_overconfidence_degrades_confidence_routing():
+    dev, test = split_tasks("dev"), split_tasks("test")
+    r0 = build_runner(ExperimentConfig())
+    bank = DistillateBank.build([t.prompt for t in dev], r0.strong, build_mode="per_card")
+    params = {"tool_oracle_distill": {"n_samples": 4, "confidence_threshold": 0.75}}
+    acc = {}
+    for bias in (0.0, 0.20):
+        cfg = ExperimentConfig(
+            distillate_bank=bank, distill_n_uses=60,
+            method_params=params, weak_confidence_bias=bias,
+        )
+        rows = build_runner(cfg).run("tool_oracle_distill", test)
+        acc[bias] = sum(x.correct for x in rows) / len(rows)
+    assert acc[0.20] < acc[0.0] - 0.05
+
+
 def test_build_modes_have_same_cards_different_cost():
     dev = split_tasks("dev")
     r = build_runner(ExperimentConfig())

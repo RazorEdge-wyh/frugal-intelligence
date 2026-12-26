@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline real-smoke figures
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline deployable real-smoke figures
 
 PYTHON ?= python
 export PYTHONPATH := src
@@ -77,6 +77,9 @@ construct-audit:
 
 fair-baseline:
 	$(PYTHON) experiments/distillation_fair_baseline.py
+
+deployable:
+	$(PYTHON) experiments/deployable_ceiling.py
 
 figures:
 	$(PYTHON) scripts/make_figures.py

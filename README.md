@@ -2,7 +2,7 @@
 
 **Can a weak AI model match a frontier model by changing everything *around* the model — under strict full-system accounting, and with two different economic constraints?**
 
-This repository implements 16 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
+This repository implements 17 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
 
 | Objective | Constraint | Verdict (mechanistic simulation) |
 |---|---|---|
@@ -90,7 +90,9 @@ With the revised constraint — **more tokens and time are allowed, total USD co
 | `blind_short` (optimistic, no gold answer) | 0.983 | 725.1 | 0.728 (0.401 under `per_card` build) | **yes** |
 | `blind_compare` (honest solve-and-compare) | 0.983 | 1067.9 | **2.107** | **no** |
 
-Under the most defensible accounting (`per_card` build + `blind_short`, `make fair-baseline`): **0.960 vs 0.880** mean accuracy over 15 seeds at **0.384×** cost, **15/15** feasible, **0/15** token-feasible. The feasibility map (`results/distillation_fair_baseline.json`) shows the exact boundary: cost dominance fails when judge input ≥ 560 tokens at *any* price ratio, or when short-judge capability drops below ~0.4–0.6. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
+Under the most defensible accounting (`per_card` build + `blind_short`, `make fair-baseline`): **0.960 vs 0.880** mean accuracy over 15 seeds at **0.384×** cost, **15/15** feasible, **0/15** token-feasible. The feasibility map (`results/distillation_fair_baseline.json`) shows the exact boundary: cost dominance fails when judge input ≥ 560 tokens at *any* price ratio, or when short-judge capability drops below ~0.4–0.6.
+
+A stricter **zero-judge** system (`tool_oracle_distill`, deterministic calculator + confidence routing, `make deployable`) hits 0.983 @ 0.167× when weak confidence is calibrated — but under realistic overconfidence (`bias=0.20`, `noise=0.25`) it drops to **8/15** feasible seeds, while `blind_short` stays **15/15**. *Design principle:* confidence routing is cheap but fragile to miscalibration; when the cheap tier is poorly calibrated, spend the budget on a short frontier verdict rather than more weak samples plus self-scoring. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
 
 ### Other findings
 
@@ -119,7 +121,7 @@ make data && make doctor && make test && make ablation && make sweep && make mul
   && make oracle && make strong-audit && make audit && make world-stress \
   && make budgeted-router && make compress && make formats && make preflight \
   && make phase && make distill && make judge-audit && make construct-audit \
-  && make fair-baseline && make figures
+  && make fair-baseline && make deployable && make figures
 ```
 
 ### Validate on real models
@@ -168,7 +170,7 @@ src/frugal/
     routing.py           confidence-gated weak→strong cascade
     exo.py               EXO + EXOCompressed integrated controllers
     learned_router.py    LearnedRouter + BudgetedRouter (Theorem 8 density rule)
-    distillation.py      OfflineDistill, OnlineTeacherVerify, HybridDistill (Theorem 9)
+    distillation.py      OfflineDistill, OnlineTeacherVerify, HybridDistill, ToolOracleDistill
   eval/
     runner.py            ExperimentRunner, true batch mean-budget governor, loaders
     metrics.py           bootstrap CI, Pareto frontier, summaries
@@ -176,7 +178,7 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   28 unit tests incl. boundary, calibration, correlation, blind-judge & build-mode regressions
+tests/                   30 unit tests incl. boundary, calibration, correlation, blind-judge, build-mode & zero-judge regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,
                          EXTERNAL_DISTILLATION, JUDGE_AND_CONSTRUCT_AUDIT,

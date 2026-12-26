@@ -181,3 +181,53 @@ class HybridDistill(OnlineTeacherVerify):
             resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
             return self.final_line(resp.text)
         return ans
+
+
+class ToolOracleDistill(_DistillBase):
+    """Zero-judge deployable baseline: deterministic verifier + confidence gate.
+
+    No frontier judge ever inspects a candidate.  On items with an extractable
+    arithmetic expression, the deterministic calculator supplies an exact
+    acceptance test; on all other items the weak model samples ``n_samples``
+    candidates and the highest-confidence one is used, with an optional
+    frontier fallback when confidence falls below ``confidence_threshold``.
+    Everything depends only on the public prompt.
+    """
+
+    name = "tool_oracle_distill"
+
+    def solve(self, ctx: MethodContext) -> str:
+        prompt, boost = self.assemble(ctx)
+        n_samples = int(ctx.params.get("n_samples", 4))
+        conf_thr = float(ctx.params.get("confidence_threshold", 0.75))
+        expr = ctx.tools.extract_expression(ctx.task.prompt)
+        calc_result = None
+        if expr is not None:
+            calc_result = ctx.tools.calculator(expr, ctx.ledger)
+            if calc_result is not None:
+                prompt += f"\n[verified calculator result: {calc_result}]"
+                boost["computation"] = 0.75
+
+        best = ""
+        best_conf = -1.0
+        for i in range(n_samples):
+            resp = ctx.call_model(
+                ctx.weak, prompt, stage="sample_weak", boost=boost,
+                attempt=i, temperature=0.0 if i == 0 else 0.4,
+                thinking_tokens=-40,
+            )
+            ans = self.final_line(resp.text)
+            if calc_result is not None and ans == str(calc_result):
+                return ans
+            if resp.confidence > best_conf:
+                best, best_conf = ans, resp.confidence
+
+        if (
+            calc_result is None
+            and ctx.strong is not None
+            and best_conf < conf_thr
+            and bool(ctx.params.get("confidence_fallback", True))
+        ):
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        return best

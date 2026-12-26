@@ -128,6 +128,12 @@ Final measured state:
     change hybrid cost from 0.728× to 0.401× with identical accuracy.
     This repository models distillation *cost structure*, not a trained
     teacher-to-student artefact pipeline.
+19. **Weak-confidence calibration** (`results/deployable_ceiling.json`):
+    `tool_oracle_distill` reaches 0.983 @ 0.167× only because simulated weak
+    confidence is nearly calibrated.  With overconfidence bias 0.20 and noise
+    0.25 it drops to 8/15 feasible seeds, while `blind_short` holds 15/15.
+    Real small-model confidence is typically poorly calibrated, so confidence
+    routing alone is not a deployable substitute for a short judge.
 
 ---
 

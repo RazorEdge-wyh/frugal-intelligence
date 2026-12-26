@@ -75,6 +75,7 @@ class SimulatedProvider(ModelProvider):
         eta_scale: float = 0.60,
         copula_rho: float = 0.55,
         sample_rho: float = 0.0,
+        confidence_bias: float = 0.0,
     ) -> None:
         super().__init__(profile)
         self.seed = seed
@@ -88,6 +89,9 @@ class SimulatedProvider(ModelProvider):
         # task.  0 = independent draws (optimistic for Best-of-N); 1 = all
         # attempts share the same latent difficulty draw (sampling cannot help).
         self.sample_rho = sample_rho
+        # Miscalibration of self-reported confidence (real small models are
+        # frequently overconfident).  Affects routing/selection, not correctness.
+        self.confidence_bias = confidence_bias
 
     def _rng(self, key: str, *, shared: bool = False) -> random.Random:
         """Common random numbers across methods for paired variance reduction.
@@ -181,7 +185,10 @@ class SimulatedProvider(ModelProvider):
             text = answer
 
         # Calibrated but noisy confidence: informative for routing, not oracle.
-        conf = min(0.98, max(0.02, p + rng.gauss(0.0, self.profile.confidence_noise)))
+        conf = min(
+            0.98,
+            max(0.02, p + self.confidence_bias + rng.gauss(0.0, self.profile.confidence_noise)),
+        )
 
         ledger.add(
             "model_input", prompt_tokens, cached_tokens=cached,

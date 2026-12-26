@@ -168,6 +168,13 @@
 - **Revision**: corrected Theorem 9 to use expected frontier-priced judgement spend $\bar T_J$, not a single verdict's token count; rewrote `docs/EXTERNAL_DISTILLATION.md`, `docs/EXPERIMENTS.md` §11, `docs/LIMITS.md` L-15..L-18, `README.md`, and wrote `docs/JUDGE_AND_CONSTRUCT_AUDIT.md`. Added `make judge-audit`, `make construct-audit`, `make fair-baseline` and CI steps.
 - **Validation**: 28/28 pytest, `frugal doctor` OK, 16 methods, information boundary clean. No real weak/strong pair evidence yet.
 
+## 14:56 – 15:00 (2026-12-26) | Zero-judge deployable ceiling and confidence miscalibration
+- **Trigger**: further questioning of what remains optimistic after removing the judge's ground-truth leak.
+- **Action**: added `ToolOracleDistill` (deterministic calculator on public-prompt expressions + weak confidence routing + frontier fallback; no frontier judge at all), `confidence_bias` in `SimulatedProvider` and `weak_confidence_bias` in `ExperimentConfig`, and `experiments/deployable_ceiling.py` (`make deployable`, CI step). Fixed a measurement bug in the audit script: `tool` is an attribution category and does not emit `TraceEvent`, so tool coverage must be read from `meta["breakdown"]["by_category"]`, not `events`.
+- **Evidence**: `results/deployable_ceiling.json` — with calibrated confidence, `tool_oracle_distill` 0.983 @ 984.1t, 0.167× cost, 28% calculator coverage, 8% strong calls, beating `hybrid_distill` 0.983 @ 0.401×. Under realistic overconfidence (`bias=0.20`, `noise=0.25`), 15 seeds: `tool_oracle_distill` 0.8456 vs 0.8800, **8/15 feasible**; `hybrid_distill` **0.9600 vs 0.8800 at 0.384×, 15/15 feasible**. Design conclusion: confidence routing is cheap but fragile to miscalibration; the short frontier judge buys robustness by not relying on weak self-scores.
+- **Validation**: 30/30 pytest, `frugal doctor` OK, 17 methods, information boundary clean.
+- **Real-API probe**: `experiments/real_judge_probe.py` added to measure a real short ACCEPT/REJECT judge's token cost and sensitivity/specificity; running in background, no result claimed until it completes.
+
 ---
 
 ## Log continuation rule

@@ -28,3 +28,5 @@ jobs:
         run: python experiments/distillation_construct_validity.py
       - name: Fair baseline and feasibility map
         run: python experiments/distillation_fair_baseline.py
+      - name: Zero-judge deployable ceiling
+        run: python experiments/deployable_ceiling.py

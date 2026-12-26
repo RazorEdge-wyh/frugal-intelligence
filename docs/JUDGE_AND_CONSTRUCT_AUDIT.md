@@ -153,10 +153,44 @@ $(t_{in}+t_{out})/T_H$.
 
 ---
 
-## 6. Reproduce
+## 6. Zero-judge deployable ceiling and the confidence-calibration tradeoff
+
+`ToolOracleDistill` is the strictest leak-free system: **no frontier judge ever
+sees a candidate**.  It uses only the deterministic calculator (28% of test
+items have an extractable expression) and weak self-confidence for routing,
+with a frontier fallback below a confidence threshold.
+
+| Method | Accuracy | Tokens | All-in cost × frontier | Strong calls |
+|---|---:|---:|---:|---:|
+| `direct_strong` | 0.917 | 323.7 | 1.000 | 0% |
+| `offline_distill` | 0.883 | 291.1 | 0.040 | 0% |
+| `tool_oracle_distill` (calibrated confidence) | **0.983** | 984.1 | **0.167** | 8% |
+| `hybrid_distill` (`blind_short`, `per_card`) | **0.983** | 725.1 | 0.401 | 0% |
+
+With calibrated confidence, the zero-judge system is both cheaper and more
+accurate than any judge-based method.  **That advantage is an assumption, not
+a result.**  Real small models are often overconfident.  Perturbing weak
+confidence (`weak_confidence_bias=0.20`, `confidence_noise=0.25`) over 15
+seeds:
+
+| Method | Mean accuracy vs strong | Mean cost × | Feasible seeds |
+|---|---:|---:|---:|
+| `tool_oracle_distill` (no judge) | 0.8456 vs 0.8800 | 0.079 | **8/15** |
+| `hybrid_distill` (`blind_short`) | **0.9600 vs 0.8800** | 0.384 | **15/15** |
+
+**Design principle.** Confidence routing is extremely cheap but fragile to
+miscalibration; a short frontier judge is more expensive yet, because it does
+not rely on the weak model's self-assessment, it absorbs the miscalibration
+risk.  When the cheap tier is poorly calibrated, budget should go to the
+frontier's short verdict rather than to more weak samples plus self-scoring.
+
+---
+
+## 7. Reproduce
 
 ```bash
-make judge-audit      # results/judge_leakage_audit.json
-make construct-audit  # results/distillation_construct_validity.json
-make fair-baseline    # results/distillation_fair_baseline.json
+make judge-audit       # results/judge_leakage_audit.json
+make construct-audit   # results/distillation_construct_validity.json
+make fair-baseline     # results/distillation_fair_baseline.json
+make deployable        # results/deployable_ceiling.json
 ```
