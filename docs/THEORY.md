@@ -316,7 +316,7 @@ external structure.
 
 ---
 
-## 7. Theorem 9: cost-dominated feasibility and external distillation
+## 10. Theorem 9: cost-dominated feasibility and external distillation
 
 The original objective constrains **tokens**. If the economic constraint is
 instead **total USD cost** — so that the cheap tier may spend more tokens and
@@ -357,3 +357,288 @@ stays above ~0.4–0.6 (`docs/JUDGE_AND_CONSTRUCT_AUDIT.md`, 15/15 seeds at
 The quality half additionally presupposes **task verifiability**; on
 unverifiable distributions the judge degenerates into another uncertain
 generation and Theorem 9 gives no free lunch.
+
+---
+
+## 11. Theorem 10: compute-coupled honest blind judges (third-order audit)
+
+A third-order audit of `blind_short` found that although `verify()` never
+receives `task.answer`, its verdict probability is conditioned on
+`is_correct = extracted == task.answer`. That is a **latent-oracle gate**, not
+a deployable blind judge: its sensitivity is invariant to the judge's compute
+exponent $\alpha$ (0.6667 at both $\alpha=0$ and $\alpha=1$), whereas a genuine
+blind agreement verdict degrades from 0.75 to 0.10
+(`results/judge_compute_audit.json`, J4).
+
+Model an honest blind judge that answers the item itself within $t_{out}$
+tokens and accepts the candidate iff its own answer agrees:
+
+$$
+p_J(x) = \kappa \Big(\frac{t_{out}}{T_H^{out}(x)}\Big)^{\alpha} p_H(x),
+\qquad q(x) = p_J(x)\,p_L'(x),
+$$
+
+where $\kappa$ is judge capability relative to the frontier, $T_H^{out}(x)$ is
+the frontier's full-solve output length, $\alpha\ge0$ is the compute-returns
+exponent ($\alpha=0$: verifier-adapted O(1) discrimination; $\alpha=1$:
+linear in full-solve output), and $p_L'$ is single-sample conditional weak
+success. With $n$ batched weak samples and first-accept judging,
+$P_{\text{accept}} = 1-(1-q)^n$. The exact cost ratio is
+
+$$
+\frac{\mathrm{Cost}(\Pi\circ M_L)}{\mathrm{Cost}(M_H)}
+= r\frac{nT_L}{T_H} + \frac{n(t_{in}+t_{out})}{T_H}
++ \big(1-P_{\text{accept}}\big) + \frac{B}{N T_H},
+$$
+
+so cost dominance requires $P_{\text{accept}} >
+[n(t_{in}+t_{out}+rT_L)+B/N]/T_H$. Since $P_{\text{accept}}\le nq$, a
+**necessary condition independent of $n$** is
+
+$$
+\kappa\Big(\frac{t_{out}}{T_H^{out}}\Big)^{\alpha} p_H p_L'
+\;\ge\; \frac{t_{in}+t_{out}+rT_L+B/(nN)}{T_H}.
+$$
+
+Measured over 15 seeds (`results/judge_compute_audit.json`): $\alpha=0$ gives
+0.9978 @ 0.443× (15/15 feasible), $\alpha=0.25$ gives 0.9900 @ 0.742×
+(15/15), $\alpha=0.50$ gives 0.9644 @ 1.159× (2/15), and $\alpha\ge0.75$
+gives 0/15. Under 11 simultaneous world perturbations, honest blind judging
+survives only **4/32** worlds vs 11/32 for the latent-oracle gate
+(`results/cost_world_stress.json`). The judge's compute-returns exponent —
+equivalently, whether a frontier model can be *adapted* to verify in a short
+budget — is the load-bearing assumption.
+
+**Theorem 10.2 (sample-count tradeoff; corrected).** Our first draft claimed
+that increasing $n$ never helps because judge spend is linear in $n$ while
+acceptance is concave. That claim was **falsified** by
+`results/literature_anchored_audit.json` (L1): at $\alpha=0.25$, increasing
+$n$ from 1 to 4 lowers the cost ratio from 0.815 to 0.611, before rising to
+0.680 at $n=10$. The correct
+statement accounts for the frontier fallback: adding one sample–judge pair
+costs $C_J = t_{in}+t_{out}+rT_L$ and avoids a fallback with probability
+$q(1-q)^n$, saving $C_F=T_H$. Increasing $n$ is cost-improving iff
+
+$$
+q(1-q)^n > \frac{C_J}{C_F},
+$$
+
+which holds when $q$ is large ($\alpha=0.25$, finite optimum
+$n^\star\approx\ln(C_Fq/C_J)/[-\ln(1-q)]$) and fails when $q$ is small
+($\alpha=0.50$, cost ratio rises 1.058 → 1.231 for $n=1\to10$ in J4-d).
+
+---
+
+## 12. Theorem 11: price-weighted verification ratio
+
+The phrase "verification is cheaper than generation" conflates token counts
+with dollars. Define the **price-weighted verification ratio**
+
+$$
+\kappa \;=\; \frac{c_H(t_{in}+t_{out})}{c_L T_L}
+\;=\; \frac{t_{in}+t_{out}}{r\,T_L}.
+$$
+
+At our baseline $r=0.04$, $t_{in}+t_{out}=164$, $T_L\approx136.5$, so
+$\kappa\approx31.4$: **one frontier judge call costs ~31 cheap weak samples**,
+but only $0.203$ of a full frontier solve ($t_{in}+t_{out}=164$ vs
+$T_H^{out}\approx279+$ overhead). Thus cost dominance arises from *price
+arbitrage plus a ~4.9× cheaper frontier verdict than a full frontier
+generation*, not from verification being cheaper than weak generation.
+
+This reconciles our result with Singhi et al. (COLM 2025, arXiv:2504.01005):
+their same-tier GenRM has $r=1$ and long verification CoT ($\lambda=T_V/T_S\gg1$),
+hence $\kappa\gg1$ and self-consistency wins at low budgets; our cross-tier
+regime has small $r$ and short verdicts. Design follows directly: minimise
+$t_{in}$ (a real constrained JSON-schema judge used **63 in + 11 out** tokens,
+`results/real_judge_probe_v2.json`) and reduce the *number* of judge calls
+with deterministic certificates (`cert_first_distill`: 0.983 @ 0.183× after the F1 construct repair).
+
+---
+
+## 13. Theorem 12: cheap student verifier and architecture crossover
+
+If a cheap student verifier replaces the frontier-priced online verdict
+(Weaver, NeurIPS 2025, arXiv:2506.18203), the cost ratio becomes
+
+$$
+\frac{\mathrm{Cost}(\Pi\circ M_L)}{\mathrm{Cost}(M_H)}
+= r\frac{T_L+T_V}{T_H} + \big(1-P_{\text{accept}}\big)
++ \frac{B_V}{N T_H},
+$$
+
+with student reliability $\kappa_s$ entering $p_J=\kappa_s p_{\text{teacher}}$.
+The frontier-price floor of Theorem 9, $\bar T_J+B/N<T_H$, is replaced by the
+**amortisation floor** $B_V/N<T_H$: online judge spend is diluted by $r$, and
+the binding constraint becomes traffic volume $N$ and student reliability.
+
+The crossover between the two architectures occurs when
+$B_V/N \approx (1-r)(t_{in}+t_{out})\,\mathbb{E}[\#\text{judge calls}]$,
+i.e. $N^\star \approx B_V/[(1-r)(t_{in}+t_{out})\mathbb{E}[\#\text{calls}]]$.
+Measured in `results/literature_anchored_audit.json` (L2, 15 seeds):
+frontier judge wins at $N=60$ (0.438× vs 0.623×), student verifier wins at
+$N=600$ (0.215× vs 0.418×), with crossover near $N\approx200$–$300$. At
+low traffic, pay per verdict; at high traffic, amortise a trained verifier.
+
+
+---
+
+## 14. Theorem 13: layered-verifier cost dominance and certificate taxonomy
+
+Theorems 9–12 analyse single signals. A deployable system layers an exact
+certificate gate, a statistical agreement gate, a selective judge, and a
+frontier fallback. Let $r=c_L/c_H$, $t_H$ the frontier direct token count,
+$t_L$ cheap tokens per sample, $n$ samples with intra-tier correlation $\rho$
+($n_{\mathrm{eff}} = n/[1+(n-1)\rho]$), $p_E$ the fraction of tasks with an
+active certificate, $\gamma_E$ its recall on gold, $k$ the agreement threshold,
+$\pi_J$ the fraction of tasks purchasing a frontier verdict, and $\pi_F$ the
+frontier-fallback rate. Then
+
+$$
+\frac{\mathrm{Cost}(\Pi)}{\mathrm{Cost}(M_H)}
+= \frac{r\,n\,t_L + \pi_J(t_J^{in}+t_J^{out}) + \pi_F t_H + B/N}{t_H} < 1,
+$$
+
+with **necessary budget condition** $r\,n\,t_L + B/N < t_H$ and certificate
+leverage $\Lambda = (\mathrm{Q}(\Pi)-q_L(n_{\mathrm{eff}})) /
+[\pi_J(t_J^{in}+t_J^{out})/t_H]$.
+
+**Taxonomy (forced by the white-box audit, `results/whitebox_certificate_attack.json`).**
+A public-prompt predicate $\phi$ is an *exact certificate* iff
+$\phi(x) \Rightarrow x = \mathrm{gold}$ for all adversary-chosen $x$; it is an
+*attribution predicate* if $\phi(x)$ only requires $x$ to appear in public
+evidence. Exact certificates (AST-safe arithmetic evaluation, literal format
+contracts) had **0/23** existential white-box breaks in that audit; grounding
+had **30/30** breaks on extractive items, because any other entity in the
+passage satisfies it. **Correction from the ninth-order audit**: public
+answer-type predicates (year / numeric / person) were initially counted as
+exact certificates because the fourth-order attacker happened to choose
+wrong answers of a different type. They are in fact *consistency filters*,
+not accept gates: a numeric misconception `gold ± Δ` passes a numeric-type
+predicate, and enabling `use_type_cert` as accept evidence caused
+`cost_router` to collapse to **0.3433 @ 0.284×** on certificate-free OOD
+tasks with stable misconceptions. `src/frugal/certificates.py` now enforces
+`ACCEPT_PREDICATE_KINDS` so `type` can only filter, never clear a candidate.
+Consequently:
+
+* exact certificates may be used as *accept* gates with soundness $\gamma_E$;
+* attribution predicates must be paired with $k\ge 2$ independent agreeing
+  samples (or a selective judge), reducing analytic false accept to
+  $\sum_i p_i^k$ ($0.0016$ at $k=2$, $0.00014$ at $k=3$ on our corpus).
+
+**Selective vs forced-choice judging.** `blind_coupled` abstains when its own
+short solve fails, so its zero false-accept rate is a design property rather
+than a simulator accident; removing abstention (`blind_coupled_guess`) or
+forcing a full independent answer (`blind_compare`) over a shared public
+distractor pool exposes the answer-space collision rate $\approx 1/K$
+(`results/judge_whitebox_audit.json`: 0.033 on the corpus pool).
+
+**Predictive limits.** `frugal plan` implements Theorem 13 as a screening
+model. On 16 held-out Latin-hypercube worlds its cost-ratio MAE is 0.287–0.587
+and it produced 0–7 false recommendations (`results/planner_calibration.json`).
+The theorem's *inequalities* are sound; its point predictions require empirical
+calibration on every new model pair. Under 2026-12-27 published prices, the
+Astra/Luna pair has $r=0.0100$ and headroom 0.923, so the binding constraint
+is verification reliability on hard questions, not price
+(`results/real_pricing_case_study.json`).
+
+
+---
+
+## 15. Theorem 14: observable certificate-coverage phase boundary
+
+Theorem 13 expresses cost dominance through the active-certificate recall
+$\gamma_E p_E$, but $p_E$ is an *exact*-certificate share. Seventh-order
+stratification (`docs/SEVENTH_ORDER_AUDIT.md`) shows that the predictive
+observable is instead the **total predicate coverage**.
+
+Partition any task distribution by public-prompt certificate applicability
+(before any model call) into $\mathcal{X}_E$ (exact: arithmetic / literal
+format), $\mathcal{X}_A$ (attribution-only: grounding), and $\mathcal{X}_0$
+(no applicable predicate), with shares $\pi_E+\pi_A+\pi_0=1$. Let
+$\pi_F(\pi_0)$ be the full-frontier fallback rate of a layered cascade. Since
+exact and attribution gates supply independent cheap accept evidence while
+$\mathcal{X}_0$ supplies none, $\partial\pi_F/\partial\pi_0 \ge 0$, and the
+cost ratio satisfies
+
+$$
+\frac{\mathrm{Cost}(\Pi)}{\mathrm{Cost}(M_H)}
+= r\,n\,t_L + \pi_F(\pi_0)\,t_H + \pi_J(\pi_0)\,t_J + \frac{B}{N} < 1 .
+$$
+
+**Necessary coverage condition.** If $r\,n\,t_L + B/N < t_H$ holds (cheap
+samples alone fit inside the frontier budget) but $\pi_0\to 1$, then
+$\pi_F(\pi_0)$ must be bounded below by the probability that weak
+$k$-sample consensus fails on $\mathcal{X}_0$; once
+$\pi_F(\pi_0) > 1 - r\,n\,t_L/t_H - \pi_J t_J/t_H - B/(N t_H)$, cost dominance
+is impossible regardless of price ratio.
+
+**Empirical phase transition** (`results/certificate_mix_phase.json`, 15 seeds,
+default detectability 0.5): $\pi_E$ alone is not predictive — `exact_only`
+(0.122×) and `attribution_only` (0.137×) both give 15/15 for `cost_router`.
+The sharp boundary is $\pi_0$: at the benchmark mix ($\pi_0=7/60$) the same
+router achieves 0.9800 @ 0.195× (15/15), but on 20 fresh independent
+certificate-free OOD tasks it collapses to **0.8100 @ 1.032× (6/15)**, with
+all other architectures at 0/15. Price-ratio sweeps confirm a stratum-dependent
+headroom: `cert_first_distill` survives $r=0.30$ on `exact_only` (0.831×,
+15/15) but fails on `attribution_only` (1.083×, 2/15).
+
+**Corollary (certificate engineering as the lever).** Moving a task from
+$\mathcal{X}_0$ into $\mathcal{X}_E$ via public-prompt redesign (explicit
+calculable expression, literal format contract, structured extractive prompt)
+is an *observable, pre-deployment* intervention that lowers $\pi_F$ without
+reading hidden task fields. Conversely, a task family with no such
+representation has no known cost-dominated parity guarantee from this
+framework.
+
+
+---
+
+## 16. Theorem 15: consensus soundness requires error diversity or a soundness gate
+
+Let $p_L$ be the weak tier's single-sample accuracy, $k\ge2$ the agreement
+threshold, and
+
+$$
+q = \Pr[\text{two wrong attempts return the same answer string} \mid \text{both wrong}]
+$$
+
+the **wrong-answer collision rate**. For an unguarded $k$-sample agreement
+rung, the probability of accepting a wrong answer is
+
+$$
+P_{\mathrm{FA}}^{\mathrm{agree}} = (1-p_L)\,q^{\,k-1}.
+$$
+
+When attempts are independent with attempt-distinct distractors ($q\approx 0$),
+agreement is a powerful cheap filter. When the cheap tier suffers a **stable
+misconception** ($q\to 1$, e.g. greedy decoding or a deterministic arithmetic
+slip), $P_{\mathrm{FA}}^{\mathrm{agree}}\to 1-p_L$: paying for $k$ samples buys
+no additional soundness, and the rung becomes a confident false-accept engine.
+
+Adding a deterministic certificate gate $C$ bounds this by
+
+$$
+P_{\mathrm{FA}}^{\mathrm{cert+agree}} \le (1-p_L)\,q^{\,k-1}\,
+\Pr[C(\text{wrong})],
+$$
+
+which collapses to $0$ for exact certificates (0/23 white-box breaks) but
+remains large on $\mathcal{X}_0$, where no predicate applies.
+
+**Necessary condition for an unguarded consensus rung.**
+$k$-sample agreement is sound only if $(1-p_L)q^{k-1}<\epsilon$, i.e.
+$q < (\epsilon/(1-p_L))^{1/(k-1)}$; otherwise the rung must be gated by a
+predicate (exact certificate or attribution predicate with $k$-agreement) or
+disabled in favour of a paid verifier.
+
+**Empirical confirmation** (`results/correlation_phase.json`, eighth-order,
+15 seeds): with `systematic_error=0.8` and `sample_rho=0.5`, on 20 fresh
+certificate-free OOD tasks `cost_router` collapsed (before the ninth-order
+`type`-certificate repair) to **0.3433 @ 0.284× (0/15)** vs frontier 0.8067;
+after removing `type` from accept evidence, the repaired controller reaches
+**0.8133 @ 1.595× (0/15)** — accuracy restored, cost above frontier. On
+`benchmark_systematic_hostile` it still falls to **0.7245 @ 0.705× (0/15)**. Pure sample correlation (`sample_rho` 0→1 with
+$q\approx0`) alone does **not** collapse the router (0.9767 @ 0.218× →
+0.9744 @ 0.256× on the benchmark mix), confirming that $q$, not $\rho$, is
+the load-bearing parameter.

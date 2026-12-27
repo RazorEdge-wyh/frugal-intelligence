@@ -224,3 +224,58 @@ class DistillateBank:
             "teacher_model_id": self.teacher_model_id,
             "entries": [e.to_dict() for e in self.entries],
         }
+
+
+@dataclass
+class VerifierBank:
+    """Offline teacher-labelled verifier training, amortised over deployments.
+
+    Modelled on Weaver (arXiv:2506.18203): a frontier/ensemble teacher produces
+    verdict labels on dev prompts, and a small student verifier is trained once.
+    At inference the student is billed at the *cheap* price, with reliability
+    ``student_reliability`` relative to the teacher reference.  The label
+    generation cost is charged up front and amortised over ``n_uses``.
+
+    Construct caveat: like ``DistillateBank``, this models the cost structure
+    and reliability tradeoff; the student's capability is a world parameter
+    rather than weights actually trained from the generated labels.
+    """
+
+    build_cost_usd: float = 0.0
+    build_tokens: int = 0
+    n_labels: int = 0
+    student_reliability: float = 0.987
+    teacher_model_id: str = "frontier-llm"
+
+    @classmethod
+    def build(
+        cls,
+        public_prompts: list[str],
+        teacher: ModelProvider,
+        *,
+        pairs_per_prompt: int = 2,
+        student_reliability: float = 0.987,
+        teacher_input_tokens: int = 140,
+        teacher_output_tokens: int = 24,
+    ) -> "VerifierBank":
+        """Charge teacher verdict labels on public prompts only (no gold)."""
+        ledger = TokenLedger(price=teacher.price)
+        n = 0
+        for prompt in public_prompts:
+            for i in range(pairs_per_prompt):
+                ledger.add(
+                    "verification", teacher_input_tokens, teacher_output_tokens,
+                    stage="verifier_build", label=teacher.model_id,
+                    detail="offline teacher verdict label",
+                )
+                n += 1
+        return cls(
+            build_cost_usd=ledger.cost_usd,
+            build_tokens=ledger.strict_tokens,
+            n_labels=n,
+            student_reliability=student_reliability,
+            teacher_model_id=teacher.model_id,
+        )
+
+    def amortized_usd(self, n_uses: int) -> float:
+        return self.build_cost_usd / max(1, int(n_uses))

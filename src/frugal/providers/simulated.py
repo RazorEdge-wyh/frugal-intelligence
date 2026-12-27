@@ -75,9 +75,27 @@ class SimulatedProvider(ModelProvider):
         eta_scale: float = 0.60,
         copula_rho: float = 0.55,
         sample_rho: float = 0.0,
+        systematic_error: float = 0.0,
         confidence_bias: float = 0.0,
+        verifier_teacher_profile: ModelProfile | None = None,
+        adversarial_distractor: bool = False,
+        adversarial_pool: tuple[str, ...] = (),
+        adversarial_by_task: dict[str, str] | None = None,
     ) -> None:
         super().__init__(profile)
+        # Optional teacher capability reference for a *distilled student
+        # verifier*: the student is cheap at inference but inherits part of the
+        # teacher's discrimination ability from offline training (Weaver,
+        # arXiv:2506.18203).  None for ordinary weak generation.
+        self.verifier_teacher_profile = verifier_teacher_profile
+        # Adversarial (corpus-grounded) distractors: wrong answers drawn from
+        # public corpus entities rather than random hashes, used to attack
+        # extractive grounding certificates.
+        self.adversarial_distractor = adversarial_distractor
+        self.adversarial_pool = tuple(adversarial_pool)
+        # White-box attacker: for each task, the certificate-passing wrong
+        # answer found by searching the public corpus (computed offline).
+        self.adversarial_by_task = dict(adversarial_by_task or {})
         self.seed = seed
         self.scale_base = scale_base
         self.scale_diff = scale_diff
@@ -89,6 +107,10 @@ class SimulatedProvider(ModelProvider):
         # task.  0 = independent draws (optimistic for Best-of-N); 1 = all
         # attempts share the same latent difficulty draw (sampling cannot help).
         self.sample_rho = sample_rho
+        # Probability that a task triggers a *stable misconception*: every
+        # wrong attempt returns the same plausible wrong answer, so k-sample
+        # self-consensus cannot detect it by answer-string disagreement.
+        self.systematic_error = systematic_error
         # Miscalibration of self-reported confidence (real small models are
         # frequently overconfident).  Affects routing/selection, not correctness.
         self.confidence_bias = confidence_bias
@@ -156,7 +178,7 @@ class SimulatedProvider(ModelProvider):
         u = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
         correct = u < p
         rng = self._rng(f"aux:{task.id}:{attempt}:{temperature:.2f}")
-        answer = task.answer if correct else self._distractor(task, rng, attempt)
+        answer = task.answer if correct else self.wrong_answer(task, rng, attempt)
 
         prompt_tokens = estimate_tokens(prompt) + self.profile.input_tokens_base
         prompt_tokens = min(prompt_tokens, max_tokens * 4)
@@ -241,9 +263,18 @@ class SimulatedProvider(ModelProvider):
             return is_correct, 1.0
 
         teacher = bool(meta.get("teacher", False))
+        student = bool(meta.get("student_verifier", False))
         t_in = int(meta.get("teacher_input_tokens", 28))
         t_out = int(meta.get("teacher_output_tokens", 12))
-        if teacher:
+        if student:
+            # Cheap distilled student verifier: billed at the weak tier's
+            # price, but its discrimination reference is the offline teacher.
+            ledger.add(
+                "verification", t_in, t_out,
+                stage="student_verify", label=self.model_id, price=self.price,
+                detail="distilled student verifier (offline teacher labels)",
+            )
+        elif teacher:
             # A frontier teacher acting as a verifier pays frontier prices.
             # Its output token count depends on the judging protocol:
             #   blind_compare = independent solve + compare (full generation)
@@ -311,25 +342,79 @@ class SimulatedProvider(ModelProvider):
         # cap_scale is the judge's effective probability of independently
         # solving the item, relative to the frontier profile: 0 means it never
         # knows the answer, 1 means full frontier capability.
-        p_judge = cap_scale * self.probability(task)
+        if student and self.verifier_teacher_profile is not None:
+            p_frontier = solve_probability(
+                task, self.verifier_teacher_profile.with_capabilities(),
+                scale_base=self.scale_base, scale_diff=self.scale_diff,
+                weakest_weight=self.weakest_weight,
+            )
+        else:
+            p_frontier = self.probability(task)
+        p_judge = cap_scale * p_frontier
         judge_solved = u < p_judge
+
+        def _judge_wrong() -> str:
+            # Optional public distractor pool puts the judge's own wrong answer
+            # in the same corpus entity space as the weak model's, so
+            # answer-space collisions are measurable rather than structural zero.
+            pool = meta.get("judge_distractor_pool") or ()
+            if pool:
+                return rng.choice(tuple(pool))
+            return self.wrong_answer(task, rng, attempt)
 
         if judge_mode == "blind_compare":
             # Independent solve + string comparison against the candidate.
             # The verdict depends on the judge's own answer, never on whether
             # the candidate equals task.answer.
-            judge_answer = task.answer if judge_solved else self._distractor(task, rng, attempt)
+            judge_answer = task.answer if judge_solved else _judge_wrong()
             verdict = judge_answer == extracted
             return verdict, (sens if is_correct else spec)
 
         if judge_mode == "blind_short":
-            # Optimistic short verdict without a reference answer: the judge
-            # can discriminate only when its own solve succeeds; otherwise it
-            # abstains (rejects).  False negatives are therefore unavoidable.
+            # LEGACY / NOT FULLY GOLD-FREE (J4).  Although task.answer is not
+            # passed into this function, the verdict probability is conditioned
+            # on ``is_correct``.  This is a latent-oracle gate: it models a
+            # judge that can *recognise* correctness whenever it pays attention,
+            # not a genuinely blind verifier.  Retained only as an upper bound.
             if not judge_solved:
                 return False, 0.0
             verdict = rng.random() < sens if is_correct else rng.random() > spec
             return verdict, (sens if is_correct else spec)
+
+        if judge_mode in ("blind_coupled", "blind_coupled_guess"):
+            # Genuinely gold-free short verdict (Theorem 10).  The judge forms
+            # its own answer under an explicit output-token compute law,
+            #      p_judge = judge_capability * (t_out / t_out_full) ** alpha * p_H,
+            # and accepts iff its own answer agrees with the candidate.  No
+            # quantity in this branch reads ``is_correct`` or ``task.answer``
+            # for the verdict decision (the returned confidence is reporting
+            # only and cannot feed back into the decision).
+            alpha = max(0.0, float(meta.get("judge_compute_alpha", 0.0)))
+            t_out_full = max(8, int(round(
+                self.profile.output_tokens_base
+                * self.profile.verbosity
+                * (0.65 + 0.85 * task.difficulty)
+            )))
+            fraction = min(1.0, t_out / t_out_full)
+            p_judge = cap_scale * (fraction ** alpha) * p_frontier
+            # Optional weak-error detectability modulation (Zhou et al. 2025):
+            # on tasks whose errors are hard to spot even for a strong short
+            # verifier, the judge's effective solve probability shrinks toward
+            # zero, increasing abstention and frontier fallback.
+            det_w = float(meta.get("detectability_weight", 0.0))
+            if det_w > 0.0:
+                det = float(getattr(task, "detectability", 0.5))
+                p_judge *= max(0.05, (1.0 - det_w) + det_w * det)
+            judge_solved = u < p_judge
+            if not judge_solved:
+                # Selective verifier: abstain (reject) rather than guess.  This
+                # is why blind_coupled has zero false accepts by design.  The
+                # ``blind_coupled_guess`` variant removes abstention so the
+                # forced-choice collision risk can be measured explicitly.
+                if meta.get("judge_abstain", True):
+                    return False, 0.0
+                return _judge_wrong() == extracted, 0.0
+            return task.answer == extracted, (sens if is_correct else spec)
 
         raise ValueError(f"unknown judge_mode: {judge_mode}")
 
@@ -340,6 +425,35 @@ class SimulatedProvider(ModelProvider):
         if "]" in text and text.startswith("["):
             return text.split("]", 1)[1].strip()
         return text.strip()
+
+    def wrong_answer(self, task: Task, rng: random.Random, attempt: int) -> str:
+        """Wrong candidate, either random or adversarial corpus-grounded."""
+        if self.systematic_error > 0.0:
+            sys_rng = self._rng(f"systematic:{task.id}", shared=True)
+            if sys_rng.random() < self.systematic_error:
+                return self._stable_distractor(task)
+        if self.adversarial_distractor and task.id in self.adversarial_by_task:
+            return self.adversarial_by_task[task.id]
+        if self.adversarial_distractor and self.adversarial_pool:
+            pool = [a for a in self.adversarial_pool if a.strip() != task.answer.strip()]
+            if pool:
+                return rng.choice(pool)
+        return self._distractor(task, rng, attempt)
+
+    @staticmethod
+    def _stable_distractor(task: Task) -> str:
+        """A deterministic misconception shared by all attempts on this task."""
+        digest = hashlib.md5(f"sys:{task.id}:{task.answer}".encode()).digest()
+        gold = task.answer.strip()
+        try:
+            val = float(gold.replace(",", ""))
+            delta = (1 if digest[0] % 2 else -1) * (digest[1] + 1)
+            cand = val + delta
+            if abs(cand - val) < 1e-9:
+                cand = val + 1
+            return str(int(cand)) if cand.is_integer() else f"{cand:.2f}"
+        except ValueError:
+            return f"SYS({digest[:4].hex()})"
 
     @staticmethod
     def _distractor(task: Task, rng: random.Random, attempt: int) -> str:

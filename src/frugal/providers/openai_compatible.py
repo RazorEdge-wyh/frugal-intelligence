@@ -69,6 +69,14 @@ class OpenAICompatibleProvider(ModelProvider):
         }
         if meta.get("stop"):
             payload["stop"] = meta["stop"]
+        if meta.get("response_format"):
+            payload["response_format"] = meta["response_format"]
+        if meta.get("logit_bias"):
+            payload["logit_bias"] = meta["logit_bias"]
+        if meta.get("assistant_prefill"):
+            messages = list(payload["messages"])
+            messages.append({"role": "assistant", "content": meta["assistant_prefill"]})
+            payload["messages"] = messages
 
         body = self._post(self.chat_path, payload)
         text = ""

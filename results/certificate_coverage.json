@@ -1,0 +1,698 @@
+{
+  "claim": "Deterministic public-prompt certificates as a zero-judge verification path",
+  "C0_certificate_audit": {
+    "n_tasks": 60,
+    "coverage": 0.8833,
+    "conjunction_recall_on_gold": 0.8868,
+    "conjunction_false_accept_on_wrong": 0.0,
+    "by_kind": {
+      "grounding": {
+        "n": 30,
+        "gold_pass": 25,
+        "wrong_pass": 0,
+        "recall": 0.8333,
+        "false_accept": 0.0
+      },
+      "arithmetic": {
+        "n": 17,
+        "gold_pass": 16,
+        "wrong_pass": 0,
+        "recall": 0.9412,
+        "false_accept": 0.0
+      },
+      "format": {
+        "n": 6,
+        "gold_pass": 6,
+        "wrong_pass": 0,
+        "recall": 1.0,
+        "false_accept": 0.0
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "t061",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t062",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t063",
+        "domain": "mixed_compute",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t064",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t065",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t066",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t067",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t068",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t069",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t070",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t071",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t072",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t073",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t074",
+        "domain": "mixed_compute",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t075",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t076",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t077",
+        "domain": "procedural",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t078",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t079",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t080",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t081",
+        "domain": "procedural",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t082",
+        "domain": "pure_reasoning",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t083",
+        "domain": "mixed_compute",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t084",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t085",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t086",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t087",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t088",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t089",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t090",
+        "domain": "mixed_compute",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t091",
+        "domain": "pure_reasoning",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t092",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t093",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t094",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t095",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t096",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t097",
+        "domain": "pure_reasoning",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t098",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t099",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t100",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t101",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t102",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t103",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t104",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t105",
+        "domain": "pure_reasoning",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t106",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t107",
+        "domain": "procedural",
+        "kinds": [
+          "format"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t108",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t109",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t110",
+        "domain": "pure_reasoning",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t111",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t112",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t113",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t114",
+        "domain": "pure_reasoning",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t115",
+        "domain": "factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t116",
+        "domain": "computation",
+        "kinds": [
+          "arithmetic"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t117",
+        "domain": "pure_reasoning",
+        "kinds": [],
+        "gold_pass": null,
+        "wrong_pass": null
+      },
+      {
+        "task_id": "t118",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t119",
+        "domain": "multi_hop",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": false,
+        "wrong_pass": false
+      },
+      {
+        "task_id": "t120",
+        "domain": "mixed_factual",
+        "kinds": [
+          "grounding"
+        ],
+        "gold_pass": true,
+        "wrong_pass": false
+      }
+    ]
+  },
+  "C1_fallback_modes": {
+    "confidence": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "strong_call_rate": 0.0,
+        "cost_ratio_vs_strong": 1.0,
+        "cost_feasible": false
+      },
+      "tool_oracle_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 984.1,
+        "strong_call_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.1671,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.95,
+        "mean_tokens": 1122.5,
+        "strong_call_rate": 0.0,
+        "cost_ratio_vs_strong": 0.0869,
+        "cost_feasible": true
+      }
+    },
+    "frontier_solve": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "strong_call_rate": 0.0,
+        "cost_ratio_vs_strong": 1.0,
+        "cost_feasible": false
+      },
+      "tool_oracle_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 984.1,
+        "strong_call_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.1671,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1200.3,
+        "strong_call_rate": 0.2333,
+        "cost_ratio_vs_strong": 0.3282,
+        "cost_feasible": true
+      }
+    },
+    "judge": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "strong_call_rate": 0.0,
+        "cost_ratio_vs_strong": 1.0,
+        "cost_feasible": false
+      },
+      "tool_oracle_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 984.1,
+        "strong_call_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.1671,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "strong_call_rate": 0.0333,
+        "cost_ratio_vs_strong": 0.2186,
+        "cost_feasible": true
+      }
+    }
+  },
+  "C2_multiseed": {
+    "calibrated": {
+      "cert_mean_accuracy": 0.9367,
+      "cert_mean_cost_ratio": 0.0869,
+      "cert_feasible": 15,
+      "tool_mean_accuracy": 0.8733,
+      "tool_mean_cost_ratio": 0.1867,
+      "tool_feasible": 11,
+      "strong_mean_accuracy": 0.88,
+      "n_seeds": 15
+    },
+    "miscalibrated": {
+      "cert_mean_accuracy": 0.9356,
+      "cert_mean_cost_ratio": 0.0869,
+      "cert_feasible": 15,
+      "tool_mean_accuracy": 0.8456,
+      "tool_mean_cost_ratio": 0.0788,
+      "tool_feasible": 8,
+      "strong_mean_accuracy": 0.88,
+      "n_seeds": 15
+    }
+  },
+  "C3_price_sensitivity": {
+    "0.02": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.0608,
+      "cost_feasible": true
+    },
+    "0.04": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.0983,
+      "cost_feasible": true
+    },
+    "0.08": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.1735,
+      "cost_feasible": true
+    },
+    "0.15": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.3049,
+      "cost_feasible": true
+    },
+    "0.3": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.5866,
+      "cost_feasible": true
+    },
+    "0.5": {
+      "accuracy": 0.95,
+      "mean_tokens": 1122.5,
+      "strong_call_rate": 0.0,
+      "cost_ratio_vs_strong": 0.9622,
+      "cost_feasible": true
+    }
+  },
+  "meta_critique": "The grounding certificate's low false-accept rate relies on this benchmark's factual answers being extractive substrings of the public corpus.  On paraphrased, closed-book or multi-hop answers its recall collapses; the arithmetic and format certificates are sound but cover only prompts with explicit public structure.  Therefore certificate-first verification is a *task-dependent* substitute for a frontier judge, not a universal one."
+}

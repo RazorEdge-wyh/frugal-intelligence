@@ -15,8 +15,8 @@
     },
     "hybrid_distill": {
       "accuracy": 0.9833,
-      "mean_tokens": 725.1,
-      "cost_ratio_vs_strong": 0.4009,
+      "mean_tokens": 1944.7,
+      "cost_ratio_vs_strong": 0.4701,
       "cost_feasible": true
     },
     "strong_exo": {
@@ -45,8 +45,8 @@
         },
         "hybrid_distill": {
           "accuracy": 1.0,
-          "mean_tokens": 651.1,
-          "cost_ratio_vs_strong": 0.3667,
+          "mean_tokens": 1948.9,
+          "cost_ratio_vs_strong": 0.4412,
           "cost_feasible": true
         },
         "strong_exo": {
@@ -74,8 +74,8 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9583,
-          "mean_tokens": 836.0,
-          "cost_ratio_vs_strong": 0.4489,
+          "mean_tokens": 1938.3,
+          "cost_ratio_vs_strong": 0.5105,
           "cost_feasible": true
         },
         "strong_exo": {
@@ -94,7 +94,7 @@
         "judge_input_tokens": 140,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.3979,
+        "cost_ratio": 0.4591,
         "feasible": true
       },
       {
@@ -102,7 +102,7 @@
         "judge_input_tokens": 280,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.6065,
+        "cost_ratio": 0.6676,
         "feasible": true
       },
       {
@@ -110,7 +110,7 @@
         "judge_input_tokens": 420,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.815,
+        "cost_ratio": 0.8762,
         "feasible": true
       },
       {
@@ -118,7 +118,7 @@
         "judge_input_tokens": 560,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.0236,
+        "cost_ratio": 1.0847,
         "feasible": false
       },
       {
@@ -126,7 +126,7 @@
         "judge_input_tokens": 140,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.4366,
+        "cost_ratio": 0.5996,
         "feasible": true
       },
       {
@@ -134,7 +134,7 @@
         "judge_input_tokens": 280,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.6451,
+        "cost_ratio": 0.8082,
         "feasible": true
       },
       {
@@ -142,15 +142,15 @@
         "judge_input_tokens": 420,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.8537,
-        "feasible": true
+        "cost_ratio": 1.0167,
+        "feasible": false
       },
       {
         "r": 0.08,
         "judge_input_tokens": 560,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.0622,
+        "cost_ratio": 1.2253,
         "feasible": false
       },
       {
@@ -158,7 +158,7 @@
         "judge_input_tokens": 140,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.4906,
+        "cost_ratio": 0.7964,
         "feasible": true
       },
       {
@@ -166,23 +166,23 @@
         "judge_input_tokens": 280,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.6992,
-        "feasible": true
+        "cost_ratio": 1.0049,
+        "feasible": false
       },
       {
         "r": 0.15,
         "judge_input_tokens": 420,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.9077,
-        "feasible": true
+        "cost_ratio": 1.2135,
+        "feasible": false
       },
       {
         "r": 0.15,
         "judge_input_tokens": 560,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.1163,
+        "cost_ratio": 1.422,
         "feasible": false
       },
       {
@@ -190,23 +190,23 @@
         "judge_input_tokens": 140,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.6065,
-        "feasible": true
+        "cost_ratio": 1.2179,
+        "feasible": false
       },
       {
         "r": 0.3,
         "judge_input_tokens": 280,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.815,
-        "feasible": true
+        "cost_ratio": 1.4265,
+        "feasible": false
       },
       {
         "r": 0.3,
         "judge_input_tokens": 420,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.0236,
+        "cost_ratio": 1.635,
         "feasible": false
       },
       {
@@ -214,7 +214,7 @@
         "judge_input_tokens": 560,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.2321,
+        "cost_ratio": 1.8436,
         "feasible": false
       },
       {
@@ -222,23 +222,23 @@
         "judge_input_tokens": 140,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.761,
-        "feasible": true
+        "cost_ratio": 1.7801,
+        "feasible": false
       },
       {
         "r": 0.5,
         "judge_input_tokens": 280,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.9695,
-        "feasible": true
+        "cost_ratio": 1.9886,
+        "feasible": false
       },
       {
         "r": 0.5,
         "judge_input_tokens": 420,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.178,
+        "cost_ratio": 2.1972,
         "feasible": false
       },
       {
@@ -246,11 +246,11 @@
         "judge_input_tokens": 560,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 1.3866,
+        "cost_ratio": 2.4057,
         "feasible": false
       }
     ],
-    "feasible_cells": 13,
+    "feasible_cells": 6,
     "total_cells": 20
   },
   "F4_multiseed_defensible_accounting": {
@@ -259,105 +259,105 @@
         "seed": 20261225,
         "accuracy": 0.9833,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.4009,
+        "cost_ratio": 0.4701,
         "feasible": true
       },
       {
         "seed": 20261226,
         "accuracy": 0.9667,
         "strong_accuracy": 0.8833,
-        "cost_ratio": 0.3817,
+        "cost_ratio": 0.4522,
         "feasible": true
       },
       {
         "seed": 20261227,
         "accuracy": 0.95,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.3779,
+        "cost_ratio": 0.4486,
         "feasible": true
       },
       {
         "seed": 20261228,
         "accuracy": 0.9833,
         "strong_accuracy": 0.95,
-        "cost_ratio": 0.417,
+        "cost_ratio": 0.4845,
         "feasible": true
       },
       {
         "seed": 20261229,
         "accuracy": 0.95,
         "strong_accuracy": 0.8667,
-        "cost_ratio": 0.3548,
+        "cost_ratio": 0.4271,
         "feasible": true
       },
       {
         "seed": 20261230,
         "accuracy": 0.9167,
         "strong_accuracy": 0.8833,
-        "cost_ratio": 0.3934,
+        "cost_ratio": 0.4629,
         "feasible": true
       },
       {
         "seed": 20261231,
         "accuracy": 0.9667,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.3857,
+        "cost_ratio": 0.4558,
         "feasible": true
       },
       {
         "seed": 20261232,
         "accuracy": 0.9667,
         "strong_accuracy": 0.8333,
-        "cost_ratio": 0.3744,
+        "cost_ratio": 0.445,
         "feasible": true
       },
       {
         "seed": 20261233,
         "accuracy": 1.0,
         "strong_accuracy": 0.9,
-        "cost_ratio": 0.3868,
+        "cost_ratio": 0.4558,
         "feasible": true
       },
       {
         "seed": 20261234,
         "accuracy": 0.95,
         "strong_accuracy": 0.8833,
-        "cost_ratio": 0.3661,
+        "cost_ratio": 0.4378,
         "feasible": true
       },
       {
         "seed": 20261235,
         "accuracy": 0.95,
         "strong_accuracy": 0.8,
-        "cost_ratio": 0.4049,
+        "cost_ratio": 0.4737,
         "feasible": true
       },
       {
         "seed": 20261236,
         "accuracy": 0.9667,
         "strong_accuracy": 0.8333,
-        "cost_ratio": 0.3975,
+        "cost_ratio": 0.4665,
         "feasible": true
       },
       {
         "seed": 20261237,
         "accuracy": 0.9667,
         "strong_accuracy": 0.8167,
-        "cost_ratio": 0.3761,
+        "cost_ratio": 0.4477,
         "feasible": true
       },
       {
         "seed": 20261238,
         "accuracy": 1.0,
         "strong_accuracy": 0.9167,
-        "cost_ratio": 0.351,
+        "cost_ratio": 0.4235,
         "feasible": true
       },
       {
         "seed": 20261239,
         "accuracy": 0.8833,
         "strong_accuracy": 0.8833,
-        "cost_ratio": 0.3928,
+        "cost_ratio": 0.4635,
         "feasible": true
       }
     ],
@@ -365,7 +365,7 @@
     "n_seeds": 15,
     "mean_accuracy": 0.96,
     "mean_strong_accuracy": 0.88,
-    "mean_cost_ratio": 0.3841
+    "mean_cost_ratio": 0.4543
   },
   "meta_critique": "F1 checks whether the frontier's own external bundle closes the gap; F3 shows that cost dominance is a joint property of the price ratio and the judge's input footprint, not of distillation alone.  If a real judge must read full candidate reasoning traces (t_in >= 560), the economic advantage disappears in this world model."
 }

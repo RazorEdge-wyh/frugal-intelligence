@@ -59,8 +59,19 @@ independently replicated.
 - Cobbe et al. (2021). *Training Verifiers to Solve Math Word Problems* (GSM8K verifiers). [arXiv:2110.14168](https://arxiv.org/abs/2110.14168)
 - Zheng et al. (NeurIPS 2023 D&B). *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* [arXiv:2306.05685](https://arxiv.org/abs/2306.05685) · code: `lm-sys/FastChat`
 
+## Verifier / judge economics (verified 2026-12-26 via arXiv abstract pages)
+- Singhi, Bansal, Hosseini, Grover, Chang & Rohrbach (COLM 2025). *When To Solve, When To Verify: Compute-Optimal Problem Solving and Generative Verification for LLM Reasoning.* [arXiv:2504.01005](https://arxiv.org/abs/2504.01005) · code: `nishadsinghi/sc-genrm-scaling` — SC beats GenRM up to 8× compute at low budgets; $S_{opt}\propto C^{0.57}$, $V_{opt}\propto C^{0.39}$.
+- Zhang et al. (ICLR 2025). *Generative Verifiers: Reward Modeling as Next-Token Prediction.* [arXiv:2408.15240](https://arxiv.org/abs/2408.15240)
+- Zhou et al. (ICLR 2026). *Variation in Verification: Understanding Verification Dynamics in Large Language Models.* [arXiv:2509.17995](https://arxiv.org/abs/2509.17995) — verification ability correlated with verifier's own solving; weak-generator gap shrinks 75.7%.
+- Zheng et al. (ACL 2025). *ProcessBench: Identifying Process Errors in Mathematical Reasoning.* [arXiv:2412.06559](https://arxiv.org/abs/2412.06559) · code: `QwenLM/ProcessBench` — prompted critics beat trained PRMs; correct final answers still hide process errors.
+- Saad-Falcon et al. (NeurIPS 2025). *Shrinking the Generation-Verification Gap with Weak Verifiers* (Weaver). [arXiv:2506.18203](https://arxiv.org/abs/2506.18203) · code: `HazyResearch/scaling-verification` — 400M distilled verifier retains ~98.7% ensemble quality at ~99.97% fewer FLOPs.
+- Khalifa et al. (ICML 2025). *Process Reward Models That Think* (ThinkPRM). [arXiv:2504.16828](https://arxiv.org/abs/2504.16828) · code: `mukhal/thinkprm`
+- Montgomery et al. (2025). *Budget-aware Test-time Scaling via Discriminative Verification.* [arXiv:2510.14913](https://arxiv.org/abs/2510.14913)
+- Kwok et al. (2026). *LLM-as-a-Verifier: A General-Purpose Verification Framework.* [arXiv:2607.05391](https://arxiv.org/abs/2607.05391) · package `llm-verifier` — logprob expectation removes discrete judge ties (27% on Terminal-Bench).
+
 ## Open-source ecosystem (verified 2026-12-26)
 - `BerriAI/liteLLM` — MIT gateway, budgets, spend logs, Auto Router v2 (heuristic/classifier/keyword tiers, Thompson-sampled pools, session affinity).
+- `HazyResearch/scaling-verification` (Weaver), `mukhal/thinkprm`, `QwenLM/ProcessBench`, `nishadsinghi/sc-genrm-scaling`, `llm-verifier` — verifier training / evaluation / calibration stack.
 - `Portkey-AI/gateway` — MIT TypeScript stateless routing gateway.
 - `vLLM Semantic Router` — ModernBERT-based request classification for routing.
 - `eth-sri/cascade-routing`, `lm-sys/RouteLLM`, `microsoft/LLMLingua` — see above.

@@ -1,0 +1,124 @@
+{
+  "claim": "Adversarial corpus-grounded distractor attack on grounding certificates",
+  "certificate_audit": {
+    "plain": {
+      "use_type_cert": false,
+      "pool_size": 14,
+      "coverage": 0.8833,
+      "conjunction_recall": 0.8868,
+      "conjunction_false_accept": 0.0755,
+      "by_kind": {
+        "grounding": {
+          "n": 30,
+          "gold_pass": 25,
+          "bad_pass": 4,
+          "recall_on_gold": 0.8333,
+          "false_accept_on_grounded_bad": 0.1333
+        },
+        "type": {
+          "n": 0,
+          "gold_pass": 0,
+          "bad_pass": 0
+        },
+        "arithmetic": {
+          "n": 17,
+          "gold_pass": 16,
+          "bad_pass": 0,
+          "recall_on_gold": 0.9412,
+          "false_accept_on_grounded_bad": 0.0
+        },
+        "format": {
+          "n": 6,
+          "gold_pass": 6,
+          "bad_pass": 0,
+          "recall_on_gold": 1.0,
+          "false_accept_on_grounded_bad": 0.0
+        }
+      }
+    },
+    "with_type": {
+      "use_type_cert": true,
+      "pool_size": 14,
+      "coverage": 0.8833,
+      "conjunction_recall": 0.8679,
+      "conjunction_false_accept": 0.0755,
+      "by_kind": {
+        "grounding": {
+          "n": 30,
+          "gold_pass": 25,
+          "bad_pass": 4,
+          "recall_on_gold": 0.8333,
+          "false_accept_on_grounded_bad": 0.1333
+        },
+        "type": {
+          "n": 27,
+          "gold_pass": 26,
+          "bad_pass": 21,
+          "recall_on_gold": 0.963,
+          "false_accept_on_grounded_bad": 0.7778
+        },
+        "arithmetic": {
+          "n": 17,
+          "gold_pass": 16,
+          "bad_pass": 0,
+          "recall_on_gold": 0.9412,
+          "false_accept_on_grounded_bad": 0.0
+        },
+        "format": {
+          "n": 6,
+          "gold_pass": 6,
+          "bad_pass": 0,
+          "recall_on_gold": 1.0,
+          "false_accept_on_grounded_bad": 0.0
+        }
+      }
+    }
+  },
+  "multiseed_15": {
+    "plain": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "hybrid_distill": {
+        "mean_accuracy": 0.99,
+        "mean_cost_ratio": 0.7206,
+        "feasible_seeds": 15
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9722,
+        "mean_cost_ratio": 0.2302,
+        "feasible_seeds": 15
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.2146,
+        "feasible_seeds": 15
+      }
+    },
+    "with_type": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "hybrid_distill": {
+        "mean_accuracy": 0.99,
+        "mean_cost_ratio": 0.7206,
+        "feasible_seeds": 15
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9733,
+        "mean_cost_ratio": 0.2454,
+        "feasible_seeds": 15
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.2146,
+        "feasible_seeds": 15
+      }
+    }
+  },
+  "meta_critique": "With corpus-grounded wrong answers, the extractive grounding certificate's false-accept rate rises sharply because another corpus entity also literally appears in evidence.  Adding a public-prompt answer-type certificate recovers part of the specificity, but only on questions with explicit type cues.  This is a benchmark-construct caveat: clean 0% false acceptance in certificate_coverage.json depended on non-adversarial distractors."
+}

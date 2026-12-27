@@ -1,0 +1,396 @@
+{
+  "claim": "Single-model real-API architecture pilot (certificate-first + JSON-schema judge)",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "model": "openai",
+  "n_tasks": 10,
+  "direct_accuracy": 0.8,
+  "cert_first_accuracy": 0.8,
+  "mean_direct_tokens": 153.7,
+  "mean_cert_first_tokens": 345.4,
+  "certificate_accept_rate": 0.8,
+  "judge_call_rate": 0.2,
+  "judge_compliance_rate": 1.0,
+  "rows": [
+    {
+      "task_id": "t061",
+      "domain": "multi_hop",
+      "gold": "Apollo 11",
+      "direct_answer": "Apollo 11",
+      "direct_correct": true,
+      "direct_tokens": 153,
+      "cert_answers": [
+        "Apollo 11",
+        "Apollo 11"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "Apollo 11",
+      "cert_first_correct": true,
+      "cert_first_tokens": 324
+    },
+    {
+      "task_id": "t062",
+      "domain": "multi_hop",
+      "gold": "156",
+      "direct_answer": "178",
+      "direct_correct": false,
+      "direct_tokens": 163,
+      "cert_answers": [
+        "178",
+        "29"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": false
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": false
+          }
+        ]
+      ],
+      "cert_pass": [
+        false,
+        false
+      ],
+      "judge_used": true,
+      "judge_compliant": true,
+      "judge_verdict": "REJECT",
+      "judge_text": "{\n\"verdict\": \"REJECT\"\n}",
+      "judge_tokens": 95,
+      "chosen_answer": "29",
+      "cert_first_correct": false,
+      "cert_first_tokens": 438
+    },
+    {
+      "task_id": "t063",
+      "domain": "mixed_compute",
+      "gold": "193",
+      "direct_answer": "193",
+      "direct_correct": true,
+      "direct_tokens": 204,
+      "cert_answers": [
+        "193",
+        "193"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "arithmetic",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "arithmetic",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "193",
+      "cert_first_correct": true,
+      "cert_first_tokens": 426
+    },
+    {
+      "task_id": "t064",
+      "domain": "computation",
+      "gold": "495",
+      "direct_answer": "<495>",
+      "direct_correct": false,
+      "direct_tokens": 173,
+      "cert_answers": [
+        "<495>",
+        "<495>"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "arithmetic",
+            "passed": false
+          }
+        ],
+        [
+          {
+            "kind": "arithmetic",
+            "passed": false
+          }
+        ]
+      ],
+      "cert_pass": [
+        false,
+        false
+      ],
+      "judge_used": true,
+      "judge_compliant": true,
+      "judge_verdict": "REJECT",
+      "judge_text": "{\n\"verdict\": \"REJECT\"\n}",
+      "judge_tokens": 98,
+      "chosen_answer": "<495>",
+      "cert_first_correct": false,
+      "cert_first_tokens": 470
+    },
+    {
+      "task_id": "t065",
+      "domain": "factual",
+      "gold": "Linus Torvalds",
+      "direct_answer": "Linus Torvalds",
+      "direct_correct": true,
+      "direct_tokens": 145,
+      "cert_answers": [
+        "Linus Torvalds",
+        "Linus Torvalds"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "Linus Torvalds",
+      "cert_first_correct": true,
+      "cert_first_tokens": 308
+    },
+    {
+      "task_id": "t066",
+      "domain": "factual",
+      "gold": "Athens",
+      "direct_answer": "Athens",
+      "direct_correct": true,
+      "direct_tokens": 138,
+      "cert_answers": [
+        "Athens",
+        "Athens"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "Athens",
+      "cert_first_correct": true,
+      "cert_first_tokens": 294
+    },
+    {
+      "task_id": "t067",
+      "domain": "computation",
+      "gold": "377",
+      "direct_answer": "377",
+      "direct_correct": true,
+      "direct_tokens": 116,
+      "cert_answers": [
+        "377",
+        "377"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "arithmetic",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "arithmetic",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "377",
+      "cert_first_correct": true,
+      "cert_first_tokens": 250
+    },
+    {
+      "task_id": "t068",
+      "domain": "factual",
+      "gold": "Tim Berners-Lee",
+      "direct_answer": "Tim Berners-Lee",
+      "direct_correct": true,
+      "direct_tokens": 151,
+      "cert_answers": [
+        "Tim Berners-Lee",
+        "Tim Berners-Lee"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "Tim Berners-Lee",
+      "cert_first_correct": true,
+      "cert_first_tokens": 320
+    },
+    {
+      "task_id": "t069",
+      "domain": "mixed_factual",
+      "gold": "Ottawa",
+      "direct_answer": "Ottawa",
+      "direct_correct": true,
+      "direct_tokens": 155,
+      "cert_answers": [
+        "Ottawa",
+        "Ottawa"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "Ottawa",
+      "cert_first_correct": true,
+      "cert_first_tokens": 328
+    },
+    {
+      "task_id": "t070",
+      "domain": "factual",
+      "gold": "L. L. Zamenhof",
+      "direct_answer": "L. L. Zamenhof",
+      "direct_correct": true,
+      "direct_tokens": 139,
+      "cert_answers": [
+        "L. L. Zamenhof",
+        "L. L. Zamenhof"
+      ],
+      "certs": [
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "kind": "grounding",
+            "passed": true
+          }
+        ]
+      ],
+      "cert_pass": [
+        true,
+        true
+      ],
+      "judge_used": false,
+      "judge_compliant": false,
+      "judge_verdict": null,
+      "judge_text": null,
+      "judge_tokens": 0,
+      "chosen_answer": "L. L. Zamenhof",
+      "cert_first_correct": true,
+      "cert_first_tokens": 296
+    }
+  ],
+  "meta_critique": "One anonymous model in both arms: this validates the control loop, certificate parsers, constrained-verdict protocol and once-only real usage accounting, NOT a weak/frontier cost advantage.  Small n, exact-match grading, no price data."
+}

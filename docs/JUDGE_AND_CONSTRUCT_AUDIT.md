@@ -1,5 +1,16 @@
 # Second-order audit of external distillation
 
+> **Third-order correction (2026-12-26).** §1–§7 below remain a faithful record
+> of the second-order round, but `blind_short` was subsequently found to be a
+> **latent-oracle gate** (its acceptance probability is still conditioned on
+> `is_correct`, invariant to judge compute exponent α). All cost numbers below
+> were regenerated after the batched-sampling refactor (`blind_compare` =
+> 2.177×, `blind_short` = 0.798× / 0.454× `per_card`). The genuinely gold-free
+> `blind_coupled` judge, deterministic certificates, cheap student verifier,
+> and real constrained-output probe are documented in
+> [`THIRD_ORDER_AUDIT.md`](THIRD_ORDER_AUDIT.md) and Theorems 10–12 of
+> [`THEORY.md`](THEORY.md).
+
 This document records the falsification round that followed the initial
 cost-dominated result in [`EXTERNAL_DISTILLATION.md`](EXTERNAL_DISTILLATION.md).
 The initial result claimed 0.983 accuracy at 0.644× frontier cost.  Auditing

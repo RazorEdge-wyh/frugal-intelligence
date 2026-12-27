@@ -1,0 +1,538 @@
+{
+  "claim": "Literature-anchored calibration and Weaver-style cheap student verifier (Theorem 12)",
+  "anchors": [
+    "Singhi et al., COLM 2025, arXiv:2504.01005",
+    "Zhou et al., ICLR 2026, arXiv:2509.17995",
+    "Zheng et al., ACL 2025, arXiv:2412.06559",
+    "Saad-Falcon et al., NeurIPS 2025, arXiv:2506.18203"
+  ],
+  "L1_price_weighted_verification": {
+    "weak_sample_usd": 1.88e-05,
+    "frontier_judge_usd": 0.00059,
+    "frontier_solve_usd": 0.0029025,
+    "kappa_judge_over_weak_sample": 31.38,
+    "judge_over_frontier_solve": 0.2033,
+    "interpretation": "Under r=0.04, one frontier judge call costs ~31 cheap weak samples, but only ~0.203 of a full frontier solve.  The economic lever is NOT 'verification is cheaper than generation' in token terms; it is price arbitrage plus a ~4.9x cheaper frontier verdict than a full frontier generation.  This reconciles our result with Singhi et al. (COLM 2025), whose same-model GenRM has lambda >> 1 and therefore loses to self-consistency at low budgets.",
+    "sample_count_decomposition": {
+      "1": {
+        "accuracy": 0.95,
+        "mean_tokens": 636.0,
+        "judge_usd": 0.0013325,
+        "student_usd": 0.0,
+        "fallback_usd": 0.00147217,
+        "amortized_usd": 6.364583333333333e-05,
+        "fallback_rate": 0.55,
+        "cost_ratio_vs_strong": 0.8145,
+        "cost_feasible": true
+      },
+      "2": {
+        "accuracy": 0.9833,
+        "mean_tokens": 911.6,
+        "judge_usd": 0.00206537,
+        "student_usd": 0.0,
+        "fallback_usd": 0.00072588,
+        "amortized_usd": 6.364583333333333e-05,
+        "fallback_rate": 0.2667,
+        "cost_ratio_vs_strong": 0.6651,
+        "cost_feasible": true
+      },
+      "4": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1475.7,
+        "judge_usd": 0.00259837,
+        "student_usd": 0.0,
+        "fallback_usd": 0.000272,
+        "amortized_usd": 6.364583333333333e-05,
+        "fallback_rate": 0.1,
+        "cost_ratio_vs_strong": 0.6109,
+        "cost_feasible": true
+      },
+      "6": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "judge_usd": 0.00286487,
+        "student_usd": 0.0,
+        "fallback_usd": 0.00022421,
+        "amortized_usd": 6.364583333333333e-05,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.6667,
+        "cost_feasible": true
+      },
+      "10": {
+        "accuracy": 1.0,
+        "mean_tokens": 3165.3,
+        "judge_usd": 0.00308696,
+        "student_usd": 0.0,
+        "fallback_usd": 0.0,
+        "amortized_usd": 6.364583333333333e-05,
+        "fallback_rate": 0.0,
+        "cost_ratio_vs_strong": 0.6804,
+        "cost_feasible": true
+      }
+    }
+  },
+  "L2_student_verifier": {
+    "reliability_by_alpha": {
+      "rel=0.5_alpha=0.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1585.8,
+        "judge_usd": 0.0,
+        "student_usd": 9.635e-05,
+        "fallback_usd": 0.00063371,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.2333,
+        "cost_ratio_vs_strong": 0.7777,
+        "cost_feasible": true
+      },
+      "rel=0.5_alpha=0.25": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1665.8,
+        "judge_usd": 0.0,
+        "student_usd": 0.00010865,
+        "fallback_usd": 0.00088425,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.3333,
+        "cost_ratio_vs_strong": 0.874,
+        "cost_feasible": true
+      },
+      "rel=0.5_alpha=0.5": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1780.7,
+        "judge_usd": 0.0,
+        "student_usd": 0.00012505,
+        "fallback_usd": 0.00128583,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.4833,
+        "cost_ratio_vs_strong": 1.0298,
+        "cost_feasible": false
+      },
+      "rel=0.5_alpha=0.75": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1836.5,
+        "judge_usd": 0.0,
+        "student_usd": 0.00013257,
+        "fallback_usd": 0.00149504,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.5667,
+        "cost_ratio_vs_strong": 1.1101,
+        "cost_feasible": false
+      },
+      "rel=0.7_alpha=0.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1446.3,
+        "judge_usd": 0.0,
+        "student_usd": 7.38e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.6215,
+        "cost_feasible": true
+      },
+      "rel=0.7_alpha=0.25": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1585.8,
+        "judge_usd": 0.0,
+        "student_usd": 9.635e-05,
+        "fallback_usd": 0.00063371,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.2333,
+        "cost_ratio_vs_strong": 0.7777,
+        "cost_feasible": true
+      },
+      "rel=0.7_alpha=0.5": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1668.5,
+        "judge_usd": 0.0,
+        "student_usd": 0.00010933,
+        "fallback_usd": 0.00088425,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.3333,
+        "cost_ratio_vs_strong": 0.8742,
+        "cost_feasible": true
+      },
+      "rel=0.7_alpha=0.75": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1780.7,
+        "judge_usd": 0.0,
+        "student_usd": 0.00012505,
+        "fallback_usd": 0.00128583,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.4833,
+        "cost_ratio_vs_strong": 1.0298,
+        "cost_feasible": false
+      },
+      "rel=0.85_alpha=0.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1388.8,
+        "judge_usd": 0.0,
+        "student_usd": 6.355e-05,
+        "fallback_usd": 9.796e-05,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.0333,
+        "cost_ratio_vs_strong": 0.5678,
+        "cost_feasible": true
+      },
+      "rel=0.85_alpha=0.25": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1523.7,
+        "judge_usd": 0.0,
+        "student_usd": 8.61e-05,
+        "fallback_usd": 0.00046192,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.1667,
+        "cost_ratio_vs_strong": 0.7105,
+        "cost_feasible": true
+      },
+      "rel=0.85_alpha=0.5": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1639.3,
+        "judge_usd": 0.0,
+        "student_usd": 0.00010455,
+        "fallback_usd": 0.00080204,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.3,
+        "cost_ratio_vs_strong": 0.8426,
+        "cost_feasible": true
+      },
+      "rel=0.85_alpha=0.75": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1702.2,
+        "judge_usd": 0.0,
+        "student_usd": 0.00011343,
+        "fallback_usd": 0.00102458,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.3833,
+        "cost_ratio_vs_strong": 0.9284,
+        "cost_feasible": true
+      },
+      "rel=0.987_alpha=0.0": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1377.8,
+        "judge_usd": 0.0,
+        "student_usd": 6.082e-05,
+        "fallback_usd": 9.796e-05,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.0333,
+        "cost_ratio_vs_strong": 0.5673,
+        "cost_feasible": true
+      },
+      "rel=0.987_alpha=0.25": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.6216,
+        "cost_feasible": true
+      },
+      "rel=0.987_alpha=0.5": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1585.8,
+        "judge_usd": 0.0,
+        "student_usd": 9.635e-05,
+        "fallback_usd": 0.00063371,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.2333,
+        "cost_ratio_vs_strong": 0.7777,
+        "cost_feasible": true
+      },
+      "rel=0.987_alpha=0.75": {
+        "accuracy": 0.9667,
+        "mean_tokens": 1668.5,
+        "judge_usd": 0.0,
+        "student_usd": 0.00010933,
+        "fallback_usd": 0.00088425,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.3333,
+        "cost_ratio_vs_strong": 0.8742,
+        "cost_feasible": true
+      }
+    },
+    "amortisation": {
+      "1": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.07461875,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 27.3894,
+        "cost_feasible": false
+      },
+      "10": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.007461875000000001,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 2.89,
+        "cost_feasible": false
+      },
+      "60": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.0012436458333333336,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.6216,
+        "cost_feasible": true
+      },
+      "600": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 0.00012436458333333334,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.2133,
+        "cost_feasible": true
+      },
+      "6000": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "judge_usd": 0.0,
+        "student_usd": 7.448e-05,
+        "fallback_usd": 0.00023237,
+        "amortized_usd": 1.2436458333333334e-05,
+        "fallback_rate": 0.0833,
+        "cost_ratio_vs_strong": 0.1724,
+        "cost_feasible": true
+      }
+    },
+    "price_ratio": {
+      "0.02": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 4.841e-05,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 0.1809,
+          "cost_feasible": true
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 0.3578,
+          "cost_feasible": true
+        }
+      },
+      "0.04": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 9.683e-05,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 0.2262,
+          "cost_feasible": true
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 0.414,
+          "cost_feasible": true
+        }
+      },
+      "0.15": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 0.00036311,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 0.4758,
+          "cost_feasible": true
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 0.7231,
+          "cost_feasible": true
+        }
+      },
+      "0.3": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 0.00072621,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 0.8162,
+          "cost_feasible": true
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 1.1447,
+          "cost_feasible": false
+        }
+      },
+      "0.5": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 0.00121035,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 1.27,
+          "cost_feasible": false
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 1.7068,
+          "cost_feasible": false
+        }
+      },
+      "1.0": {
+        "student": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "judge_usd": 0.0,
+          "student_usd": 0.00242071,
+          "fallback_usd": 0.00023237,
+          "amortized_usd": 0.00012436458333333334,
+          "fallback_rate": 0.0833,
+          "cost_ratio_vs_strong": 2.4045,
+          "cost_feasible": false
+        },
+        "frontier_judge": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1818.9,
+          "judge_usd": 0.00083958,
+          "student_usd": 0.0,
+          "fallback_usd": 0.0003155,
+          "amortized_usd": 6.3645833333333325e-06,
+          "fallback_rate": 0.1167,
+          "cost_ratio_vs_strong": 3.1121,
+          "cost_feasible": false
+        }
+      }
+    },
+    "multiseed": {
+      "60": {
+        "student_mean_accuracy": 0.9855,
+        "student_mean_cost_ratio": 0.6229,
+        "student_feasible": 15,
+        "frontier_judge_mean_accuracy": 0.9833,
+        "frontier_judge_mean_cost_ratio": 0.4384,
+        "frontier_judge_feasible": 15,
+        "n_seeds": 15
+      },
+      "600": {
+        "student_mean_accuracy": 0.9855,
+        "student_mean_cost_ratio": 0.2146,
+        "student_feasible": 15,
+        "frontier_judge_mean_accuracy": 0.9833,
+        "frontier_judge_mean_cost_ratio": 0.4175,
+        "frontier_judge_feasible": 15,
+        "n_seeds": 15
+      }
+    }
+  },
+  "L3_process_error_proxy": {
+    "ideal_final_answer_only": {
+      "p_proc": 0.0,
+      "accuracy": 0.9833,
+      "mean_tokens": 2056.9,
+      "judge_usd": 0.00286487,
+      "student_usd": 0.0,
+      "fallback_usd": 0.00022421,
+      "amortized_usd": 6.364583333333333e-05,
+      "fallback_rate": 0.0833,
+      "cost_ratio_vs_strong": 0.6667,
+      "cost_feasible": true
+    },
+    "MATH_process_error_rate": {
+      "p_proc": 0.188,
+      "accuracy": 0.9833,
+      "mean_tokens": 2155.8,
+      "judge_usd": 0.00353112,
+      "student_usd": 0.0,
+      "fallback_usd": 0.000361,
+      "amortized_usd": 6.364583333333333e-05,
+      "fallback_rate": 0.1333,
+      "cost_ratio_vs_strong": 0.8262,
+      "cost_feasible": true
+    },
+    "midpoint": {
+      "p_proc": 0.351,
+      "accuracy": 0.9833,
+      "mean_tokens": 2249.7,
+      "judge_usd": 0.00410854,
+      "student_usd": 0.0,
+      "fallback_usd": 0.00054717,
+      "amortized_usd": 6.364583333333333e-05,
+      "fallback_rate": 0.2,
+      "cost_ratio_vs_strong": 0.9909,
+      "cost_feasible": true
+    },
+    "OmniMATH_process_error_rate": {
+      "p_proc": 0.518,
+      "accuracy": 0.9833,
+      "mean_tokens": 2411.5,
+      "judge_usd": 0.00510792,
+      "student_usd": 0.0,
+      "fallback_usd": 0.00086275,
+      "amortized_usd": 6.364583333333333e-05,
+      "fallback_rate": 0.3167,
+      "cost_ratio_vs_strong": 1.2721,
+      "cost_feasible": false
+    }
+  },
+  "L4_weak_error_detectability": {
+    "0.6": {
+      "weak_distractor_false_accept": 0.0,
+      "strong_distractor_false_accept": 0.0
+    },
+    "1.0": {
+      "weak_distractor_false_accept": 0.0,
+      "strong_distractor_false_accept": 0.0
+    }
+  },
+  "meta_critique": "Our earlier claim that verification is cheaper than generation conflated token counts with dollars: under r=0.04 one frontier judge call costs ~31 weak samples, and is economic only because it costs ~0.19 of a full frontier solve.  A Weaver-style distilled student verifier removes the frontier-price floor of Theorem 9, but trades it for offline build amortisation and student reliability; our student's capability is a world parameter, not trained weights.  ProcessBench's process-error rate cannot be measured on this final-answer benchmark and is only probed as a conservative capability discount."
+}

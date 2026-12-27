@@ -12,14 +12,19 @@ request.
 > evidence about *accounting, control logic and feasibility boundaries*, not
 > empirical measurements of named real models.
 >
-> **Important revision (second-order audit).** The main numbers below use the
-> legacy `oracle_leaky` judge, which reads `task.answer` and is **not
-> deployable**.  After removing that leak, an honest solve-and-compare judge
-> costs **2.107×** and fails cost dominance; an optimistic short blind judge
-> survives at **0.728×** (or **0.401×** under `per_card` build cost) but
-> requires judge input ≤ ~420–560 tokens.  See
-> [`JUDGE_AND_CONSTRUCT_AUDIT.md`](JUDGE_AND_CONSTRUCT_AUDIT.md) for the full
-> boundary map and the corrected Theorem 9.
+> **Important revision (second- and third-order audits).** The main numbers
+> below use the legacy `oracle_leaky` judge, which reads `task.answer` and is
+> **not deployable**.  The second-order audit removed that leak; the third-order
+> audit then found that `blind_short` still conditioned its verdict on
+> `is_correct` (a latent-oracle gate).  All cost-dominated numbers below were
+> regenerated after the batched-sampling refactor: honest solve-and-compare
+> costs **2.177×** and fails; `blind_short` gives **0.798×** (0.454× under
+> `per_card`); the fully gold-free `blind_coupled` judge survives only for
+> compute exponent α≤0.25.  The strongest surviving mechanisms are
+> `cert_first_distill` and `distilled_verifier_distill`.
+> See [`JUDGE_AND_CONSTRUCT_AUDIT.md`](JUDGE_AND_CONSTRUCT_AUDIT.md),
+> [`THIRD_ORDER_AUDIT.md`](THIRD_ORDER_AUDIT.md), and Theorems 10–12 in
+> [`THEORY.md`](THEORY.md).
 
 ---
 

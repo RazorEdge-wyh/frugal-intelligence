@@ -145,6 +145,58 @@ Final measured state:
     `blind_short`'s cheap discriminative verdict presupposes a
     **verifier-adapted** frontier model, not an arbitrary off-the-shelf one.
     The probe is too small to quantify real judge accuracy.
+21. **Latent-oracle gate in `blind_short` (corrected, third-order)**
+    (`results/judge_compute_audit.json`): even after removing literal
+    `task.answer` access, `blind_short`'s verdict probability was conditioned
+    on `is_correct`. Its sensitivity is invariant to the judge's compute
+    exponent (0.6667 at α=0 and α=1), while the honest `blind_coupled` judge
+    drops 0.750 → 0.100. A genuinely gold-free short judge is feasible over 15
+    seeds only for α≤0.25 (0.990 @ 0.742×); α=0.5 gives 2/15 and α≥0.75 gives
+    0/15. Under 11 simultaneous world perturbations, honest judging survives
+    **4/32** worlds (latent-oracle gate: 11/32).
+22. **Sample-count theorem corrected**
+    (`results/literature_anchored_audit.json`, L1): our first draft of Theorem
+    10.2 claimed increasing weak samples $n$ can never help under honest
+    judging. Falsified: at α=0.25, $n=1\to4$ improves cost from 0.815× to
+    0.611× before rising to 0.680× at $n=10$; the corrected condition is
+    $q(1-q)^n > C_J/C_F$ (marginal fallback saving vs marginal judge spend).
+23. **Price-weighted verification ratio** (`results/literature_anchored_audit.json`,
+    L1): at $r=0.04$, one frontier judge call costs **31.38×** one cheap weak
+    sample (but only 0.203× a full frontier solve). Verification is *not*
+    cheaper than weak generation; results depend on cross-tier price arbitrage,
+    reconciling with Singhi et al. (COLM 2025), whose same-tier GenRM loses to
+    self-consistency at low budgets.
+24. **Certificate false acceptance is distractor-dependent**
+    (`results/adversarial_certificate_attack.json`): the 0% false-accept rate
+    in `certificate_coverage.json` used non-adversarial hash/numeric
+    distractors. With corpus-grounded wrong answers, grounding false-accept
+    rises to 7.0%; a type certificate has 0.778 false-accept on its 27 active
+    items. Grounding certificates are sound only on extractive, low-collision
+    answer spaces.
+25. **Student verifier is a cost/reliability model, not trained weights**
+    (`results/literature_anchored_audit.json`, L2): `VerifierBank` charges
+    offline teacher labels and `DistilledVerifierDistill` uses a world-model
+    correctness parameter $\kappa_s$, not a trained 400M cross-encoder. Its
+    advantage appears only after traffic amortisation ($N\gtrsim300$); at
+    $N=60$ the frontier judge is cheaper (0.438× vs 0.623×).
+26. **Process-error blindness is unmeasured** (`results/literature_anchored_audit.json`,
+    L3/L4): ProcessBench reports correct final answers hiding process errors at
+    rates up to 51.8% on Omni-MATH. Our benchmark grades final answers only;
+    a conservative capability discount fails cost dominance at $p_{proc}=0.518$
+    (1.272×). Our distractor model also cannot reproduce Zhou et al.'s
+    "weak-generator errors are easier to detect" finding (0.000 false accept
+    for both weak- and strong-style distractors).
+27. **Wall-clock time is a distinct axis** (`results/latency_accounting.json`):
+    under an explicit throughput/overhead model, serialised multi-sample
+    verification is 3.5–8.4× slower than a single frontier call even when it
+    is cheaper. Parallel batching reduces this to 1.9–3.3× at ~0.06× extra
+    cheap-tier cost; real HTTP/queueing latency is not measured.
+28. **Real short-judge compliance is prompt-design sensitive**
+    (`results/real_judge_probe_v2.json`): the earlier 0/4 compliance failure
+    became 4/4 compliance and 4/4 correct verdicts under strict JSON schema at
+    62.8 in + 11.0 out tokens. This reverses the earlier qualitative pessimism
+    about short verdicts, but on only 2 paired tasks from one anonymous
+    endpoint; α remains the binding constraint (`results/real_probe_calibration.json`).
 
 ---
 
@@ -179,8 +231,42 @@ models. Therefore:
 
 The anonymous Pollinations smoke endpoint validated real HTTP usage accounting
 and citation normalisation (`results/real_smoke/`), but a 20-task pilot failed
-with HTTP 402 `FREE_LIMIT`. No real weak-vs-strong empirical claim is made in
-this repository without user-supplied API credentials.
+with HTTP 402 `FREE_LIMIT`. The completed 10-task single-model certificate-first
+pilot (`results/real_cert_first_pilot.json`) validated parsers, strict JSON
+verdicts (2/2) and once-only real usage accounting, but achieved **0.80 vs 0.80
+accuracy at 2.25× tokens** (2/2 correct rejections, 0/2 recoveries). No real
+weak-vs-strong empirical claim is made in this repository without user-supplied
+API credentials; `/models` currently exposes only one anonymous model.
+
+Sixth-order stress (`results/detectability_stress.json`) adds another boundary:
+`Task.detectability` is an **exogenous latent** modelling Zhou et al.'s
+weak-error detectability effect, not a measured property of named models. Under
+the stacked hostile regime (zero compliance + miscalibration + `det=0.00`),
+every architecture except `cost_router` loses cost dominance (0/15) and
+`cost_router` sits at 0.974× (10/15). Cost dominance is therefore conditional
+on at least one of exact-certificate coverage, calibrated weak confidence, or
+detectable errors — never unconditional.
+
+Seventh-order stratification (`results/certificate_mix_phase.json`) adds a
+pre-deployment observable boundary: define $\pi_0$ as the share of traffic
+with **no applicable public-prompt predicate** (exact or attribution). On the
+benchmark mix ($\pi_0=7/60$), `cost_router` reaches 0.9800 @ 0.195× (15/15),
+but on 20 fresh independent certificate-free OOD tasks it collapses to
+0.8233 @ 1.516× (0/15) while every other architecture is 0/15. A recycled
+7-task `none_only` cohort had falsely suggested 15/15 @ 0.736×; both results
+are retained. Exact-certificate share alone is **not** predictive: `exact_only`
+and `attribution_only` both succeed at ≈0.13× under mid detectability.
+
+Eighth- and ninth-order stress (`results/correlation_phase.json`,
+`results/coverage_gated_defence.json`) add a soundness boundary on
+$k$-sample agreement: unguarded consensus is sound only if the wrong-answer
+collision rate $q$ satisfies $(1-p_L)q^{k-1}<\epsilon$ (Theorem 15). With a
+stable misconception on certificate-free traffic, `type` predicates initially
+accepted `gold ± Δ` as sole proof and produced **0.3433 @ 0.284× (0/15)**
+vs frontier 0.8067; after demoting `type` to a consistency filter, accuracy
+recovers to 0.8133 but cost rises to **1.595× (0/15)** — there is no cheap
+signal on $\mathcal{X}_0$. On `benchmark_systematic_hostile` even the repaired
+router falls to 0.7245 @ 0.705× (0/15).
 
 To turn this into empirical evidence for a specific deployment, run
 `experiments/run_real_models.py` with your own model pair and report:

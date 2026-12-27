@@ -1,0 +1,212 @@
+{
+  "claim": "Ninth-order constructive response: coverage-gated consensus",
+  "conditions": [
+    [
+      "benchmark_clean",
+      "bench",
+      false,
+      0.0,
+      0.0
+    ],
+    [
+      "benchmark_systematic_hostile",
+      "bench",
+      true,
+      0.8,
+      0.5
+    ],
+    [
+      "attribution_clean",
+      "attrib",
+      false,
+      0.0,
+      0.0
+    ],
+    [
+      "attribution_systematic_hostile",
+      "attrib",
+      true,
+      0.8,
+      0.5
+    ],
+    [
+      "ood_none_clean",
+      "ood",
+      false,
+      0.0,
+      0.0
+    ],
+    [
+      "ood_none_systematic",
+      "ood",
+      false,
+      0.8,
+      0.5
+    ]
+  ],
+  "results": {
+    "benchmark_clean": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9767,
+        "mean_cost_ratio": 0.2178,
+        "feasible_seeds": 15
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.9733,
+        "mean_cost_ratio": 0.2954,
+        "feasible_seeds": 15
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.96,
+        "mean_cost_ratio": 0.4545,
+        "feasible_seeds": 15
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9589,
+        "mean_cost_ratio": 0.535,
+        "feasible_seeds": 15
+      }
+    },
+    "benchmark_systematic_hostile": {
+      "direct_strong": {
+        "mean_accuracy": 0.86,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.7245,
+        "mean_cost_ratio": 0.7048,
+        "feasible_seeds": 0
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.7555,
+        "mean_cost_ratio": 0.8218,
+        "feasible_seeds": 1
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9,
+        "mean_cost_ratio": 1.1081,
+        "feasible_seeds": 0
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.8911,
+        "mean_cost_ratio": 1.3768,
+        "feasible_seeds": 0
+      }
+    },
+    "attribution_clean": {
+      "direct_strong": {
+        "mean_accuracy": 0.8633,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9844,
+        "mean_cost_ratio": 0.1366,
+        "feasible_seeds": 15
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.9844,
+        "mean_cost_ratio": 0.1366,
+        "feasible_seeds": 15
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9689,
+        "mean_cost_ratio": 0.4343,
+        "feasible_seeds": 15
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.96,
+        "mean_cost_ratio": 0.5362,
+        "feasible_seeds": 15
+      }
+    },
+    "attribution_systematic_hostile": {
+      "direct_strong": {
+        "mean_accuracy": 0.8422,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.6967,
+        "mean_cost_ratio": 0.6994,
+        "feasible_seeds": 0
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.6967,
+        "mean_cost_ratio": 0.6994,
+        "feasible_seeds": 0
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.8822,
+        "mean_cost_ratio": 1.1259,
+        "feasible_seeds": 3
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.8611,
+        "mean_cost_ratio": 1.4244,
+        "feasible_seeds": 0
+      }
+    },
+    "ood_none_clean": {
+      "direct_strong": {
+        "mean_accuracy": 0.8067,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.8233,
+        "mean_cost_ratio": 1.5157,
+        "feasible_seeds": 0
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.8233,
+        "mean_cost_ratio": 1.5157,
+        "feasible_seeds": 0
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.8233,
+        "mean_cost_ratio": 1.5157,
+        "feasible_seeds": 0
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.8433,
+        "mean_cost_ratio": 1.604,
+        "feasible_seeds": 0
+      }
+    },
+    "ood_none_systematic": {
+      "direct_strong": {
+        "mean_accuracy": 0.8067,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0
+      },
+      "cost_router": {
+        "mean_accuracy": 0.8133,
+        "mean_cost_ratio": 1.5952,
+        "feasible_seeds": 0
+      },
+      "coverage_gated_router": {
+        "mean_accuracy": 0.8133,
+        "mean_cost_ratio": 1.5952,
+        "feasible_seeds": 0
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.8133,
+        "mean_cost_ratio": 1.5952,
+        "feasible_seeds": 0
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.8267,
+        "mean_cost_ratio": 1.6178,
+        "feasible_seeds": 0
+      }
+    }
+  },
+  "meta_critique": "Gating consensus on predicate applicability removes the stable-misconception false-accept channel on certificate-free traffic, but cannot create a cheap signal where none exists: on X0 the coverage-gated router must escalate and therefore pays near or above frontier cost. The fix trades catastrophic inaccuracy for expensive correctness, not for a new cost-dominance regime."
+}

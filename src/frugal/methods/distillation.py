@@ -16,6 +16,9 @@ All teacher calls are charged to the ledger at frontier prices.
 
 from __future__ import annotations
 
+from collections import Counter
+
+from ..certificates import check_all, clears_sound_certificates
 from ..formats import EvidenceBlock, render_contract, render_evidence
 from ..methods.base import Method, MethodContext
 from ..methods.exo import triage
@@ -127,15 +130,21 @@ class OnlineTeacherVerify(_DistillBase):
         judge_output_scale = float(ctx.params.get("judge_output_scale", 1.0))
         judge_capability = float(ctx.params.get("judge_capability", 1.0))
         judge_difficulty_decay = float(ctx.params.get("judge_difficulty_decay", 0.0))
+        judge_compute_alpha = float(ctx.params.get("judge_compute_alpha", 0.0))
 
-        best = ""
-        best_conf = -1.0
-        for i in range(n_samples):
-            resp = ctx.call_model(
+        # Generate all cheap samples first (batchable / parallelisable), then
+        # arbitrate.  Event order matches a real batched deployment.
+        samples = [
+            ctx.call_model(
                 ctx.weak, prompt, stage="sample_weak", boost=boost,
                 attempt=i, temperature=0.0 if i == 0 else 0.4,
                 thinking_tokens=-40,
             )
+            for i in range(n_samples)
+        ]
+        best = ""
+        best_conf = -1.0
+        for i, resp in enumerate(samples):
             ans = self.final_line(resp.text)
             if ctx.strong is None:
                 if resp.confidence > best_conf:
@@ -152,6 +161,8 @@ class OnlineTeacherVerify(_DistillBase):
                     "judge_output_scale": judge_output_scale,
                     "judge_capability": judge_capability,
                     "judge_difficulty_decay": judge_difficulty_decay,
+                    "judge_compute_alpha": judge_compute_alpha,
+                    "detectability_weight": float(ctx.params.get("detectability_weight", 0.0)),
                     "attempt": i,
                 },
             )
@@ -221,6 +232,8 @@ class AdaptiveJudgeDistill(_DistillBase):
                 meta={"teacher": True, "judge_mode": judge_mode,
                       "teacher_input_tokens": t_in, "teacher_output_tokens": t_out,
                       "judge_capability": float(ctx.params.get("judge_capability", 1.0)),
+                      "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.0)),
+                      "detectability_weight": float(ctx.params.get("detectability_weight", 0.0)),
                       "attempt": i},
             )
             if ok:
@@ -276,6 +289,146 @@ class ToolOracleDistill(_DistillBase):
             and best_conf < conf_thr
             and bool(ctx.params.get("confidence_fallback", True))
         ):
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        return best
+
+
+class CertFirstDistill(_DistillBase):
+    """Verifier-first generation with deterministic public-prompt certificates.
+
+    Candidate answers are accepted only when *every* applicable certificate
+    (arithmetic / format / grounding) passes.  No frontier judge inspects a
+    candidate.  If no certificate is applicable or none passes, the method
+    either accepts the highest-confidence weak sample (``cert_fallback =
+    'confidence'``) or escalates to a frontier solve / honest short judge.
+    """
+
+    name = "cert_first_distill"
+
+    def solve(self, ctx: MethodContext) -> str:
+        prompt, boost = self.assemble(ctx)
+        n_samples = int(ctx.params.get("n_samples", 4))
+        conf_thr = float(ctx.params.get("confidence_threshold", 0.75))
+        fallback = str(ctx.params.get("cert_fallback", "confidence"))
+        # Retrieved docs are already billed in assemble(); reuse by id.
+        by_id = {d.id: d for d in ctx.retriever.documents}
+        docs = [by_id[i] for i in ctx.last_retrieved if i in by_id]
+
+        best, best_conf = "", -1.0
+        candidates: list[str] = []
+        cleared: list[str] = []
+        min_agree = max(1, int(ctx.params.get("cert_min_agree", 1)))
+        ground_top = ctx.params.get("grounding_top_sentences")
+        cert_kwargs = {
+            "include_type": bool(ctx.params.get("use_type_cert", False)),
+            **({"grounding_top_sentences": int(ground_top)} if ground_top is not None else {}),
+        }
+        for i in range(n_samples):
+            resp = ctx.call_model(
+                ctx.weak, prompt, stage="sample_weak", boost=boost,
+                attempt=i, temperature=0.0 if i == 0 else 0.4,
+                thinking_tokens=-40,
+            )
+            ans = self.final_line(resp.text)
+            candidates.append(ans)
+            if resp.confidence > best_conf:
+                best, best_conf = ans, resp.confidence
+            certs = check_all(
+                ctx.task.prompt, ans, docs, ctx.tools, ctx.ledger, **cert_kwargs,
+            )
+            if clears_sound_certificates(certs):
+                cleared.append(ans)
+        if cleared:
+            # Lazy import avoids a circular import with frugal.eval.runner.
+            from ..eval.runner import normalize_answer
+            counts = Counter(normalize_answer(a) for a in cleared)
+            consensus, votes = counts.most_common(1)[0]
+            if votes >= min_agree:
+                return next(a for a in cleared if normalize_answer(a) == consensus)
+
+        if fallback == "frontier_solve" and ctx.strong is not None:
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        if fallback == "judge" and ctx.strong is not None:
+            judge_mode = str(ctx.params.get("judge_mode", "blind_coupled"))
+            for i, ans in enumerate(candidates):
+                ok, _ = ctx.call_verifier(
+                    ctx.strong, ans, oracle=False,
+                    meta={"teacher": True, "judge_mode": judge_mode,
+                          "teacher_input_tokens": int(ctx.params.get("teacher_input_tokens", 140)),
+                          "teacher_output_tokens": int(ctx.params.get("teacher_output_tokens", 24)),
+                          "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.0)),
+                          "detectability_weight": float(ctx.params.get("detectability_weight", 0.0)),
+                          "judge_capability": float(ctx.params.get("judge_capability", 1.0)),
+                          "attempt": i},
+                )
+                if ok:
+                    return ans
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        if (
+            fallback == "confidence"
+            and ctx.strong is not None
+            and best_conf < conf_thr
+            and bool(ctx.params.get("confidence_fallback", False))
+        ):
+            resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
+            return self.final_line(resp.text)
+        return best
+
+
+class DistilledVerifierDistill(_DistillBase):
+    """Offline teacher-labelled cheap student verifier (Weaver-style).
+
+    The frontier teacher is paid *once* offline to produce verdict labels
+    (``VerifierBank``, amortised over ``distill_n_uses``).  Online, an honest
+    gold-free agreement verdict is emitted by the *cheap* tier at cheap prices,
+    so Theorem 9's frontier-price floor no longer binds.  Student reliability
+    is an explicit world parameter; a frontier fallback is used only when all
+    candidates are rejected.
+    """
+
+    name = "distilled_verifier_distill"
+
+    def solve(self, ctx: MethodContext) -> str:
+        prompt, boost = self.assemble(ctx)
+        n_samples = int(ctx.params.get("n_samples", 4))
+        t_in = int(ctx.params.get("teacher_input_tokens", 140))
+        t_out = int(ctx.params.get("teacher_output_tokens", 24))
+        alpha = float(ctx.params.get("judge_compute_alpha", 0.25))
+        cap = float(ctx.params.get("judge_capability", 1.0))
+        if ctx.verifier_bank is not None:
+            cap *= float(ctx.verifier_bank.student_reliability)
+        samples = [
+            ctx.call_model(
+                ctx.weak, prompt, stage="sample_weak", boost=boost,
+                attempt=i, temperature=0.0 if i == 0 else 0.4,
+                thinking_tokens=-40,
+            )
+            for i in range(n_samples)
+        ]
+        best, best_conf = "", -1.0
+        for i, resp in enumerate(samples):
+            ans = self.final_line(resp.text)
+            if resp.confidence > best_conf:
+                best, best_conf = ans, resp.confidence
+            ok, _ = ctx.call_verifier(
+                ctx.weak, ans, oracle=False,
+                meta={
+                    "student_verifier": True,
+                    "judge_mode": "blind_coupled",
+                    "teacher_input_tokens": t_in,
+                    "teacher_output_tokens": t_out,
+                    "judge_compute_alpha": alpha,
+                    "detectability_weight": float(ctx.params.get("detectability_weight", 0.0)),
+                    "judge_capability": cap,
+                    "attempt": i,
+                },
+            )
+            if ok:
+                return ans
+        if bool(ctx.params.get("teacher_fallback", True)) and ctx.strong is not None:
             resp = ctx.call_model(ctx.strong, ctx.task.prompt, stage="teacher_fallback")
             return self.final_line(resp.text)
         return best

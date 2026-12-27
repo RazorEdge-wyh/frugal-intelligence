@@ -12,6 +12,7 @@ from .accounting import TokenLedger
 from .eval.metrics import summarize
 from .eval.runner import ExperimentConfig, ExperimentRunner, load_benchmark, load_corpus, load_skills
 from .methods import METHODS
+from .planner import PlanInput, recommend
 
 
 def doctor(root: Path) -> int:
@@ -95,10 +96,19 @@ def main() -> None:
     b.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
     d = sub.add_parser("doctor-root")
     d.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
+    p = sub.add_parser("plan", help="screen architectures using Theorem 13")
+    for fld in PlanInput.__dataclass_fields__.values():
+        p.add_argument(f"--{fld.name.replace('_', '-')}",
+                       type=type(fld.default), default=fld.default)
     args = ap.parse_args()
     root = Path(getattr(args, "root", Path(__file__).resolve().parents[2]))
     if args.cmd in ("doctor", "doctor-root"):
         raise SystemExit(doctor(root))
+    if args.cmd == "plan":
+        inp = PlanInput(**{k: getattr(args, k) for k in PlanInput.__dataclass_fields__})
+        out = recommend(inp)
+        print(json.dumps(out, indent=2))
+        return 0
     raise SystemExit(benchmark(root, args))
 
 

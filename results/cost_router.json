@@ -1,0 +1,949 @@
+{
+  "claim": "Dev-tuned cost-aware adaptive router (Theorem 13 cascade)",
+  "dev_tuned_params": {
+    "confidence_threshold": 0.65,
+    "agree_min": 2,
+    "use_student": true,
+    "use_judge": true,
+    "allow_frontier": true
+  },
+  "dev_trials": [
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.3434,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2003,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.3282,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1685,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.3035,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1254,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.2946,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.354,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.211,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.3538,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1756,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.95,
+      "cost_ratio": 0.3071,
+      "feasible": true,
+      "score": 0.95
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.129,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.3131,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.65,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4095,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2323,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4022,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1899,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.3483,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1361,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.3473,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4095,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2323,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4022,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1899,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.3483,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1361,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.3473,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.8,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.46,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2643,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4492,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2183,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4163,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1502,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9,
+      "cost_ratio": 0.4196,
+      "feasible": true,
+      "score": 0.9
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.46,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2643,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4492,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2183,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4163,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1502,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9,
+      "cost_ratio": 0.4196,
+      "feasible": true,
+      "score": 0.9
+    },
+    {
+      "params": {
+        "confidence_threshold": 0.95,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4858,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.275,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4714,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2255,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.435,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1537,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9,
+      "cost_ratio": 0.4348,
+      "feasible": true,
+      "score": 0.9
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 2,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.4858,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.275,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9167,
+      "cost_ratio": 0.4714,
+      "feasible": true,
+      "score": 0.9167
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": true,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.2255,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9333,
+      "cost_ratio": 0.435,
+      "feasible": true,
+      "score": 0.9333
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": true,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.1537,
+      "feasible": true,
+      "score": 0.8667
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": true
+      },
+      "accuracy": 0.9,
+      "cost_ratio": 0.4348,
+      "feasible": true,
+      "score": 0.9
+    },
+    {
+      "params": {
+        "confidence_threshold": 1.01,
+        "agree_min": 3,
+        "use_student": false,
+        "use_judge": false,
+        "allow_frontier": false
+      },
+      "accuracy": 0.8667,
+      "cost_ratio": 0.083,
+      "feasible": true,
+      "score": 0.8667
+    }
+  ],
+  "test_15seed": {
+    "direct_strong": {
+      "mean_accuracy": 0.88,
+      "mean_cost_ratio": 1.0,
+      "feasible_seeds": 0,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 0.0,
+        "teacher_fallback": 0.0
+      }
+    },
+    "cost_router": {
+      "mean_accuracy": 0.9789,
+      "mean_cost_ratio": 0.2015,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 0.0878,
+        "teacher_verify": 0.0667,
+        "teacher_fallback": 0.0578
+      }
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.9822,
+      "mean_cost_ratio": 0.3144,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 0.2756,
+        "teacher_fallback": 0.0756
+      }
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.9855,
+      "mean_cost_ratio": 0.6229,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 1.0,
+        "teacher_verify": 0.0,
+        "teacher_fallback": 0.0867
+      }
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.99,
+      "mean_cost_ratio": 0.7415,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 1.0,
+        "teacher_fallback": 0.0756
+      }
+    }
+  },
+  "ood_15seed": {
+    "direct_strong": {
+      "mean_accuracy": 0.804,
+      "mean_cost_ratio": 1.0,
+      "feasible_seeds": 0,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 0.0,
+        "teacher_fallback": 0.0
+      }
+    },
+    "cost_router": {
+      "mean_accuracy": 0.9433,
+      "mean_cost_ratio": 0.5615,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 0.3493,
+        "teacher_verify": 0.278,
+        "teacher_fallback": 0.2493
+      }
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.9493,
+      "mean_cost_ratio": 0.6806,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 0.5867,
+        "teacher_fallback": 0.224
+      }
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.94,
+      "mean_cost_ratio": 0.7562,
+      "feasible_seeds": 15,
+      "escalation_rates": {
+        "student_verify": 1.0,
+        "teacher_verify": 0.0,
+        "teacher_fallback": 0.2153
+      }
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.9633,
+      "mean_cost_ratio": 0.9911,
+      "feasible_seeds": 9,
+      "escalation_rates": {
+        "student_verify": 0.0,
+        "teacher_verify": 1.0,
+        "teacher_fallback": 0.1927
+      }
+    }
+  },
+  "meta_critique": "Thresholds are tuned on 60 DEV tasks with the same mechanistic provider and frozen before TEST/OOD evaluation. OOD uses teacher artefacts built on DEV prompts, so it also tests artefact transfer. The provider's solve probability remains latent-difficulty driven, so results validate routing logic, not real-LLM semantic transfer."
+}

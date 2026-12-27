@@ -134,11 +134,21 @@ class ExperimentConfig:
     output_weight: float = 1.0
     # Optional amortised teacher bank (external distillation).
     distillate_bank: Any = None
+    # Optional amortised offline teacher-labelled student verifier (Weaver-style).
+    verifier_bank: Any = None
     distill_n_uses: int = 1
     # Correlation across repeated samples of the same model on one task.
     sample_rho: float = 0.0
+    # Probability of a stable misconception (same wrong answer across attempts).
+    systematic_error: float = 0.0
+    # Weak<->strong latent task-difficulty correlation (Gaussian copula).
+    copula_rho: float = 0.55
     # Weak-model confidence miscalibration (0 = calibrated).
     weak_confidence_bias: float = 0.0
+    # Adversarial corpus-grounded distractors (attacks grounding certificates).
+    adversarial_distractor: bool = False
+    adversarial_pool: tuple[str, ...] = ()
+    adversarial_by_task: dict[str, str] = field(default_factory=dict)
 
 
 class ExperimentRunner:
@@ -157,9 +167,18 @@ class ExperimentRunner:
         # streams remain distinct via model_id.
         self.weak = self.cfg.weak_provider or SimulatedProvider(
             self.cfg.weak_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho,
-            confidence_bias=self.cfg.weak_confidence_bias)
+            systematic_error=self.cfg.systematic_error,
+            copula_rho=self.cfg.copula_rho,
+            confidence_bias=self.cfg.weak_confidence_bias,
+            adversarial_distractor=self.cfg.adversarial_distractor,
+            adversarial_pool=self.cfg.adversarial_pool,
+            adversarial_by_task=self.cfg.adversarial_by_task,
+            verifier_teacher_profile=(
+                self.cfg.strong_profile if self.cfg.verifier_bank is not None else None
+            ))
         self.strong = self.cfg.strong_provider or SimulatedProvider(
-            self.cfg.strong_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho)
+            self.cfg.strong_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho,
+            copula_rho=self.cfg.copula_rho)
         self.tools = ToolRegistry()
         self.cache = PlanCache()
         self._strong_label = self.strong.model_id.lower()
@@ -218,6 +237,7 @@ class ExperimentRunner:
                 params=extra,
                 compressor=compressor,
                 distillate_bank=self.cfg.distillate_bank,
+                verifier_bank=self.cfg.verifier_bank,
             )
             answer = method.solve(ctx)
             env.spent_tokens += ledger.strict_tokens
@@ -233,9 +253,14 @@ class ExperimentRunner:
             # Only methods that actually consumed a teacher artefact pay the
             # amortised build cost ("who uses, who pays").
             used_distillate = any(e.stage == "distill_card" for e in ledger.entries)
+            used_student_verifier = any(e.stage == "student_verify" for e in ledger.entries)
             amortized = (
                 self.cfg.distillate_bank.amortized_usd(self.cfg.distill_n_uses)
                 if (self.cfg.distillate_bank is not None and used_distillate)
+                else 0.0
+            ) + (
+                self.cfg.verifier_bank.amortized_usd(self.cfg.distill_n_uses)
+                if (self.cfg.verifier_bank is not None and used_student_verifier)
                 else 0.0
             )
             meta = {
@@ -243,6 +268,7 @@ class ExperimentRunner:
                 "amortized_usd": amortized,
                 "cost_usd_allin": ledger.cost_usd + amortized,
                 "used_distillate": used_distillate,
+                "used_student_verifier": used_student_verifier,
                 "strong_called": strong_called,
                 "cache_hit": any(e.stage == "cache" for e in ledger.entries),
                 "breakdown": ledger.snapshot(),

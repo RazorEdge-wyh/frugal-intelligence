@@ -4,9 +4,10 @@ from .base import Environment, Method, MethodContext, PublicTask
 from .cot_external import ExternalCoT
 from .direct import DirectStrong, DirectWeak
 from .distillation import (
-    AdaptiveJudgeDistill, HybridDistill, OfflineDistill,
-    OnlineTeacherVerify, ToolOracleDistill,
+    AdaptiveJudgeDistill, CertFirstDistill, DistilledVerifierDistill,
+    HybridDistill, OfflineDistill, OnlineTeacherVerify, ToolOracleDistill,
 )
+from .cost_router import CostAwareRouter, CoverageGatedRouter, RobustCostRouter
 from .exo import EXO, EXOCompressed
 from .learned_router import BudgetedRouter, LearnedRouter
 from .prompt_program import PromptProgram
@@ -35,6 +36,11 @@ METHODS: dict[str, type[Method]] = {
     "hybrid_distill": HybridDistill,
     "tool_oracle_distill": ToolOracleDistill,
     "adaptive_judge_distill": AdaptiveJudgeDistill,
+    "cert_first_distill": CertFirstDistill,
+    "distilled_verifier_distill": DistilledVerifierDistill,
+    "cost_router": CostAwareRouter,
+    "robust_no_consensus": RobustCostRouter,
+    "coverage_gated_router": CoverageGatedRouter,
 }
 
 __all__ = [
@@ -43,5 +49,7 @@ __all__ = [
     "ToolAugmented", "SkillRouted", "RAG", "AdaptiveVerification",
     "ConfidenceCascade", "EXO", "EXOCompressed", "LearnedRouter", "BudgetedRouter",
     "OfflineDistill", "OnlineTeacherVerify", "HybridDistill",
-    "ToolOracleDistill", "AdaptiveJudgeDistill",
+    "ToolOracleDistill", "AdaptiveJudgeDistill", "CertFirstDistill",
+    "DistilledVerifierDistill", "CostAwareRouter", "RobustCostRouter",
+    "CoverageGatedRouter",
 ]

@@ -1,0 +1,68 @@
+{
+  "claim": "Independent OOD task generator: controller/certificate generalisation",
+  "generator_seed": 987654,
+  "n_tasks": 100,
+  "n_docs": 100,
+  "families": [
+    "composite_arith",
+    "literal_format",
+    "mc_choice",
+    "noise_multihop",
+    "open_reasoning"
+  ],
+  "aggregate_15seed": {
+    "direct_strong": {
+      "mean_accuracy": 0.804,
+      "mean_cost_ratio": 1.0,
+      "feasible_seeds": 0
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.9493,
+      "mean_cost_ratio": 0.6806,
+      "feasible_seeds": 15
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.94,
+      "mean_cost_ratio": 0.7562,
+      "feasible_seeds": 15
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.9633,
+      "mean_cost_ratio": 0.9911,
+      "feasible_seeds": 9
+    }
+  },
+  "accuracy_by_domain": {
+    "composite_arith": {
+      "direct_strong": 0.8367,
+      "cert_first_distill": 0.9967,
+      "distilled_verifier_distill": 0.98,
+      "hybrid_distill": 0.9967
+    },
+    "literal_format": {
+      "direct_strong": 0.7467,
+      "cert_first_distill": 0.9933,
+      "distilled_verifier_distill": 0.95,
+      "hybrid_distill": 0.9767
+    },
+    "mc_choice": {
+      "direct_strong": 0.8567,
+      "cert_first_distill": 0.9833,
+      "distilled_verifier_distill": 0.9833,
+      "hybrid_distill": 1.0
+    },
+    "noise_multihop": {
+      "direct_strong": 0.7733,
+      "cert_first_distill": 0.9067,
+      "distilled_verifier_distill": 0.92,
+      "hybrid_distill": 0.9433
+    },
+    "open_reasoning": {
+      "direct_strong": 0.8067,
+      "cert_first_distill": 0.8667,
+      "distilled_verifier_distill": 0.8667,
+      "hybrid_distill": 0.9
+    }
+  },
+  "meta_critique": "Prompts, answers and passages are fully independent of the main benchmark, so exact-match scoring and certificate parsing are tested on new structures. However, the mechanistic provider's solve probability is still driven by latent difficulty rather than prompt semantics; this validates controller generalisation, not real-LLM capability generalisation on OOD tasks."
+}

@@ -1,0 +1,98 @@
+{
+  "claim": "Wall-clock latency schedules under the cost-dominated objective",
+  "assumptions": {
+    "throughput_tok_s": {
+      "weak": 120.0,
+      "frontier": 45.0,
+      "student": 120.0
+    },
+    "fixed_overhead_s": {
+      "weak": 0.15,
+      "frontier": 0.25,
+      "student": 0.15
+    }
+  },
+  "methods": {
+    "direct_strong": {
+      "accuracy": 0.9166666666666666,
+      "mean_tokens": 323.6666666666667,
+      "sequential": {
+        "mean_s": 2.847,
+        "p95_s": 3.175,
+        "latency_ratio_vs_strong": 1.0
+      },
+      "parallel_samples": {
+        "mean_s": 2.847,
+        "p95_s": 3.175,
+        "latency_ratio_vs_strong": 1.0
+      },
+      "parallel_all": {
+        "mean_s": 2.847,
+        "p95_s": 3.175,
+        "latency_ratio_vs_strong": 1.0
+      },
+      "cost_ratio": 1.0
+    },
+    "hybrid_distill": {
+      "accuracy": 0.9833333333333333,
+      "mean_tokens": 2056.9333333333334,
+      "sequential": {
+        "mean_s": 23.833,
+        "p95_s": 42.394,
+        "latency_ratio_vs_strong": 8.371
+      },
+      "parallel_samples": {
+        "mean_s": 11.536,
+        "p95_s": 32.822,
+        "latency_ratio_vs_strong": 4.052
+      },
+      "parallel_all": {
+        "mean_s": 9.258,
+        "p95_s": 17.744,
+        "latency_ratio_vs_strong": 3.252
+      },
+      "cost_ratio": 0.6458
+    },
+    "cert_first_distill": {
+      "accuracy": 0.9833333333333333,
+      "mean_tokens": 1205.6333333333334,
+      "sequential": {
+        "mean_s": 12.034,
+        "p95_s": 24.1,
+        "latency_ratio_vs_strong": 4.227
+      },
+      "parallel_samples": {
+        "mean_s": 4.656,
+        "p95_s": 14.8,
+        "latency_ratio_vs_strong": 1.635
+      },
+      "parallel_all": {
+        "mean_s": 4.214,
+        "p95_s": 10.872,
+        "latency_ratio_vs_strong": 1.48
+      },
+      "cost_ratio": 0.1977
+    },
+    "distilled_verifier_distill": {
+      "accuracy": 0.9833333333333333,
+      "mean_tokens": 1449.0166666666667,
+      "sequential": {
+        "mean_s": 13.428,
+        "p95_s": 19.9,
+        "latency_ratio_vs_strong": 4.717
+      },
+      "parallel_samples": {
+        "mean_s": 6.049,
+        "p95_s": 15.406,
+        "latency_ratio_vs_strong": 2.125
+      },
+      "parallel_all": {
+        "mean_s": 5.536,
+        "p95_s": 12.522,
+        "latency_ratio_vs_strong": 1.945
+      },
+      "cost_ratio": 0.2133
+    }
+  },
+  "meta_critique": "Latency is a first-order model attached to the exact token ledger, not a measurement of real HTTP/queueing behaviour.  It shows that sequential multi-sample verification can be several times slower than a single frontier call even when it is cheaper, and that batching the cheap samples and judge calls is essential to keep user-facing latency near 1x.  The frontier fallback tail still dominates p95 latency.  Batching all weak samples before judging forfeits early-exit on an accepted first sample: it adds ~0.06x cheap-tier cost to hybrid_distill while cutting parallel latency from 8.37x to 3.25x, a favourable trade under r=0.04."
+}

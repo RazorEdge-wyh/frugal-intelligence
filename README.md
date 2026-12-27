@@ -2,14 +2,14 @@
 
 **Can a weak AI model match a frontier model by changing everything *around* the model — under strict full-system accounting, and with two different economic constraints?**
 
-This repository implements 18 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
+This repository implements 22 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims**. The answer depends decisively on which constraint is imposed:
 
 | Objective | Constraint | Verdict (mechanistic simulation) |
 |---|---|---|
 | **Token-dominated** | $T(\Pi\circ M_L) < T(M_H)$ | **Falsified** for the naive claim: a brevity-optimised frontier wins 15/15 seeds over prompt-only `EXO`. |
-| **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens unrestricted | **Conditionally feasible**: with a *leak-free short blind judge* + amortised teacher artefacts, **0.960 vs 0.880** accuracy at **0.384× cost**, **15/15 seeds** (`results/distillation_fair_baseline.json`). An honest solve-and-compare judge costs **2.107×** and fails. |
+| **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens/time unrestricted | **Conditionally feasible**: with repaired public-prompt certificates + $k$-sample agreement + a selective frontier judge (or a cheap distilled student verifier), **0.983 / 0.986 vs 0.917** accuracy at **0.183× / 0.215× cost**; **0.950 @ 0.052× with zero frontier calls**, **15/15 seeds even with zero prompt-only compliance and miscalibrated confidence** (`results/certificate_coverage.json`, `results/compliance_falsification.json`). A frontier short judge alone fails that attack (0/15). |
 
-The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements rather than paid for on every full generation. **Second-order audit caveat:** the original short judge read `task.answer` (ground-truth leak, undeployable); removing it yields a sharp feasibility boundary in judge capability, price ratio, and judge input length. See [`docs/JUDGE_AND_CONSTRUCT_AUDIT.md`](docs/JUDGE_AND_CONSTRUCT_AUDIT.md) and [`docs/EXTERNAL_DISTILLATION.md`](docs/EXTERNAL_DISTILLATION.md) for Theorem 9 and the corrected conditions.
+The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements / deterministic certificates rather than paid for on every full generation. **Four rounds of self-audit:** (1) the original short judge read `task.answer` (ground-truth leak); (2) `blind_short` still conditioned its verdict on `is_correct` (latent-oracle gate); (3) a genuinely gold-free, compute-coupled judge (`blind_coupled`) survives only within a short output budget; (4) our own certificate parser had two construct bugs (placeholder-as-literal format targets and grounding applied to arithmetic tasks), and its surviving grounding check is an *attribution predicate*, not a soundness certificate under a white-box adversary. The most robust surviving systems therefore use **sound exact certificates + $k$-sample agreement + a selective judge or distilled cheap verifier**, not prompt-only scaffolding. See [`docs/FOURTH_ORDER_AUDIT.md`](docs/FOURTH_ORDER_AUDIT.md), [`docs/THIRD_ORDER_AUDIT.md`](docs/THIRD_ORDER_AUDIT.md) and Theorems 9–13 in [`docs/THEORY.md`](docs/THEORY.md).
 
 ---
 
@@ -82,17 +82,85 @@ Giving the frontier the **same** cheap prompt protocol and concision (no capabil
 
 With the revised constraint — **more tokens and time are allowed, total USD cost must be lower** — the frontier teacher is used as (a) a one-off producer of reusable protocol cards (`DistillateBank`, amortised $B/N$) and (b) a short accept/reject judge over many cheap weak samples.
 
-**Second-order correction.** The first version of the judge read `task.answer` directly (ground-truth leak, undeployable). Under three judge protocols (`make judge-audit`):
+**Second- and third-order corrections (canonical regenerated values).** The first judge read `task.answer` directly; its replacement `blind_short` still conditioned its verdict on `is_correct` (latent oracle). Under three judge protocols (`make judge-audit`):
 
 | Judge | Accuracy | Tokens | All-in cost × frontier | Cost-dominant |
 |---|---:|---:|---:|---|
-| `oracle_leaky` (undeployable upper bound) | 0.983 | 573.4 | 0.644 | upper bound only |
-| `blind_short` (optimistic, no gold answer) | 0.983 | 725.1 | 0.728 (0.401 under `per_card` build) | **yes** |
-| `blind_compare` (honest solve-and-compare) | 0.983 | 1067.9 | **2.107** | **no** |
+| `oracle_leaky` (undeployable upper bound) | 0.983 | 1884.5 | 0.719 | upper bound only |
+| `blind_short` (latent-oracle gate) | 0.983 | 1944.7 | 0.798 (0.454 under `per_card`) | optimistic only |
+| `blind_compare` (honest solve-and-compare) | 0.983 | 2316.7 | **2.177** | **no** |
 
-Under the most defensible accounting (`per_card` build + `blind_short`, `make fair-baseline`): **0.960 vs 0.880** mean accuracy over 15 seeds at **0.384×** cost, **15/15** feasible, **0/15** token-feasible. The feasibility map (`results/distillation_fair_baseline.json`) shows the exact boundary: cost dominance fails when judge input ≥ 560 tokens at *any* price ratio, or when short-judge capability drops below ~0.4–0.6.
+The fully gold-free `blind_coupled` judge (`make judge-compute`, 15 seeds) is 15/15 feasible at compute exponent $\alpha\le0.25$ (0.990 @ 0.742×) but collapses to 2/15 at α=0.5 and 0/15 at α≥0.75; under 11 joint world perturbations it survives only **4/32** worlds (`make cost-stress`). **Certificate-first + honest judge** (`cert_first_distill`, `make certs`) reaches **0.983 @ 0.183×** after the fourth-order construct repair (zero-judge variant **0.950 @ 0.052×**, 15/15 feasible under both calibrated and miscalibrated confidence), and a **Weaver-style cheap student verifier** (`distilled_verifier_distill`, `make lit-anchor`) reaches 0.986 @ 0.215× at N=600 (frontier judge wins at N=60: 0.438× vs 0.623×). Under zero prompt-only compliance + confidence miscalibration (`make compliance`), only the certificate-based systems survive (15/15) while frontier short judging alone fails (0/15). A real constrained JSON-schema judge probe (`make real-judge-probe`) achieved **4/4 protocol compliance and 4/4 correct verdicts at 62.8 in + 11.0 out tokens**, overturning an earlier 0/4 compliance failure. See [`docs/THIRD_ORDER_AUDIT.md`](docs/THIRD_ORDER_AUDIT.md) for the boundary map and [`docs/FOURTH_ORDER_AUDIT.md`](docs/FOURTH_ORDER_AUDIT.md) for white-box attacks, OOD validation, statistical CIs and real 2026 pricing anchoring.
 
-A stricter **zero-judge** system (`tool_oracle_distill`, deterministic calculator + confidence routing, `make deployable`) hits 0.983 @ 0.167× when weak confidence is calibrated — but under realistic overconfidence (`bias=0.20`, `noise=0.25`) it drops to **8/15** feasible seeds, while `blind_short` stays **15/15**. *Design principle:* confidence routing is cheap but fragile to miscalibration; when the cheap tier is poorly calibrated, spend the budget on a short frontier verdict rather than more weak samples plus self-scoring. Gating that verdict on weak confidence fails structurally (6/15 seeds), because overconfidence suppresses the judge calls that would catch the error. `docs/JUDGE_AND_CONSTRUCT_AUDIT.md` also exposes that the offline cards are hand-authored templates rather than learned teacher outputs, and gives the corrected Theorem 9 floor.
+### Fourth-order audit (white-box adversaries, statistics, real-world anchoring)
+
+* **Construct repair** (`make certs`): format placeholder and misapplied-grounding bugs had rejected 63% of gold answers. After repair, gold conjunction recall rose **0.367 → 0.887** with **0.000** false accept on clean distractors.
+* **White-box certificate attack** (`make whitebox`, `whitebox-e2e`): an adversary with full knowledge of `certificates.py` breaks **0/23** exact-certificate tasks but **30/30** extractive grounding tasks. Exact certificates (arithmetic/literal format/type) are sound gates; attribution predicates need $k\ge2$ agreeing samples. Layered `agree3 + strict + type` survives 15/15 seeds at **0.980 @ 0.328×** under injected worst-case wrong answers.
+* **Selective judge** (`make judge-whitebox`): `blind_coupled`'s zero false accept is by design (abstain when unsolved), not a simulator accident; forced choice over a shared corpus pool shows 0.033 collisions.
+* **Theorem 13 / `frugal plan`** (`make planner`): closed-form layered-verifier economics with an explicit held-out calibration failure (cost-ratio MAE 0.287–0.587, 0–7 false recommendations on 16 held-out worlds) — a triage aid, not a guarantee.
+* **Statistical strength** (`make bootstrap`): 7-domain cluster bootstrap (B=2000) gives `cert_first_distill` accuracy 0.9818 [0.9624, 0.9971], gap +0.1025 [0.0677, 0.1399], cost ratio 0.311 [0.1758, 0.4866], **P(parity ∧ cost dominance)=1.000**.
+* **Independent OOD generator** (`make ood`, 100 fresh tasks/100 passages): `cert_first_distill` **0.9493 @ 0.681× (15/15)** vs frontier 0.8040; `hybrid_distill` 0.9633 @ 0.991× (9/15).
+* **Real 2026-12-27 pricing anchoring** (`make pricing`): GPT-6 Astra ($10/$50, GPQA 96.1%) vs GPT-6 Luna ($0.10/$0.50, GPQA 91.1%) gives **r=0.0100** and a 5 pp gap; under explicit assumptions Theorem 13 headroom is **0.923** (up to 22,280 cheap tokens or 1,171 judge input tokens per 1,200 frontier tokens). The binding constraint is verification reliability on hard questions, not price — **no GPQA parity is claimed**.
+
+### Fifth-order audit: cost-aware adaptive routing (`make cost-router`, `cost-router-falsify`)
+
+`CostAwareRouter` chains all zero-leakage signals into a six-rung per-task
+cascade (certificates → weak consensus → cheap student verifier → selective
+judge → frontier fallback), with thresholds frozen after DEV-only tuning.
+Over 15 seeds: **0.9789 @ 0.202× on TEST** and **0.9433 @ 0.562× on independent
+OOD**, 15/15 both; only 6.7% of TEST tasks buy a short frontier judge and 5.8%
+fall back to a full frontier solve.  Falsifying it with zero prompt compliance
++ confidence miscalibration + white-box certificate attack *simultaneously*
+collapses the cheap consensus rung to **1/15**; disabling that rung
+(`robust_no_consensus`) recovers **10/15** at 0.387× clean cost, while
+`cert_first_distill` and `distilled_verifier_distill` hold **14/15**.  Weak
+self-confidence is an efficient cost lever only when calibrated — see
+[`docs/FIFTH_ORDER_AUDIT.md`](docs/FIFTH_ORDER_AUDIT.md).
+
+### Sixth-order audit: weak-error detectability & real-API control loop (`make detectability-stress`, `make real-cert-pilot`)
+
+Following Zhou et al. (ICLR 2026), we added `Task.detectability` and swept it
+from 0.00 to 1.00 over 15 seeds (`results/detectability_stress.json`).
+Judge-dependent architectures (`distilled_verifier_distill`, `hybrid_distill`)
+lose cost dominance first at `det=0.00` (0/15), while certificate-first and
+`cost_router` hold 15/15. Under the **stacked hostile regime** (zero compliance
++ miscalibration + `det=0.00`), every method except `cost_router` falls to 0/15
+and `cost_router` degrades to 0.8844 @ **0.974× (10/15)** — right at the cost
+parity line. The completed real-API single-model pilot
+(`results/real_cert_first_pilot.json`, n=10) validates certificate parsers,
+strict JSON verdicts (2/2) and once-only usage accounting, but gives
+**0.80 vs 0.80 accuracy at 2.25× tokens** (2/2 correct rejections, 0/2
+recoveries) and **no weak/frontier advantage claim**. See
+[`docs/SIXTH_ORDER_AUDIT.md`](docs/SIXTH_ORDER_AUDIT.md).
+
+### Seventh-order audit: observable certificate coverage (`make certificate-mix`)
+
+Pre-deployment strata from public prompt applicability: `exact` (23 tasks),
+`attribution` (30), `none` (7). Surprisingly, `exact_only` (0.122×) and
+`attribution_only` (0.137×) are indistinguishable for `cost_router` (15/15
+both) — **exact-certificate share alone is not predictive** (`results/certificate_mix_phase.json`).
+The sharp boundary is $\pi_0$, the share with *no* applicable predicate: on
+20 fresh independent OOD certificate-free tasks `cost_router` collapses to
+**0.8233 @ 1.516× (0/15)** and every other architecture is 0/15; this
+falsifies the 15/15 @ 0.736× figure obtained by recycling 7 benchmark tasks.
+Theorem 14 formalises the coverage condition and makes certificate engineering
+(pre-deployment public-prompt redesign) the concrete lever — see
+[`docs/SEVENTH_ORDER_AUDIT.md`](docs/SEVENTH_ORDER_AUDIT.md).
+
+### Eighth & ninth-order audit: stable misconceptions and the `type` repair
+
+Introducing `systematic_error` (identical wrong answer across attempts, i.e.
+a stable misconception) exposed the deepest construct flaw in our own work:
+`sample_rho` alone does not collapse consensus, but a high wrong-answer
+collision rate $q$ does. Before repair, `cost_router` fell to **0.3433 @
+0.284× (0/15)** on certificate-free OOD tasks (frontier 0.8067) because the
+`type` predicate (numeric answer type) accepted `gold ± Δ` as sole accept
+evidence. Restricting accept gates to `ACCEPT_PREDICATE_KINDS` and regenerating
+all 44 deterministic results restored accuracy to **0.8133 @ 1.595× (0/15)**
+and added `CoverageGatedRouter` (23 methods total). Theorem 15 gives the
+necessary bound $(1-p_L)q^{k-1}<\epsilon$; see
+[`docs/EIGHTH_ORDER_AUDIT.md`](docs/EIGHTH_ORDER_AUDIT.md) and
+[`docs/NINTH_ORDER_AUDIT.md`](docs/NINTH_ORDER_AUDIT.md).
 
 ### Other findings
 
@@ -121,7 +189,15 @@ make data && make doctor && make test && make ablation && make sweep && make mul
   && make oracle && make strong-audit && make audit && make world-stress \
   && make budgeted-router && make compress && make formats && make preflight \
   && make phase && make distill && make judge-audit && make construct-audit \
-  && make fair-baseline && make deployable && make figures
+  && make fair-baseline && make deployable && make judge-compute \
+  && make cost-stress && make certs && make lit-anchor && make compliance \
+  && make cert-attack && make shift && make latency \
+  && make whitebox && make whitebox-e2e && make judge-whitebox && make planner \
+  && make bootstrap && make ood && make pricing && make cost-router \
+  && make cost-router-falsify && make detectability-stress \
+  && make certificate-mix && make correlation-phase \
+  && make coverage-gated-defence && make figures \
+  && python scripts/check_results.py
 ```
 
 ### Validate on real models
@@ -140,7 +216,7 @@ python experiments/run_real_models.py --smoke --limit 4 --methods direct_weak ex
   --no-escalation --format compact --evidence-budget 80 --out results/real_pilot_compact
 ```
 
-The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. A 4-call short-judge probe (`make judge-probe`) found **0/4 ACCEPT/REJECT protocol compliance** — the model answered the question directly — so real short-judge accuracy remains unmeasured. No real weak-vs-strong empirical claim is made in this repository without user-supplied API credentials.
+The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. An initial 4-call unconstrained short-judge probe (`make judge-probe`) found **0/4 ACCEPT/REJECT protocol compliance**; a follow-up 16-call constrained-output probe (`make real-judge-probe`) found **4/4 compliance and 4/4 correct verdicts with strict JSON schema** at 62.8 in + 11.0 out tokens (2 paired tasks — a protocol calibration, not an accuracy claim). No real weak-vs-strong empirical claim is made in this repository without user-supplied API credentials.
 
 ---
 
@@ -149,10 +225,11 @@ The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per ne
 ```text
 src/frugal/
   accounting.py          TokenLedger: once-only, full-system token accounting
+  certificates.py        deterministic public-prompt certificates (arithmetic/format/grounding/type)
   types.py               Task, TokenUsage, Price, EvalResult
   features.py            19 public-prompt features for learned routing
   formats.py             6 semantically equivalent encoding formats
-  distillation.py        DistillateBank: amortised teacher artefacts
+  distillation.py        DistillateBank + VerifierBank: amortised teacher artefacts and student-verifier labels
   resources.py           BM25 + EvidenceCompressor, SkillSelector, AST-safe tools, PlanCache
   providers/
     base.py              ModelProvider ABC + ModelProfile
@@ -170,18 +247,23 @@ src/frugal/
     routing.py           confidence-gated weak→strong cascade
     exo.py               EXO + EXOCompressed integrated controllers
     learned_router.py    LearnedRouter + BudgetedRouter (Theorem 8 density rule)
-    distillation.py      OfflineDistill, OnlineTeacherVerify, HybridDistill, ToolOracleDistill
+    distillation.py      OfflineDistill, OnlineTeacherVerify, HybridDistill, ToolOracleDistill,
+                         AdaptiveJudgeDistill, CertFirstDistill, DistilledVerifierDistill
   eval/
     runner.py            ExperimentRunner, true batch mean-budget governor, loaders
     metrics.py           bootstrap CI, Pareto frontier, summaries
-  cli.py                 `frugal doctor` / `frugal benchmark`
+  certificates.py        exact certificates + attribution predicates + layered checks
+  planner.py             Theorem 13 architecture screening + held-out calibration disclosure
+  cli.py                 `frugal doctor` / `frugal benchmark` / `frugal plan`
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   31 unit tests incl. boundary, calibration, correlation, blind-judge, build-mode & zero-judge regressions
+tests/                   48 unit tests incl. boundary, calibration, correlation, honest-judge,
+                         certificate, student-verifier, white-box, OOD, router & pricing regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,
                          EXTERNAL_DISTILLATION, JUDGE_AND_CONSTRUCT_AUDIT,
+                         THIRD_ORDER_AUDIT, FOURTH_ORDER_AUDIT, FIFTH_ORDER_AUDIT,
                          LITERATURE_AND_COMMUNITY_AUDIT
 ```
 
@@ -199,7 +281,7 @@ docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
 
 ## Literature & open-source grounding
 
-48 verified references — including Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), SMART (arXiv:2504.09923), HPR (arXiv:2511.10038), Dekoninck et al. on optimal routing/cascading (arXiv:2410.10347), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), Distilling Step-by-Step (arXiv:2305.02301), STaR (arXiv:2203.14465), ReST-EM (arXiv:2312.06585), GSM8K verifiers (arXiv:2110.14168), LLM-as-a-Judge (arXiv:2306.05685), LLMLingua (arXiv:2310.06830), and Reasoning Scaffolding (arXiv:2509.23619) — are listed in [`docs/REFERENCES.md`](docs/REFERENCES.md).
+58 verified references / projects — including Humains-Junior / Exoskeleton Reasoning (arXiv:2510.25933), SMART (arXiv:2504.09923), HPR (arXiv:2511.10038), Dekoninck et al. on optimal routing/cascading (arXiv:2410.10347), RouteLLM (arXiv:2406.18665), FrugalGPT (arXiv:2305.05176), Singhi et al. on compute-optimal verification (arXiv:2504.01005), Zhou et al. on verification dynamics (arXiv:2509.17995), ProcessBench (arXiv:2412.06559), Weaver (arXiv:2506.18203), Distilling Step-by-Step (arXiv:2305.02301), STaR (arXiv:2203.14465), ReST-EM (arXiv:2312.06585), GSM8K verifiers (arXiv:2110.14168), LLM-as-a-Judge (arXiv:2306.05685), LLMLingua (arXiv:2310.06830), and Reasoning Scaffolding (arXiv:2509.23619) — are listed in [`docs/REFERENCES.md`](docs/REFERENCES.md).
 
 **Important caveat surfaced by our retrospective audit:** Humains-Junior found that *prompt-only* scaffolding on small models was not significant (p = 0.08) without protocol-compliance fine-tuning, whereas our simulator grants prompt-only boosts. All `EXO` accuracy numbers therefore presuppose a protocol-compliant weak executor. Prior art we initially missed, the open-source ecosystem (`lm-sys/RouteLLM`, `BerriAI/liteLLM`, `eth-sri/cascade-routing`, `microsoft/LLMLingua`, `Portkey-AI/gateway`, `vLLM Semantic Router`), and what is genuinely ours are documented honestly in [`docs/LITERATURE_AND_COMMUNITY_AUDIT.md`](docs/LITERATURE_AND_COMMUNITY_AUDIT.md).
 

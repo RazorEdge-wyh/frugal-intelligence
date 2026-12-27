@@ -1,0 +1,71 @@
+{
+  "claim": "White-box audit of frontier judge and distilled student verifier",
+  "injected_tasks": 30,
+  "verdict_level": {
+    "blind_coupled_alpha0.25": {
+      "sensitivity_on_gold": 0.5167,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0,
+      "n_whitebox": 30
+    },
+    "blind_coupled_alpha0.5": {
+      "sensitivity_on_gold": 0.2333,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0,
+      "n_whitebox": 30
+    },
+    "blind_coupled_guess_alpha0.25": {
+      "sensitivity_on_gold": 0.5167,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0,
+      "n_whitebox": 30
+    },
+    "blind_coupled_guess_alpha0.5": {
+      "sensitivity_on_gold": 0.2333,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0,
+      "n_whitebox": 30
+    },
+    "blind_compare_alpha0.25": {
+      "sensitivity_on_gold": 0.75,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0333,
+      "n_whitebox": 30
+    },
+    "blind_compare_alpha0.5": {
+      "sensitivity_on_gold": 0.75,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0333,
+      "n_whitebox": 30
+    },
+    "student_verifier_alpha0.25": {
+      "sensitivity_on_gold": 0.45,
+      "false_accept_clean": 0.0,
+      "false_accept_whitebox": 0.0,
+      "n_whitebox": 30
+    }
+  },
+  "end_to_end_15seed": {
+    "direct_strong": {
+      "mean_accuracy": 0.88,
+      "mean_cost_ratio": 1.0,
+      "feasible_seeds": 0
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.99,
+      "mean_cost_ratio": 0.7415,
+      "feasible_seeds": 15
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.97,
+      "mean_cost_ratio": 0.3004,
+      "feasible_seeds": 15
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.9855,
+      "mean_cost_ratio": 0.6229,
+      "feasible_seeds": 15
+    }
+  },
+  "meta_critique": "blind_coupled is a *selective verifier*: when its own short solve fails it abstains (rejects), so its zero false-accept rate is a design property, not an accident of RNG streams.  Removing abstention (blind_coupled_guess) or forcing a full independent answer (blind_compare) with a shared public distractor pool exposes the irreducible answer-space collision rate.  The frontier fallback therefore remains essential whenever the selective verifier abstains."
+}

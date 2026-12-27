@@ -118,12 +118,12 @@
           0.95,
           1.0
         ],
-        "mean_tokens": 573.35,
-        "token_ratio_vs_strong": 1.7714212152420186,
-        "mean_cost_usd": 0.000803815,
+        "mean_tokens": 1884.5333333333333,
+        "token_ratio_vs_strong": 5.822451081359423,
+        "mean_cost_usd": 0.0010086733333333335,
         "mean_amortized_usd": 0.0009610763888888888,
-        "mean_cost_allin_usd": 0.0017648913888888887,
-        "cost_ratio_vs_strong": 0.6438468008350052,
+        "mean_cost_allin_usd": 0.0019697497222222224,
+        "cost_ratio_vs_strong": 0.7185807948764719,
         "strong_call_rate": 1.0,
         "cost_feasible": true,
         "token_feasible": false
@@ -134,12 +134,12 @@
           0.95,
           1.0
         ],
-        "mean_tokens": 573.35,
-        "token_ratio_vs_strong": 1.7714212152420186,
-        "mean_cost_usd": 0.000803815,
+        "mean_tokens": 1884.5333333333333,
+        "token_ratio_vs_strong": 5.822451081359423,
+        "mean_cost_usd": 0.0010086733333333335,
         "mean_amortized_usd": 0.0009610763888888888,
-        "mean_cost_allin_usd": 0.0017648913888888887,
-        "cost_ratio_vs_strong": 0.6438468008350052,
+        "mean_cost_allin_usd": 0.0019697497222222224,
+        "cost_ratio_vs_strong": 0.7185807948764719,
         "strong_call_rate": 1.0,
         "cost_feasible": true,
         "token_feasible": false
@@ -174,16 +174,16 @@
       },
       "online_teacher_verify": {
         "mean_accuracy": 0.9611,
-        "mean_tokens": 588.2,
-        "mean_cost_ratio": 0.6525,
+        "mean_tokens": 1890.7,
+        "mean_cost_ratio": 0.7267,
         "cost_feasible_seeds": 15,
         "token_feasible_seeds": 0,
         "mean_accuracy_gap": -0.0811
       },
       "hybrid_distill": {
         "mean_accuracy": 0.9611,
-        "mean_tokens": 588.2,
-        "mean_cost_ratio": 0.6525,
+        "mean_tokens": 1890.7,
+        "mean_cost_ratio": 0.7267,
         "cost_feasible_seeds": 15,
         "token_feasible_seeds": 0,
         "mean_accuracy_gap": -0.0811
@@ -252,12 +252,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 573.35,
-            "token_ratio_vs_strong": 1.7714212152420186,
-            "mean_cost_usd": 0.000803815,
+            "mean_tokens": 1884.5333333333333,
+            "token_ratio_vs_strong": 5.822451081359423,
+            "mean_cost_usd": 0.0010086733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017648913888888887,
-            "cost_ratio_vs_strong": 0.6438468008350052,
+            "mean_cost_allin_usd": 0.0019697497222222224,
+            "cost_ratio_vs_strong": 0.7185807948764719,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -268,12 +268,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 573.35,
-            "token_ratio_vs_strong": 1.7714212152420186,
-            "mean_cost_usd": 0.000803815,
+            "mean_tokens": 1884.5333333333333,
+            "token_ratio_vs_strong": 5.822451081359423,
+            "mean_cost_usd": 0.0010086733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017648913888888887,
-            "cost_ratio_vs_strong": 0.6438468008350052,
+            "mean_cost_allin_usd": 0.0019697497222222224,
+            "cost_ratio_vs_strong": 0.7185807948764719,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -342,12 +342,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 566.2833333333333,
-            "token_ratio_vs_strong": 1.749588053553038,
-            "mean_cost_usd": 0.0007933316666666666,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017544080555555557,
-            "cost_ratio_vs_strong": 0.6400223951683184,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -358,12 +358,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 566.2833333333333,
-            "token_ratio_vs_strong": 1.749588053553038,
-            "mean_cost_usd": 0.0007933316666666666,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017544080555555557,
-            "cost_ratio_vs_strong": 0.6400223951683184,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -432,12 +432,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 591.2,
-            "token_ratio_vs_strong": 1.8265705458290422,
-            "mean_cost_usd": 0.00083495,
+            "mean_tokens": 1892.7333333333333,
+            "token_ratio_vs_strong": 5.847785787847579,
+            "mean_cost_usd": 0.0010381733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017960263888888888,
-            "cost_ratio_vs_strong": 0.6552051032609796,
+            "mean_cost_allin_usd": 0.0019992497222222224,
+            "cost_ratio_vs_strong": 0.7293426359417118,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -448,12 +448,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 591.2,
-            "token_ratio_vs_strong": 1.8265705458290422,
-            "mean_cost_usd": 0.00083495,
+            "mean_tokens": 1892.7333333333333,
+            "token_ratio_vs_strong": 5.847785787847579,
+            "mean_cost_usd": 0.0010381733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017960263888888888,
-            "cost_ratio_vs_strong": 0.6552051032609796,
+            "mean_cost_allin_usd": 0.0019992497222222224,
+            "cost_ratio_vs_strong": 0.7293426359417118,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -522,12 +522,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 652.2833333333333,
-            "token_ratio_vs_strong": 2.0152935118434603,
-            "mean_cost_usd": 0.0009100783333333334,
+            "mean_tokens": 1911.8666666666666,
+            "token_ratio_vs_strong": 5.9069001029866115,
+            "mean_cost_usd": 0.0011070066666666668,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0018711547222222222,
-            "cost_ratio_vs_strong": 0.68261253318741,
+            "mean_cost_allin_usd": 0.0020680830555555555,
+            "cost_ratio_vs_strong": 0.7544535984272713,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -538,12 +538,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 652.2833333333333,
-            "token_ratio_vs_strong": 2.0152935118434603,
-            "mean_cost_usd": 0.0009100783333333334,
+            "mean_tokens": 1911.8666666666666,
+            "token_ratio_vs_strong": 5.9069001029866115,
+            "mean_cost_usd": 0.0011070066666666668,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0018711547222222222,
-            "cost_ratio_vs_strong": 0.68261253318741,
+            "mean_cost_allin_usd": 0.0020680830555555555,
+            "cost_ratio_vs_strong": 0.7544535984272713,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -612,12 +612,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 581.8833333333333,
-            "token_ratio_vs_strong": 1.7977857878475796,
-            "mean_cost_usd": 0.0008142683333333333,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017753447222222222,
-            "cost_ratio_vs_strong": 0.6476602622565412,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -628,12 +628,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 581.8833333333333,
-            "token_ratio_vs_strong": 1.7977857878475796,
-            "mean_cost_usd": 0.0008142683333333333,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017753447222222222,
-            "cost_ratio_vs_strong": 0.6476602622565412,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -702,12 +702,12 @@
               0.8166666666666667,
               0.9666666666666667
             ],
-            "mean_tokens": 565.2,
-            "token_ratio_vs_strong": 1.7462409886714727,
-            "mean_cost_usd": 0.00079308,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001754156388888889,
-            "cost_ratio_vs_strong": 0.6399305851117731,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -718,12 +718,12 @@
               0.8166666666666667,
               0.9666666666666667
             ],
-            "mean_tokens": 565.2,
-            "token_ratio_vs_strong": 1.7462409886714727,
-            "mean_cost_usd": 0.00079308,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001754156388888889,
-            "cost_ratio_vs_strong": 0.6399305851117731,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -792,12 +792,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 599.8666666666667,
-            "token_ratio_vs_strong": 1.8533470648815653,
-            "mean_cost_usd": 0.00085558,
+            "mean_tokens": 1898.2,
+            "token_ratio_vs_strong": 5.864675592173017,
+            "mean_cost_usd": 0.00105784,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001816656388888889,
-            "cost_ratio_vs_strong": 0.6627310958432135,
+            "mean_cost_allin_usd": 0.002018916388888889,
+            "cost_ratio_vs_strong": 0.7365171966518717,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -808,12 +808,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 599.8666666666667,
-            "token_ratio_vs_strong": 1.8533470648815653,
-            "mean_cost_usd": 0.00085558,
+            "mean_tokens": 1898.2,
+            "token_ratio_vs_strong": 5.864675592173017,
+            "mean_cost_usd": 0.00105784,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001816656388888889,
-            "cost_ratio_vs_strong": 0.6627310958432135,
+            "mean_cost_allin_usd": 0.002018916388888889,
+            "cost_ratio_vs_strong": 0.7365171966518717,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -882,12 +882,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 585.15,
-            "token_ratio_vs_strong": 1.807878475798146,
-            "mean_cost_usd": 0.0008246683333333335,
+            "mean_tokens": 1890.0,
+            "token_ratio_vs_strong": 5.8393408856848605,
+            "mean_cost_usd": 0.00102834,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017857447222222223,
-            "cost_ratio_vs_strong": 0.6514542672422529,
+            "mean_cost_allin_usd": 0.001989416388888889,
+            "cost_ratio_vs_strong": 0.7257553555866317,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -898,12 +898,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 585.15,
-            "token_ratio_vs_strong": 1.807878475798146,
-            "mean_cost_usd": 0.0008246683333333335,
+            "mean_tokens": 1890.0,
+            "token_ratio_vs_strong": 5.8393408856848605,
+            "mean_cost_usd": 0.00102834,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017857447222222223,
-            "cost_ratio_vs_strong": 0.6514542672422529,
+            "mean_cost_allin_usd": 0.001989416388888889,
+            "cost_ratio_vs_strong": 0.7257553555866317,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -972,12 +972,12 @@
               1.0,
               1.0
             ],
-            "mean_tokens": 595.5333333333333,
-            "token_ratio_vs_strong": 1.8399588053553035,
-            "mean_cost_usd": 0.0008158066666666667,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017768830555555555,
-            "cost_ratio_vs_strong": 0.6482214588273443,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -988,12 +988,12 @@
               1.0,
               1.0
             ],
-            "mean_tokens": 595.5333333333333,
-            "token_ratio_vs_strong": 1.8399588053553035,
-            "mean_cost_usd": 0.0008158066666666667,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017768830555555555,
-            "cost_ratio_vs_strong": 0.6482214588273443,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1062,12 +1062,12 @@
               0.8666666666666667,
               0.9833333333333333
             ],
-            "mean_tokens": 560.95,
-            "token_ratio_vs_strong": 1.7331101956745623,
-            "mean_cost_usd": 0.000802585,
+            "mean_tokens": 1884.5333333333333,
+            "token_ratio_vs_strong": 5.822451081359423,
+            "mean_cost_usd": 0.0010086733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017636613888888889,
-            "cost_ratio_vs_strong": 0.6433980867838106,
+            "mean_cost_allin_usd": 0.001969749722222222,
+            "cost_ratio_vs_strong": 0.7185807948764718,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1078,12 +1078,12 @@
               0.8666666666666667,
               0.9833333333333333
             ],
-            "mean_tokens": 560.95,
-            "token_ratio_vs_strong": 1.7331101956745623,
-            "mean_cost_usd": 0.000802585,
+            "mean_tokens": 1884.5333333333333,
+            "token_ratio_vs_strong": 5.822451081359423,
+            "mean_cost_usd": 0.0010086733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017636613888888889,
-            "cost_ratio_vs_strong": 0.6433980867838106,
+            "mean_cost_allin_usd": 0.001969749722222222,
+            "cost_ratio_vs_strong": 0.7185807948764718,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1152,12 +1152,12 @@
               0.8666666666666667,
               0.9833333333333333
             ],
-            "mean_tokens": 578.3833333333333,
-            "token_ratio_vs_strong": 1.78697219361483,
-            "mean_cost_usd": 0.0008140750000000002,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001775151388888889,
-            "cost_ratio_vs_strong": 0.6475897326766786,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1168,12 +1168,12 @@
               0.8666666666666667,
               0.9833333333333333
             ],
-            "mean_tokens": 578.3833333333333,
-            "token_ratio_vs_strong": 1.78697219361483,
-            "mean_cost_usd": 0.0008140750000000002,
+            "mean_tokens": 1887.2666666666667,
+            "token_ratio_vs_strong": 5.830895983522142,
+            "mean_cost_usd": 0.0010185066666666667,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001775151388888889,
-            "cost_ratio_vs_strong": 0.6475897326766786,
+            "mean_cost_allin_usd": 0.0019795830555555554,
+            "cost_ratio_vs_strong": 0.7221680752315517,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1242,12 +1242,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 619.7833333333333,
-            "token_ratio_vs_strong": 1.9148815653964983,
-            "mean_cost_usd": 0.0008673083333333334,
+            "mean_tokens": 1900.9333333333334,
+            "token_ratio_vs_strong": 5.873120494335736,
+            "mean_cost_usd": 0.0010676733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0018283847222222223,
-            "cost_ratio_vs_strong": 0.6670096876836707,
+            "mean_cost_allin_usd": 0.002028749722222222,
+            "cost_ratio_vs_strong": 0.7401044770069515,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1258,12 +1258,12 @@
               0.9166666666666666,
               1.0
             ],
-            "mean_tokens": 619.7833333333333,
-            "token_ratio_vs_strong": 1.9148815653964983,
-            "mean_cost_usd": 0.0008673083333333334,
+            "mean_tokens": 1900.9333333333334,
+            "token_ratio_vs_strong": 5.873120494335736,
+            "mean_cost_usd": 0.0010676733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0018283847222222223,
-            "cost_ratio_vs_strong": 0.6670096876836707,
+            "mean_cost_allin_usd": 0.002028749722222222,
+            "cost_ratio_vs_strong": 0.7401044770069515,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1332,12 +1332,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 590.4166666666666,
-            "token_ratio_vs_strong": 1.8241503604531408,
-            "mean_cost_usd": 0.0008349183333333334,
+            "mean_tokens": 1892.7333333333333,
+            "token_ratio_vs_strong": 5.847785787847579,
+            "mean_cost_usd": 0.0010381733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001795994722222222,
-            "cost_ratio_vs_strong": 0.655193551002209,
+            "mean_cost_allin_usd": 0.0019992497222222224,
+            "cost_ratio_vs_strong": 0.7293426359417118,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1348,12 +1348,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 590.4166666666666,
-            "token_ratio_vs_strong": 1.8241503604531408,
-            "mean_cost_usd": 0.0008349183333333334,
+            "mean_tokens": 1892.7333333333333,
+            "token_ratio_vs_strong": 5.847785787847579,
+            "mean_cost_usd": 0.0010381733333333335,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001795994722222222,
-            "cost_ratio_vs_strong": 0.655193551002209,
+            "mean_cost_allin_usd": 0.0019992497222222224,
+            "cost_ratio_vs_strong": 0.7293426359417118,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1422,12 +1422,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 557.3,
-            "token_ratio_vs_strong": 1.7218331616889802,
-            "mean_cost_usd": 0.0007924333333333334,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017535097222222222,
-            "cost_ratio_vs_strong": 0.6396946758274051,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1438,12 +1438,12 @@
               0.95,
               1.0
             ],
-            "mean_tokens": 557.3,
-            "token_ratio_vs_strong": 1.7218331616889802,
-            "mean_cost_usd": 0.0007924333333333334,
+            "mean_tokens": 1881.8,
+            "token_ratio_vs_strong": 5.814006179196704,
+            "mean_cost_usd": 0.00099884,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.0017535097222222222,
-            "cost_ratio_vs_strong": 0.6396946758274051,
+            "mean_cost_allin_usd": 0.001959916388888889,
+            "cost_ratio_vs_strong": 0.7149935145213919,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1512,12 +1512,12 @@
               0.8166666666666667,
               0.9666666666666667
             ],
-            "mean_tokens": 604.9833333333333,
-            "token_ratio_vs_strong": 1.869155509783728,
-            "mean_cost_usd": 0.000856095,
+            "mean_tokens": 1898.2,
+            "token_ratio_vs_strong": 5.864675592173017,
+            "mean_cost_usd": 0.00105784,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001817171388888889,
-            "cost_ratio_vs_strong": 0.6629189720516406,
+            "mean_cost_allin_usd": 0.002018916388888889,
+            "cost_ratio_vs_strong": 0.7365171966518717,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1528,12 +1528,12 @@
               0.8166666666666667,
               0.9666666666666667
             ],
-            "mean_tokens": 604.9833333333333,
-            "token_ratio_vs_strong": 1.869155509783728,
-            "mean_cost_usd": 0.000856095,
+            "mean_tokens": 1898.2,
+            "token_ratio_vs_strong": 5.864675592173017,
+            "mean_cost_usd": 0.00105784,
             "mean_amortized_usd": 0.0009610763888888888,
-            "mean_cost_allin_usd": 0.001817171388888889,
-            "cost_ratio_vs_strong": 0.6629189720516406,
+            "mean_cost_allin_usd": 0.002018916388888889,
+            "cost_ratio_vs_strong": 0.7365171966518717,
             "strong_call_rate": 1.0,
             "cost_feasible": true,
             "token_feasible": false
@@ -1549,11 +1549,11 @@
         "cost_feasible": false
       },
       "online_teacher_verify": {
-        "cost_ratio_vs_strong": 21.329749498388757,
+        "cost_ratio_vs_strong": 21.404483492430227,
         "cost_feasible": false
       },
       "hybrid_distill": {
-        "cost_ratio_vs_strong": 21.329749498388757,
+        "cost_ratio_vs_strong": 21.404483492430227,
         "cost_feasible": false
       }
     },
@@ -1563,11 +1563,11 @@
         "cost_feasible": false
       },
       "online_teacher_verify": {
-        "cost_ratio_vs_strong": 2.3968894023226115,
+        "cost_ratio_vs_strong": 2.471623396364078,
         "cost_feasible": false
       },
       "hybrid_distill": {
-        "cost_ratio_vs_strong": 2.3968894023226115,
+        "cost_ratio_vs_strong": 2.471623396364078,
         "cost_feasible": false
       }
     },
@@ -1577,11 +1577,11 @@
         "cost_feasible": true
       },
       "online_teacher_verify": {
-        "cost_ratio_vs_strong": 0.6438468008350052,
+        "cost_ratio_vs_strong": 0.7185807948764719,
         "cost_feasible": true
       },
       "hybrid_distill": {
-        "cost_ratio_vs_strong": 0.6438468008350052,
+        "cost_ratio_vs_strong": 0.7185807948764719,
         "cost_feasible": true
       }
     },
@@ -1591,11 +1591,11 @@
         "cost_feasible": true
       },
       "online_teacher_verify": {
-        "cost_ratio_vs_strong": 0.32829913256723614,
+        "cost_ratio_vs_strong": 0.4030331266087027,
         "cost_feasible": true
       },
       "hybrid_distill": {
-        "cost_ratio_vs_strong": 0.32829913256723614,
+        "cost_ratio_vs_strong": 0.4030331266087027,
         "cost_feasible": true
       }
     },
@@ -1605,11 +1605,11 @@
         "cost_feasible": true
       },
       "online_teacher_verify": {
-        "cost_ratio_vs_strong": 0.29674436574045926,
+        "cost_ratio_vs_strong": 0.3714783597819257,
         "cost_feasible": true
       },
       "hybrid_distill": {
-        "cost_ratio_vs_strong": 0.29674436574045926,
+        "cost_ratio_vs_strong": 0.3714783597819257,
         "cost_feasible": true
       }
     }
@@ -1624,37 +1624,37 @@
     },
     "2": {
       "accuracy": 0.9833333333333333,
-      "mean_tokens": 570.8833333333333,
-      "token_ratio_vs_strong": 1.7638002059732234,
-      "cost_ratio_vs_strong": 0.6883947427089032,
+      "mean_tokens": 785.6833333333333,
+      "token_ratio_vs_strong": 2.427445932028836,
+      "cost_ratio_vs_strong": 0.7006741857684278,
       "cost_feasible": true
     },
     "4": {
       "accuracy": 0.9833333333333333,
-      "mean_tokens": 573.35,
-      "token_ratio_vs_strong": 1.7714212152420186,
-      "cost_ratio_vs_strong": 0.6438468008350052,
+      "mean_tokens": 1330.2666666666667,
+      "token_ratio_vs_strong": 4.109989701338826,
+      "cost_ratio_vs_strong": 0.686971382825642,
       "cost_feasible": true
     },
     "6": {
       "accuracy": 0.9833333333333333,
-      "mean_tokens": 573.35,
-      "token_ratio_vs_strong": 1.7714212152420186,
-      "cost_ratio_vs_strong": 0.6438468008350052,
+      "mean_tokens": 1884.5333333333333,
+      "token_ratio_vs_strong": 5.822451081359423,
+      "cost_ratio_vs_strong": 0.7185807948764719,
       "cost_feasible": true
     },
     "10": {
       "accuracy": 0.9833333333333333,
-      "mean_tokens": 573.35,
-      "token_ratio_vs_strong": 1.7714212152420186,
-      "cost_ratio_vs_strong": 0.6438468008350052,
+      "mean_tokens": 2993.0666666666666,
+      "token_ratio_vs_strong": 9.247373841400616,
+      "cost_ratio_vs_strong": 0.7817996189781318,
       "cost_feasible": true
     },
     "16": {
       "accuracy": 0.9833333333333333,
-      "mean_tokens": 573.35,
-      "token_ratio_vs_strong": 1.7714212152420186,
-      "cost_ratio_vs_strong": 0.6438468008350052,
+      "mean_tokens": 4655.866666666667,
+      "token_ratio_vs_strong": 14.384757981462409,
+      "cost_ratio_vs_strong": 0.8766278551306216,
       "cost_feasible": true
     }
   },
@@ -1677,12 +1677,12 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6353610587543826,
+        "cost_ratio_vs_strong": 0.6794532944204617,
         "cost_feasible": true
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6353610587543826,
+        "cost_ratio_vs_strong": 0.6794532944204617,
         "cost_feasible": true
       }
     },
@@ -1704,12 +1704,12 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6474802902251676,
+        "cost_ratio_vs_strong": 0.7356647615573255,
         "cost_feasible": true
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6474802902251676,
+        "cost_ratio_vs_strong": 0.7356647615573255,
         "cost_feasible": true
       }
     },
@@ -1731,12 +1731,12 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6838379846375224,
+        "cost_ratio_vs_strong": 0.9042991629679169,
         "cost_feasible": true
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.6838379846375224,
+        "cost_ratio_vs_strong": 0.9042991629679169,
         "cost_feasible": true
       }
     },
@@ -1758,13 +1758,13 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.7444341419914472,
-        "cost_feasible": true
+        "cost_ratio_vs_strong": 1.1853564986522362,
+        "cost_feasible": false
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.7444341419914472,
-        "cost_feasible": true
+        "cost_ratio_vs_strong": 1.1853564986522362,
+        "cost_feasible": false
       }
     },
     "0.5": {
@@ -1785,13 +1785,13 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.9262226140532214,
-        "cost_feasible": true
+        "cost_ratio_vs_strong": 2.0285285057051943,
+        "cost_feasible": false
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 0.9262226140532214,
-        "cost_feasible": true
+        "cost_ratio_vs_strong": 2.0285285057051943,
+        "cost_feasible": false
       }
     },
     "1.0": {
@@ -1812,12 +1812,12 @@
       },
       "online_teacher_verify": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 1.229203400822845,
+        "cost_ratio_vs_strong": 3.4338151841267908,
         "cost_feasible": false
       },
       "hybrid_distill": {
         "accuracy": 0.9833333333333333,
-        "cost_ratio_vs_strong": 1.229203400822845,
+        "cost_ratio_vs_strong": 3.4338151841267908,
         "cost_feasible": false
       }
     }
@@ -1833,12 +1833,12 @@
           0.95,
           1.0
         ],
-        "mean_tokens": 573.35,
-        "token_ratio_vs_strong": 2.077731473092952,
-        "mean_cost_usd": 0.000803815,
+        "mean_tokens": 1884.5333333333333,
+        "token_ratio_vs_strong": 6.829256507821466,
+        "mean_cost_usd": 0.0010086733333333335,
         "mean_amortized_usd": 0.0009610763888888888,
-        "mean_cost_allin_usd": 0.0017648913888888887,
-        "cost_ratio_vs_strong": 0.7795456664703573,
+        "mean_cost_allin_usd": 0.0019697497222222224,
+        "cost_ratio_vs_strong": 0.8700307960345506,
         "strong_call_rate": 1.0,
         "cost_feasible": true,
         "token_feasible": false
@@ -1849,12 +1849,12 @@
           0.95,
           1.0
         ],
-        "mean_tokens": 573.35,
-        "token_ratio_vs_strong": 2.077731473092952,
-        "mean_cost_usd": 0.000803815,
+        "mean_tokens": 1884.5333333333333,
+        "token_ratio_vs_strong": 6.829256507821466,
+        "mean_cost_usd": 0.0010086733333333335,
         "mean_amortized_usd": 0.0009610763888888888,
-        "mean_cost_allin_usd": 0.0017648913888888887,
-        "cost_ratio_vs_strong": 0.7795456664703573,
+        "mean_cost_allin_usd": 0.0019697497222222224,
+        "cost_ratio_vs_strong": 0.8700307960345506,
         "strong_call_rate": 1.0,
         "cost_feasible": true,
         "token_feasible": false
@@ -1908,8 +1908,8 @@
         "0.02": true,
         "0.04": true,
         "0.1": true,
-        "0.2": true,
-        "0.5": true,
+        "0.2": false,
+        "0.5": false,
         "1.0": false
       }
     },
@@ -1938,27 +1938,27 @@
       "hybrid_by_reliability": {
         "1.0": {
           "accuracy": 0.9833333333333333,
-          "cost_ratio_vs_strong": 0.6438468008350052,
+          "cost_ratio_vs_strong": 0.7185807948764719,
           "cost_feasible": true
         },
         "0.7": {
           "accuracy": 0.9666666666666667,
-          "cost_ratio_vs_strong": 0.7212001175492997,
+          "cost_ratio_vs_strong": 0.7916488316004945,
           "cost_feasible": true
         },
         "0.4": {
           "accuracy": 0.9333333333333333,
-          "cost_ratio_vs_strong": 0.7366059666403193,
+          "cost_ratio_vs_strong": 0.8046755233983907,
           "cost_feasible": true
         },
         "0.2": {
           "accuracy": 0.8833333333333333,
-          "cost_ratio_vs_strong": 0.7828897873979042,
+          "cost_ratio_vs_strong": 0.8486501084290954,
           "cost_feasible": true
         },
         "0.0": {
           "accuracy": 0.85,
-          "cost_ratio_vs_strong": 0.8553929794694066,
+          "cost_ratio_vs_strong": 0.9168084351756146,
           "cost_feasible": false
         }
       },
@@ -1969,17 +1969,17 @@
       "hybrid_by_cost_multiplier": {
         "1.0": {
           "accuracy": 0.9833333333333333,
-          "cost_ratio_vs_strong": 0.6438468008350052,
+          "cost_ratio_vs_strong": 0.7185807948764719,
           "cost_feasible": true
         },
         "2.0": {
           "accuracy": 0.9833333333333333,
-          "cost_ratio_vs_strong": 0.9164801078210817,
+          "cost_ratio_vs_strong": 0.9912141018625483,
           "cost_feasible": true
         },
         "4.0": {
           "accuracy": 0.9833333333333333,
-          "cost_ratio_vs_strong": 1.4617467217932347,
+          "cost_ratio_vs_strong": 1.5364807158347014,
           "cost_feasible": false
         }
       }

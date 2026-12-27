@@ -30,3 +30,47 @@ jobs:
         run: python experiments/distillation_fair_baseline.py
       - name: Zero-judge deployable ceiling
         run: python experiments/deployable_ceiling.py
+      - name: Compute-coupled honest judge audit
+        run: python experiments/judge_compute_audit.py
+      - name: Joint cost-world stress
+        run: python experiments/cost_world_stress.py
+      - name: Deterministic certificate coverage
+        run: python experiments/certificate_coverage.py
+      - name: Literature-anchored student verifier
+        run: python experiments/literature_anchored_audit.py
+      - name: Zero-compliance falsification
+        run: python experiments/compliance_falsification.py
+      - name: Adversarial certificate attack
+        run: python experiments/adversarial_certificate_attack.py
+      - name: Distribution-shift robustness
+        run: python experiments/distribution_shift_audit.py
+      - name: Latency accounting
+        run: python experiments/latency_accounting.py
+      - name: White-box certificate attack
+        run: python experiments/whitebox_certificate_attack.py
+      - name: End-to-end white-box defence
+        run: python experiments/whitebox_endtoend.py
+      - name: Judge white-box audit
+        run: python experiments/judge_whitebox_audit.py
+      - name: Theorem 13 planner calibration
+        run: python experiments/planner_calibration.py
+      - name: Cluster bootstrap CIs
+        run: python experiments/bootstrap_cis.py
+      - name: OOD generalisation
+        run: python experiments/ood_generalization.py
+      - name: Real pricing case study
+        run: python experiments/real_pricing_case_study.py
+      - name: Result reference completeness
+        run: python scripts/check_results.py
+      - name: Cost-aware router dev-tuned evaluation
+        run: python experiments/cost_router.py
+      - name: Cost-aware router falsification
+        run: python experiments/cost_router_falsification.py
+      - name: Weak-error detectability stress
+        run: python experiments/detectability_stress.py
+      - name: Observable certificate-coverage phase boundary
+        run: python experiments/certificate_mix_phase.py
+      - name: Correlated samples and stable misconceptions
+        run: python experiments/correlation_phase.py
+      - name: Coverage-gated consensus defence
+        run: python experiments/coverage_gated_defence.py

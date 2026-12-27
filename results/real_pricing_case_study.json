@@ -1,0 +1,313 @@
+{
+  "claim": "Real 2026-12-27 pricing/capability anchored economic case study",
+  "data_sources": {
+    "prices": [
+      "modelpricing.io/prices (2026-12-27)",
+      "llmapiprices.xyz (2026-12-26)",
+      "aitoolset.xyz/compare/llm-api-pricing (2026-12-27)",
+      "runyard.dev/llms (OpenRouter snapshot)"
+    ],
+    "gpqa": "pricepertoken.com/leaderboards/benchmark/gpqa (2026-12-27)"
+  },
+  "pricing_table": {
+    "GPT-6 Astra (frontier)": {
+      "input": 10.0,
+      "output": 50.0,
+      "gpqa": 96.1,
+      "blend3to1": 20.0
+    },
+    "GPT-6 Luna (budget)": {
+      "input": 0.1,
+      "output": 0.5,
+      "gpqa": 91.1,
+      "blend3to1": 0.2
+    },
+    "Claude Opus 5.5 (frontier)": {
+      "input": 4.0,
+      "output": 20.0,
+      "gpqa": null,
+      "blend3to1": 8.0
+    },
+    "Claude Haiku 5.5 (budget)": {
+      "input": 0.1,
+      "output": 0.5,
+      "gpqa": null,
+      "blend3to1": 0.2
+    },
+    "GPT-5.6 Sol (frontier)": {
+      "input": 5.0,
+      "output": 30.0,
+      "gpqa": 94.1,
+      "blend3to1": 11.25
+    },
+    "GPT-5.6 Luna (budget)": {
+      "input": 0.2,
+      "output": 1.2,
+      "gpqa": 91.1,
+      "blend3to1": 0.45
+    },
+    "Gemini 3.8 Flash (budget)": {
+      "input": 0.375,
+      "output": 1.875,
+      "gpqa": 95.3,
+      "blend3to1": 0.75
+    },
+    "GPT-5.4 Nano (budget)": {
+      "input": 0.1,
+      "output": 0.625,
+      "gpqa": 81.7,
+      "blend3to1": 0.2313
+    },
+    "GPT-5 Nano (budget)": {
+      "input": 0.05,
+      "output": 0.4,
+      "gpqa": 67.6,
+      "blend3to1": 0.1375
+    },
+    "GLM-5.3 Flash (budget)": {
+      "input": 0.075,
+      "output": 0.25,
+      "gpqa": 91.2,
+      "blend3to1": 0.1187
+    },
+    "DeepSeek V4.1 Flash (budget)": {
+      "input": 0.05,
+      "output": 0.24,
+      "gpqa": null,
+      "blend3to1": 0.0975
+    },
+    "Qwen3.8 Flash (budget)": {
+      "input": 0.15,
+      "output": 0.47,
+      "gpqa": 92.3,
+      "blend3to1": 0.23
+    }
+  },
+  "price_ratios_vs_frontier": {
+    "GPT-6 Luna (budget)": {
+      "r_input": 0.01,
+      "r_output": 0.01,
+      "r_blend3to1": 0.01,
+      "gpqa_gap_pp": 5.0
+    },
+    "Claude Opus 5.5 (frontier)": {
+      "r_input": 0.4,
+      "r_output": 0.4,
+      "r_blend3to1": 0.4,
+      "gpqa_gap_pp": null
+    },
+    "Claude Haiku 5.5 (budget)": {
+      "r_input": 0.01,
+      "r_output": 0.01,
+      "r_blend3to1": 0.01,
+      "gpqa_gap_pp": null
+    },
+    "GPT-5.6 Sol (frontier)": {
+      "r_input": 0.5,
+      "r_output": 0.6,
+      "r_blend3to1": 0.5625,
+      "gpqa_gap_pp": 2.0
+    },
+    "GPT-5.6 Luna (budget)": {
+      "r_input": 0.02,
+      "r_output": 0.024,
+      "r_blend3to1": 0.0225,
+      "gpqa_gap_pp": 5.0
+    },
+    "Gemini 3.8 Flash (budget)": {
+      "r_input": 0.0375,
+      "r_output": 0.0375,
+      "r_blend3to1": 0.0375,
+      "gpqa_gap_pp": 0.8
+    },
+    "GPT-5.4 Nano (budget)": {
+      "r_input": 0.01,
+      "r_output": 0.0125,
+      "r_blend3to1": 0.01157,
+      "gpqa_gap_pp": 14.4
+    },
+    "GPT-5 Nano (budget)": {
+      "r_input": 0.005,
+      "r_output": 0.008,
+      "r_blend3to1": 0.00688,
+      "gpqa_gap_pp": 28.5
+    },
+    "GLM-5.3 Flash (budget)": {
+      "r_input": 0.0075,
+      "r_output": 0.005,
+      "r_blend3to1": 0.00594,
+      "gpqa_gap_pp": 4.9
+    },
+    "DeepSeek V4.1 Flash (budget)": {
+      "r_input": 0.005,
+      "r_output": 0.0048,
+      "r_blend3to1": 0.00487,
+      "gpqa_gap_pp": null
+    },
+    "Qwen3.8 Flash (budget)": {
+      "r_input": 0.015,
+      "r_output": 0.0094,
+      "r_blend3to1": 0.0115,
+      "gpqa_gap_pp": 3.8
+    }
+  },
+  "assumptions": {
+    "t_H_frontier_tokens": 1200,
+    "t_L_cheap_tokens_per_sample": 120,
+    "n_samples": 4,
+    "judge_in_tokens": 63,
+    "judge_out_tokens": 11,
+    "amortised_fraction_of_tH": 0.01,
+    "eps_parity": 0.05,
+    "price_ratio_r": 0.0125,
+    "cheap_blended_cost_fraction": 0.005,
+    "judge_cost_fraction": 0.06167
+  },
+  "theorem_11_headroom_fraction": 0.92333,
+  "max_cheap_tokens_per_task": 22280.0,
+  "max_judge_input_tokens": 1171.0,
+  "r_break_even_cheap_only": 2.32082,
+  "planner_scenarios": {
+    "simulator_conservative_capabilities": {
+      "status": "recommended",
+      "architecture": "cert_plus_student",
+      "predicted_accuracy": 0.9945,
+      "predicted_cost_ratio": 0.1288,
+      "necessary_budget_ok": true,
+      "reason": "cost-dominant parity",
+      "all_estimates": [
+        {
+          "architecture": "cert_only",
+          "predicted_accuracy": 0.9929,
+          "predicted_cost_ratio": 0.005,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "cert_plus_judge",
+          "predicted_accuracy": 0.993,
+          "predicted_cost_ratio": 0.1614,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "cert_plus_student",
+          "predicted_accuracy": 0.9945,
+          "predicted_cost_ratio": 0.1288,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "hybrid_judge",
+          "predicted_accuracy": 0.9793,
+          "predicted_cost_ratio": 0.4653,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "student_verifier",
+          "predicted_accuracy": 0.9838,
+          "predicted_cost_ratio": 0.3696,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        }
+      ],
+      "theorem": "Theorem 13 (layered-verifier cost dominance)",
+      "held_out_calibration": {
+        "cert_plus_judge": {
+          "cost_ratio_mae": 0.5873,
+          "false_recommendations": 0,
+          "n": 16
+        },
+        "hybrid_judge": {
+          "cost_ratio_mae": 0.287,
+          "false_recommendations": 3,
+          "n": 16
+        },
+        "cert_plus_student": {
+          "cost_ratio_mae": 0.4602,
+          "false_recommendations": 7,
+          "n": 16
+        },
+        "source": "results/planner_calibration.json"
+      },
+      "caveat": "Screening model with substantial held-out cost-ratio error; validate by measurement before deployment. Not a guarantee for named commercial LLMs."
+    },
+    "gpqa_anchored_capabilities": {
+      "status": "recommended",
+      "architecture": "cert_only",
+      "predicted_accuracy": 1.0,
+      "predicted_cost_ratio": 0.005,
+      "necessary_budget_ok": true,
+      "reason": "cost-dominant parity",
+      "all_estimates": [
+        {
+          "architecture": "cert_only",
+          "predicted_accuracy": 1.0,
+          "predicted_cost_ratio": 0.005,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "cert_plus_judge",
+          "predicted_accuracy": 0.9989,
+          "predicted_cost_ratio": 0.0673,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "cert_plus_student",
+          "predicted_accuracy": 0.9991,
+          "predicted_cost_ratio": 0.0557,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "hybrid_judge",
+          "predicted_accuracy": 0.9949,
+          "predicted_cost_ratio": 0.2898,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        },
+        {
+          "architecture": "student_verifier",
+          "predicted_accuracy": 0.996,
+          "predicted_cost_ratio": 0.2365,
+          "predicted_feasible": true,
+          "necessary_budget_ok": true,
+          "reason": "cost-dominant parity"
+        }
+      ],
+      "theorem": "Theorem 13 (layered-verifier cost dominance)",
+      "held_out_calibration": {
+        "cert_plus_judge": {
+          "cost_ratio_mae": 0.5873,
+          "false_recommendations": 0,
+          "n": 16
+        },
+        "hybrid_judge": {
+          "cost_ratio_mae": 0.287,
+          "false_recommendations": 3,
+          "n": 16
+        },
+        "cert_plus_student": {
+          "cost_ratio_mae": 0.4602,
+          "false_recommendations": 7,
+          "n": 16
+        },
+        "source": "results/planner_calibration.json"
+      },
+      "caveat": "Screening model with substantial held-out cost-ratio error; validate by measurement before deployment. Not a guarantee for named commercial LLMs."
+    }
+  },
+  "meta_critique": "Published prices and GPQA scores are external facts; the controller overheads, certificate coverage and judge behaviour are measured on our synthetic benchmark with a mechanistic provider, NOT on these named models. The 5pp GPQA gap between GPT-6 Astra (96.1%) and GPT-6 Luna (91.1%) at r=0.0125 makes the *economic* headroom very large, but whether a short frontier judge can actually close a 5pp GPQA gap on graduate science questions remains unmeasured and is likely harder than our synthetic benchmark. These numbers are a budgeting envelope, not a demonstrated GPQA parity result."
+}

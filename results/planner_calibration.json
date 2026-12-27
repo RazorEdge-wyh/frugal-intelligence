@@ -1,0 +1,2029 @@
+{
+  "claim": "Theorem 13 planner calibration with held-out world validation",
+  "fitted_judge_corr_bonus": 0.35,
+  "n_train": 16,
+  "n_holdout": 16,
+  "train_stats": {
+    "cert_plus_judge": {
+      "cost_ratio_mae": 0.6139,
+      "feasibility_agreement": 0.5,
+      "false_recommendations": 0
+    },
+    "hybrid_judge": {
+      "cost_ratio_mae": 0.236,
+      "feasibility_agreement": 0.8125,
+      "false_recommendations": 2
+    },
+    "cert_plus_student": {
+      "cost_ratio_mae": 0.433,
+      "feasibility_agreement": 0.75,
+      "false_recommendations": 4
+    }
+  },
+  "holdout_stats": {
+    "cert_plus_judge": {
+      "cost_ratio_mae": 0.5873,
+      "feasibility_agreement": 0.5625,
+      "false_recommendations": 0
+    },
+    "hybrid_judge": {
+      "cost_ratio_mae": 0.287,
+      "feasibility_agreement": 0.6875,
+      "false_recommendations": 3
+    },
+    "cert_plus_student": {
+      "cost_ratio_mae": 0.4602,
+      "feasibility_agreement": 0.5625,
+      "false_recommendations": 7
+    }
+  },
+  "train_rows": [
+    {
+      "world": 0,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_decay": 0.4,
+        "sample_rho": 0.25,
+        "copula_rho": 0.75,
+        "conf_bias": 0.35,
+        "teacher_in": 220,
+        "teacher_out": 24,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.6189,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9,
+          "cost_ratio": 1.7952,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 0.8252,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 24,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 1,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.55,
+        "judge_decay": 0.2,
+        "sample_rho": 0.5,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 320,
+        "teacher_out": 16,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.1412,
+          "feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 2.7077,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.4289,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 16,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 2,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_decay": 0.4,
+        "sample_rho": 0.0,
+        "copula_rho": 0.55,
+        "conf_bias": 0.1,
+        "teacher_in": 140,
+        "teacher_out": 80,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.4042,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.0138,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5912,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 80,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 3,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.1,
+        "judge_capability": 1.0,
+        "judge_decay": 0.0,
+        "sample_rho": 0.75,
+        "copula_rho": 0.55,
+        "conf_bias": 0.1,
+        "teacher_in": 220,
+        "teacher_out": 24,
+        "strong_verbosity": 1.15,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.5451,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.0353,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.8233,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 24,
+        "judge_alpha": 0.1,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 4,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.7,
+        "judge_decay": 0.2,
+        "sample_rho": 0.5,
+        "copula_rho": 0.55,
+        "conf_bias": 0.35,
+        "teacher_in": 320,
+        "teacher_out": 80,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.6677,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 2.1266,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.6876,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 80,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 5,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_decay": 0.6,
+        "sample_rho": 0.5,
+        "copula_rho": 0.75,
+        "conf_bias": 0.0,
+        "teacher_in": 140,
+        "teacher_out": 48,
+        "strong_verbosity": 1.15,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5554,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.8833,
+          "cost_ratio": 2.0245,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 0.9431,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 48,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 6,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.85,
+        "judge_decay": 0.2,
+        "sample_rho": 0.25,
+        "copula_rho": 0.3,
+        "conf_bias": 0.1,
+        "teacher_in": 80,
+        "teacher_out": 48,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6516,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.2962,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.0636,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 48,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 7,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_decay": 0.4,
+        "sample_rho": 0.0,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 80,
+        "teacher_out": 80,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5763,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.827,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.7403,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 80,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 8,
+      "params": {
+        "r_price": 0.15,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_decay": 0.6,
+        "sample_rho": 0.75,
+        "copula_rho": 0.3,
+        "conf_bias": 0.1,
+        "teacher_in": 80,
+        "teacher_out": 16,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8333,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5518,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.7065,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.2301,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.15,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 16,
+        "judge_alpha": 0.6,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 9,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_decay": 0.0,
+        "sample_rho": 0.0,
+        "copula_rho": 0.55,
+        "conf_bias": 0.35,
+        "teacher_in": 320,
+        "teacher_out": 48,
+        "strong_verbosity": 1.35,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3653,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.9084,
+          "feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5361,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 48,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 10,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.85,
+        "judge_decay": 0.2,
+        "sample_rho": 0.75,
+        "copula_rho": 0.3,
+        "conf_bias": 0.0,
+        "teacher_in": 140,
+        "teacher_out": 16,
+        "strong_verbosity": 1.55,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8333,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3531,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9,
+          "cost_ratio": 1.0683,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9333,
+          "cost_ratio": 0.7848,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 16,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 11,
+      "params": {
+        "r_price": 0.15,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.7,
+        "judge_decay": 0.0,
+        "sample_rho": 0.5,
+        "copula_rho": 0.55,
+        "conf_bias": 0.35,
+        "teacher_in": 80,
+        "teacher_out": 24,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.587,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.2538,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.9373,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.15,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 24,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 12,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_decay": 0.0,
+        "sample_rho": 0.0,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 220,
+        "teacher_out": 24,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3752,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.7371,
+          "feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6078,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 24,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 13,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_decay": 0.4,
+        "sample_rho": 0.75,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 140,
+        "teacher_out": 48,
+        "strong_verbosity": 1.15,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.2655,
+          "feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.8833,
+          "cost_ratio": 3.0153,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.5994,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 48,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 14,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.7,
+        "judge_decay": 0.6,
+        "sample_rho": 0.25,
+        "copula_rho": 0.3,
+        "conf_bias": 0.0,
+        "teacher_in": 220,
+        "teacher_out": 80,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3783,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9333,
+          "cost_ratio": 2.2207,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.7068,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 80,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 15,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.55,
+        "judge_decay": 0.6,
+        "sample_rho": 0.25,
+        "copula_rho": 0.3,
+        "conf_bias": 0.0,
+        "teacher_in": 320,
+        "teacher_out": 16,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.9505,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9333,
+          "cost_ratio": 2.9257,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.3853,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 16,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    }
+  ],
+  "holdout_rows": [
+    {
+      "world": 0,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.4,
+        "judge_capability": 1.0,
+        "judge_decay": 0.2,
+        "sample_rho": 0.5,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 140,
+        "teacher_out": 80,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.482,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.2643,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 0.7352,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 80,
+        "judge_alpha": 0.4,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 1,
+      "params": {
+        "r_price": 0.15,
+        "judge_alpha": 0.25,
+        "judge_capability": 1.0,
+        "judge_decay": 0.4,
+        "sample_rho": 0.75,
+        "copula_rho": 0.55,
+        "conf_bias": 0.1,
+        "teacher_in": 320,
+        "teacher_out": 16,
+        "strong_verbosity": 1.15,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.8709,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9,
+          "cost_ratio": 2.1983,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.0676,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.15,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 16,
+        "judge_alpha": 0.25,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 2,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.85,
+        "judge_decay": 0.6,
+        "sample_rho": 0.25,
+        "copula_rho": 0.55,
+        "conf_bias": 0.0,
+        "teacher_in": 320,
+        "teacher_out": 24,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3387,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.4117,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.6055,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 24,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 3,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.85,
+        "judge_decay": 0.6,
+        "sample_rho": 0.75,
+        "copula_rho": 0.3,
+        "conf_bias": 0.2,
+        "teacher_in": 220,
+        "teacher_out": 48,
+        "strong_verbosity": 1.55,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8333,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.8741,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.85,
+          "cost_ratio": 2.7565,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.4537,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 48,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 4,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_decay": 0.4,
+        "sample_rho": 0.0,
+        "copula_rho": 0.75,
+        "conf_bias": 0.1,
+        "teacher_in": 140,
+        "teacher_out": 24,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6147,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.6528,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.7972,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 24,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 5,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_decay": 0.6,
+        "sample_rho": 0.75,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 220,
+        "teacher_out": 16,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3736,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9333,
+          "cost_ratio": 1.1109,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 0.7016,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 16,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 6,
+      "params": {
+        "r_price": 0.08,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_decay": 0.0,
+        "sample_rho": 0.0,
+        "copula_rho": 0.75,
+        "conf_bias": 0.2,
+        "teacher_in": 320,
+        "teacher_out": 24,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.4285,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.9114,
+          "feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6078,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.08,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 24,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 7,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.55,
+        "judge_decay": 0.4,
+        "sample_rho": 0.5,
+        "copula_rho": 0.3,
+        "conf_bias": 0.1,
+        "teacher_in": 80,
+        "teacher_out": 80,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.4764,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.8833,
+          "cost_ratio": 2.3855,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9333,
+          "cost_ratio": 1.0148,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 80,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 8,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.85,
+        "judge_decay": 0.6,
+        "sample_rho": 0.75,
+        "copula_rho": 0.55,
+        "conf_bias": 0.35,
+        "teacher_in": 140,
+        "teacher_out": 48,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.598,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9,
+          "cost_ratio": 1.8367,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 0.8598,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.75,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 48,
+        "judge_alpha": 0.4,
+        "judge_capability": 0.85,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 9,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.7,
+        "judge_decay": 0.4,
+        "sample_rho": 0.25,
+        "copula_rho": 0.3,
+        "conf_bias": 0.0,
+        "teacher_in": 320,
+        "teacher_out": 48,
+        "strong_verbosity": 1.35,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3469,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.6018,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6128,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 320,
+        "judge_out": 48,
+        "judge_alpha": 0.1,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 10,
+      "params": {
+        "r_price": 0.15,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.55,
+        "judge_decay": 0.0,
+        "sample_rho": 0.25,
+        "copula_rho": 0.3,
+        "conf_bias": 0.35,
+        "teacher_in": 140,
+        "teacher_out": 16,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5366,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.8312,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.0618,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.15,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 140,
+        "judge_out": 16,
+        "judge_alpha": 0.6,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 11,
+      "params": {
+        "r_price": 0.04,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_decay": 0.2,
+        "sample_rho": 0.5,
+        "copula_rho": 0.75,
+        "conf_bias": 0.0,
+        "teacher_in": 220,
+        "teacher_out": 80,
+        "strong_verbosity": 1.35,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.8667,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5373,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.3996,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5758,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.04,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 437.0,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 80,
+        "judge_alpha": 0.0,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 12,
+      "params": {
+        "r_price": 0.02,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.55,
+        "judge_decay": 0.0,
+        "sample_rho": 0.0,
+        "copula_rho": 0.55,
+        "conf_bias": 0.35,
+        "teacher_in": 80,
+        "teacher_out": 16,
+        "strong_verbosity": 1.15,
+        "distill_quality": 0.7
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.3786,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.9904,
+          "feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.67,
+          "feasible": true
+        }
+      },
+      "input": {
+        "r_price": 0.02,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 16,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.55,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 13,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.7,
+        "judge_decay": 0.0,
+        "sample_rho": 0.25,
+        "copula_rho": 0.75,
+        "conf_bias": 0.35,
+        "teacher_in": 80,
+        "teacher_out": 80,
+        "strong_verbosity": 1.55,
+        "distill_quality": 0.4
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 0.9021,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.7206,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.1433,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.25,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 80,
+        "judge_alpha": 0.25,
+        "judge_capability": 0.7,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 14,
+      "params": {
+        "r_price": 0.3,
+        "judge_alpha": 0.0,
+        "judge_capability": 1.0,
+        "judge_decay": 0.2,
+        "sample_rho": 0.0,
+        "copula_rho": 0.55,
+        "conf_bias": 0.1,
+        "teacher_in": 80,
+        "teacher_out": 48,
+        "strong_verbosity": 1.55,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.6588,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.1505,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 1.0156,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.3,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 501.7,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.0,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 80,
+        "judge_out": 48,
+        "judge_alpha": 0.0,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    },
+    {
+      "world": 15,
+      "params": {
+        "r_price": 0.15,
+        "judge_alpha": 0.25,
+        "judge_capability": 1.0,
+        "judge_decay": 0.2,
+        "sample_rho": 0.5,
+        "copula_rho": 0.3,
+        "conf_bias": 0.0,
+        "teacher_in": 220,
+        "teacher_out": 24,
+        "strong_verbosity": 1.15,
+        "distill_quality": 1.0
+      },
+      "measured": {
+        "direct_strong": {
+          "accuracy": 0.85,
+          "cost_ratio": 1.0,
+          "feasible": false
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "cost_ratio": 0.5828,
+          "feasible": true
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9667,
+          "cost_ratio": 1.5684,
+          "feasible": false
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.95,
+          "cost_ratio": 1.1176,
+          "feasible": false
+        }
+      },
+      "input": {
+        "r_price": 0.15,
+        "q_strong": 0.917,
+        "q_weak": 0.62,
+        "t_strong": 372.3,
+        "t_weak_sample": 110.0,
+        "n_samples": 4,
+        "sample_rho": 0.5,
+        "p_exact_cert": 0.883,
+        "cert_recall": 0.887,
+        "k_agree": 2,
+        "judge_in": 220,
+        "judge_out": 24,
+        "judge_alpha": 0.25,
+        "judge_capability": 1.0,
+        "judge_out_ref": 252.0,
+        "judge_corr_bonus": 0.35,
+        "student_in": 60.0,
+        "student_out": 8.0,
+        "student_reliability": 0.987,
+        "amortised_usd_per_task": 0.0,
+        "strong_price_per_m": 15.0,
+        "eps": 0.05
+      }
+    }
+  ],
+  "meta_critique": "A single fitted correlation bonus captures the shared task-difficulty noise between the weak generator and the frontier judge. Even so, held-out cost-ratio MAE is non-trivial; the planner is a triage screening tool that must be validated by measurement on any new model pair, not a formal guarantee."
+}

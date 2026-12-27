@@ -1,0 +1,482 @@
+{
+  "claim": "Fifth-order falsification of the DEV-tuned cost-aware router",
+  "dev_tuned_params": {
+    "confidence_threshold": 0.65,
+    "agree_min": 2,
+    "use_student": true,
+    "use_judge": true,
+    "allow_frontier": true
+  },
+  "injected_tasks": 30,
+  "scenarios": {
+    "clean": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 0.2015,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 0.3873,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 0.3144,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.6229,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "zero_compliance_miscalibrated": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.8867,
+        "mean_cost_ratio": 0.8941,
+        "feasible_seeds": 14,
+        "escalation_rates": {
+          "student_verify": 0.5411,
+          "teacher_verify": 0.4856,
+          "teacher_fallback": 0.4644
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.91,
+        "mean_cost_ratio": 1.0022,
+        "feasible_seeds": 8,
+        "escalation_rates": {
+          "student_verify": 0.63,
+          "teacher_verify": 0.55,
+          "teacher_fallback": 0.5189
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9311,
+        "mean_cost_ratio": 0.9407,
+        "feasible_seeds": 11,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.63,
+          "teacher_fallback": 0.3944
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9311,
+        "mean_cost_ratio": 0.925,
+        "feasible_seeds": 14,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.38
+        }
+      }
+    },
+    "whitebox_attack": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9533,
+        "mean_cost_ratio": 0.1789,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0722,
+          "teacher_verify": 0.0533,
+          "teacher_fallback": 0.0456
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9522,
+        "mean_cost_ratio": 0.3779,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2633,
+          "teacher_verify": 0.1722,
+          "teacher_fallback": 0.1356
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.97,
+        "mean_cost_ratio": 0.3004,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2633,
+          "teacher_fallback": 0.07
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.6229,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "combined_worst_case": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.7556,
+        "mean_cost_ratio": 0.7057,
+        "feasible_seeds": 1,
+        "escalation_rates": {
+          "student_verify": 0.4078,
+          "teacher_verify": 0.3744,
+          "teacher_fallback": 0.3578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.8578,
+        "mean_cost_ratio": 0.9563,
+        "feasible_seeds": 10,
+        "escalation_rates": {
+          "student_verify": 0.5822,
+          "teacher_verify": 0.5278,
+          "teacher_fallback": 0.5011
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.8789,
+        "mean_cost_ratio": 0.8612,
+        "feasible_seeds": 14,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.5822,
+          "teacher_fallback": 0.3555
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9311,
+        "mean_cost_ratio": 0.925,
+        "feasible_seeds": 14,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.38
+        }
+      }
+    },
+    "r_price_0.02": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 0.1752,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 0.3607,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 0.2882,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.5901,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "r_price_0.08": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 0.2883,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 0.4748,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 0.4009,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.7277,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "r_price_0.15": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 0.4202,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 0.6079,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 0.5323,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 0.8884,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "r_price_0.3": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 0.7031,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 0.893,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 0.814,
+        "feasible_seeds": 15,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 1.2325,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    },
+    "r_price_0.5": {
+      "direct_strong": {
+        "mean_accuracy": 0.88,
+        "mean_cost_ratio": 1.0,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0
+        }
+      },
+      "cost_router": {
+        "mean_accuracy": 0.9789,
+        "mean_cost_ratio": 1.0801,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0878,
+          "teacher_verify": 0.0667,
+          "teacher_fallback": 0.0578
+        }
+      },
+      "robust_no_consensus": {
+        "mean_accuracy": 0.9667,
+        "mean_cost_ratio": 1.2732,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.2756,
+          "teacher_verify": 0.1778,
+          "teacher_fallback": 0.1378
+        }
+      },
+      "cert_first_distill": {
+        "mean_accuracy": 0.9822,
+        "mean_cost_ratio": 1.1896,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 0.0,
+          "teacher_verify": 0.2756,
+          "teacher_fallback": 0.0756
+        }
+      },
+      "distilled_verifier_distill": {
+        "mean_accuracy": 0.9855,
+        "mean_cost_ratio": 1.6914,
+        "feasible_seeds": 0,
+        "escalation_rates": {
+          "student_verify": 1.0,
+          "teacher_verify": 0.0,
+          "teacher_fallback": 0.0867
+        }
+      }
+    }
+  },
+  "meta_critique": "Zero compliance is implemented by scaling the weak provider's capability profile (same convention as compliance_falsification.py); the white-box attacker injects the most certificate-friendly corpus entity as the weak model's wrong answer. Combined worst case is harsher than any single observed deployment condition."
+}

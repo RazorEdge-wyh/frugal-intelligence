@@ -1,0 +1,33 @@
+{
+  "claim": "End-to-end cost-dominance under existential white-box certificate attack",
+  "injected_tasks": 30,
+  "n_test": 60,
+  "variants": {
+    "vulnerable_agree1": {
+      "mean_accuracy": 0.9067,
+      "mean_cost_ratio": 0.209,
+      "feasible_seeds": 14
+    },
+    "agree2": {
+      "mean_accuracy": 0.9367,
+      "mean_cost_ratio": 0.2435,
+      "feasible_seeds": 15
+    },
+    "agree2_strict_type": {
+      "mean_accuracy": 0.97,
+      "mean_cost_ratio": 0.3004,
+      "feasible_seeds": 15
+    },
+    "agree2_zero_judge": {
+      "mean_accuracy": 0.9033,
+      "mean_cost_ratio": 0.0869,
+      "feasible_seeds": 13
+    },
+    "agree3_strict_type": {
+      "mean_accuracy": 0.98,
+      "mean_cost_ratio": 0.3277,
+      "feasible_seeds": 15
+    }
+  },
+  "meta_critique": "The attacker injects the single most certificate-friendly corpus entity as the weak model's wrong answer on every task where such an entity exists. This is a worst-case error distribution, harsher than a real weak model's near-random wrong answers. Agreement defences (cert_min_agree >= 2) trade gold recall for soundness; a judge fallback restores accuracy when agreement fails."
+}

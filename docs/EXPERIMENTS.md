@@ -317,15 +317,23 @@ Theorem 9 (`docs/THEORY.md` §7):
   frontier judge (140 in / 24 out).
 * `hybrid_distill`: both plus an optional frontier fallback.
 
+> **Regeneration notice (2026-12-26).** After the batched-sampling refactor
+> (`OnlineTeacherVerify` now generates all weak samples before judging, which
+> forfeits first-sample early-exit), all cost-dominated JSON results were
+> regenerated. The canonical values below supersede earlier rounded numbers in
+> §9–§11; every number is reproduced by `make` on the current commit.
+
 Main seed (test $n=60$, legacy `oracle_leaky` judge): `hybrid_distill`
-**0.983 @ 573.4t (1.77× frontier tokens)** at **0.644× frontier cost** vs
+**0.983 @ 1884.5t (5.82× frontier tokens)** at **0.719× frontier cost** vs
 `direct_strong` 0.917 @ 323.7t.  15 seeds: **0.961 vs 0.880 accuracy,
-0.652× cost, 15/15 cost-dominant feasible, 0/15 token-feasible**.  Seven
+0.727× cost, 15/15 cost-dominant feasible, 0/15 token-feasible**.  Seven
 meta-audits (M1–M7) locate collapse at judge reliability 0.0 and judge cost ×4.
 
-**Second-order audit (§11) supersedes the headline interpretation:** the
-legacy judge read `task.answer` (undeployable).  The deployable boundary and
-corrected accounting are in §11 and `docs/JUDGE_AND_CONSTRUCT_AUDIT.md`.
+**Second- and third-order audits (§11–§12) supersede the headline
+interpretation:** the legacy judge read `task.answer`, and its `blind_short`
+successor still conditioned its verdict on `is_correct`.  The deployable
+boundary and corrected accounting are in §11–§12 and
+`docs/THIRD_ORDER_AUDIT.md`.
 
 ---
 
@@ -336,14 +344,14 @@ Three audits attack the mechanisms that §9 took on faith:
 * `experiments/judge_leakage_audit.py` (`make judge-audit`,
   `results/judge_leakage_audit.json`): introduces `blind_short` and
   `blind_compare`, `judge_capability`, `judge_difficulty_decay`, and
-  `sample_rho`.  Honest solve-and-compare costs **2.107×** and fails;
-  `blind_short` survives at **0.728×** (15/15 seeds, 0.960 vs 0.880) but
+  `sample_rho`.  Honest solve-and-compare costs **2.177×** and fails;
+  `blind_short` survives at **0.798×** (0.454× under `per_card`) but
   collapses once capability < 0.4 or weak samples are perfectly correlated.
 * `experiments/distillation_construct_validity.py` (`make construct-audit`,
   `results/distillation_construct_validity.json`): shows the four offline
   cards are hand-authored templates (+5.0pp over no-bank), exposes the
-  `per_prompt` vs `per_card` build convention (0.728× vs 0.401×), and
-  numerically verifies the corrected Theorem-9 floor as $r\to0$ (0.3748).
+  `per_prompt` vs `per_card` build convention, and numerically verifies the
+  corrected Theorem-9 floor as $r\to0$.
 * `experiments/distillation_fair_baseline.py` (`make fair-baseline`,
   `results/distillation_fair_baseline.json`): gives the frontier the same
   external bundle (0.917 @ 0.857×), stratifies by externalisability (low
@@ -355,24 +363,58 @@ Three audits attack the mechanisms that §9 took on faith:
   judge completely (deterministic calculator on 28% of items + weak confidence
   routing + fallback), reaching 0.983 @ 0.167× with calibrated confidence.
   Under realistic overconfidence (`bias=0.20`, `noise=0.25`) over 15 seeds it
-  falls to **8/15** feasible, whereas `blind_short` holds **15/15** at
-  0.960 vs 0.880 and 0.384× cost.  Confidence-gating the judge
+  falls to **8/15** feasible (0.0788×), whereas `blind_short` holds **15/15**
+  at 0.960 vs 0.880 and 0.454× cost.  Confidence-gating the judge
   (`adaptive_judge_distill`) is worse still at **6/15**: overconfidence
   suppresses the judge calls that would catch the error.
 
-Backed by 7 new regression tests (31/31 passing), including a behavioural
+Backed by 7 new regression tests (31/31 passing at the time), including a behavioural
 proof that `judge_capability=0` forces blind modes to reject all candidates
 while `oracle_leaky` still accepts ~50%, and that zero-judge routing never
 emits a `teacher_verify` ledger event.
 
 ---
 
-## 10. Reproducing everything
+## 12. Third-order audit (2026-12-26, 37 unit tests)
+
+`docs/THIRD_ORDER_AUDIT.md` is the canonical summary of this round. Key commands
+and results:
+
+| Make target | Result file | Canonical finding |
+|---|---|---|
+| `judge-compute` | `judge_compute_audit.json` | `blind_short` is a latent-oracle gate (α-invariant sensitivity 0.6667); honest `blind_coupled` is 15/15 at α≤0.25, 2/15 at α=0.5, 0/15 at α≥0.75 |
+| `cost-stress` | `cost_world_stress.json` | 11-parameter joint worlds: honest 4/32 vs latent-oracle 11/32; 7-domain cluster-bootstrap P(feasible)=1.0 at α=0.25, 0.046 at α=0.5 |
+| `certs` | `certificate_coverage.json` | after F1 construct repair: gold conjunction recall 0.887, 0% false accept on clean distractors; `cert_first_distill` 0.983 @ 0.183× with judge fallback, 0.950 @ 0.052× with zero judge; 15/15 feasible calibrated + miscalibrated |
+| `lit-anchor` | `literature_anchored_audit.json` | κ = 31.38 (one judge ≈ 31 weak samples, 0.203 of a frontier solve); Weaver-style student verifier 0.215× at N=600 vs frontier judge 0.418× (crossover N≈200–300); Theorem 10.2 corrected |
+| `compliance` | `compliance_falsification.json` | `boost_scale=0` + miscalibration: frontier judge 0/15 @ 1.302×, `cert_first_distill` 15/15 @ 0.553×, `distilled_verifier_distill` 15/15 @ 0.517× |
+| `cert-attack` | `adversarial_certificate_attack.json` | corpus-grounded wrong answers raise conjunction false-accept 0.000 → 0.0755; `cert_first_distill` with judge fallback still 15/15 @ 0.194× |
+| `whitebox` | `whitebox_certificate_attack.json` | existential attacker breaks 0/23 exact-certificate tasks but 30/30 extractive grounding tasks; agreement ≥2 lowers analytic false accept to 0.0016 |
+| `whitebox-e2e` | `whitebox_endtoend.json` | worst-case injected wrong answers on 30/60 tasks: `agree3 + strict + type` 0.980 @ 0.328×, 15/15; zero-judge `agree2` 0.903 @ 0.087×, 13/15 |
+| `judge-whitebox` | `judge_whitebox_audit.json` | `blind_coupled` 0 false accept by selective abstention; forced-choice `blind_compare` over shared corpus pool 0.033 collisions; end-to-end 15/15 for all three surviving architectures |
+| `planner` | `planner_calibration.json` | Theorem 13 `frugal plan` held-out (16 worlds): MAE 0.287–0.587, 0–7 false recommendations; screening tool only |
+| `bootstrap` | `bootstrap_cis.json` | 7-domain cluster bootstrap (B=2000): `cert_first_distill` gap +0.1025 [0.0677, 0.1399], cost 0.311 [0.176, 0.487], P(feasible)=1.000 |
+| `ood` | `ood_generalization.json` | 100 fresh OOD tasks: `cert_first_distill` 0.9493 @ 0.681× (15/15) vs frontier 0.8040; `hybrid_distill` 0.9633 @ 0.991× (9/15) |
+| `pricing` | `real_pricing_case_study.json` | 2026-12-27 prices/GPQA: Astra/Luna r=0.0100, gap 5.0pp, Theorem 13 headroom 0.923, max cheap 22,280t/task, max judge input 1,171t |
+| `real-cert-pilot` | `real_cert_first_pilot.json` | single-model real-API control loop: cert parsers + strict JSON verdicts (2/2) validated, 0.80 vs 0.80 accuracy at 2.25× tokens, no weak/frontier advantage |
+| `real-judge-probe` | `real_judge_probe_v2.json` | real API: 4/4 compliance + 4/4 correct verdicts under strict JSON schema at 62.8 in + 11.0 out tokens (2 paired tasks) |
+| `real-calibration` | `real_probe_calibration.json` | real 63+11 footprint: α=0.25 → 15/15 @ 0.570×, α=0.5 → 11/15, α=0.75 → 0/15 |
+| `shift` | `distribution_shift_audit.json` | frozen parameters feasible across difficulty, externalisability, 7 domains, retrieval degradation; price ratio r≤0.15 for frontier judge alone, up to 0.50 with certificate pre-filtering |
+| `latency` | `latency_accounting.json` | sequential verification 3.5–8.4× slower than frontier; batching cuts to 1.9–3.3× at ~0.06× cheap-tier cost |
+
+| `cost-router` | `cost_router.json` | DEV-tuned 6-rung cascade: TEST 0.9789 @ 0.202× (15/15), OOD 0.9433 @ 0.562× (15/15); 6.7% judge / 5.8% frontier fallback |
+| `cost-router-falsify` | `cost_router_falsification.json` | combined worst case collapses consensus rung to 1/15; `robust_no_consensus` 10/15, `cert_first_distill` 14/15, `distilled_verifier_distill` 14/15 |
+| `detectability-stress` | `detectability_stress.json` | Zhou-style weak-error detectability sweep (7 levels × 15 seeds): judge-dependent methods fail at det=0.00; stacked hostile regime leaves only `cost_router` 10/15 @ 0.974× |
+| `certificate-mix` | `certificate_mix_phase.json` | Theorem 14 observable strata (exact 23 / attribution 30 / none 7): exact vs attribution indistinguishable; 20 fresh OOD certificate-free tasks collapse router to 0/15 @ 1.516× |
+| `correlation-phase` | `correlation_phase.json` | Theorem 15: `sample_rho` 0→1 alone does not collapse consensus; `systematic_error=0.8` before `type` repair caused 0.3433 @ 0.284× false accepts, repaired to 0.8133 @ 1.595× |
+| `coverage-gated-defence` | `coverage_gated_defence.json` | ninth-order `CoverageGatedRouter` + `type` repair: benchmark clean 15/15 @ 0.295×; OOD cert-free systematic accuracy restored to 0.8133 at 1.595× (0/15) |
+---
+
+## 13. Reproducing everything
 
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 31 unit tests (incl. calibration, correlation, blind-judge, build-mode & zero-judge regressions)
+make test             # 48 unit tests (incl. calibration, correlation, honest-judge, certificate, student-verifier, white-box, OOD, pricing, detectability, coverage & type-repair regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -395,5 +437,29 @@ make judge-audit      # ground-truth leakage & blind-judge audit
 make construct-audit  # teacher-bank attribution, build cost, Theorem-9 floor
 make fair-baseline    # fair frontier baseline + r x judge-input feasibility map
 make deployable       # zero-judge deployable ceiling + confidence miscalibration
+make judge-compute    # J4 latent-oracle isolation + honest compute-coupled judge
+make cost-stress      # 11-parameter joint world stress + domain cluster bootstrap
+make certs            # deterministic certificate coverage and cost economics
+make lit-anchor       # literature anchors + Weaver-style student verifier
+make compliance       # zero prompt-only compliance + confidence miscalibration
+make cert-attack      # corpus-grounded adversarial distractor attack
+make shift            # distribution / retrieval / price-ratio shift maps
+make latency          # wall-clock latency schedules
+make real-judge-probe # real-API constrained verdict probe (rate-limited)
+make real-calibration # back-calibrate boundary with measured judge footprint
+make whitebox         # F2 white-box adaptive adversary against certificates
+make whitebox-e2e     # F2 end-to-end layered defence under injected wrong answers
+make judge-whitebox   # F3 selective vs forced-choice judge audit
+make planner          # F4 Theorem 13 planner fit + held-out validation
+make bootstrap        # F5 domain-cluster bootstrap CIs
+make ood              # F5 independent OOD task generator
+make pricing          # F6 real 2026 pricing/capability case study
+make cost-router      # F5/fifth-order DEV-tuned adaptive router
+make cost-router-falsify # fifth-order falsification of the adaptive router
+make detectability-stress # sixth-order weak-error detectability sweep (Zhou-style)
+make certificate-mix    # seventh-order observable certificate-coverage phase boundary
+make correlation-phase  # eighth-order sample correlation + stable misconception attack
+make coverage-gated-defence # ninth-order coverage-gated consensus + type repair
 make figures          # SVG figures
+python scripts/check_results.py  # verify all result JSONs are referenced and finite
 ```

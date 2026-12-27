@@ -54,6 +54,7 @@ class MethodContext:
     last_retrieved: list[str] = field(default_factory=list)
     compressor: EvidenceCompressor | None = None
     distillate_bank: Any = None
+    verifier_bank: Any = None
 
     def call_model(
         self,

@@ -102,6 +102,7 @@ class Task:
     requires: dict[str, float] = field(default_factory=dict)
     difficulty: float = 0.5          # higher -> steeper capability threshold
     externalizable: float = 0.5      # how much external structure can substitute for params
+    detectability: float = 0.5       # how easily a wrong answer is detectable by a short judge
     reference: str = ""              # supporting fact / passage (for audit, not shown to direct)
     gold_expr: str = ""              # optional exact-arithmetic expression for the tool oracle
     support_docs: list[str] = field(default_factory=list)  # environment-side relevant docs

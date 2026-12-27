@@ -1,0 +1,620 @@
+{
+  "claim": "Distribution-shift robustness of certificate + student-verifier cost dominance",
+  "S1_S2_strata": {
+    "all_test": {
+      "n": 60,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.9167,
+          "mean_tokens": 323.7,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 2056.9,
+          "cost_ratio": 0.6458,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1205.6,
+          "cost_ratio": 0.1977,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9833,
+          "mean_tokens": 1449.0,
+          "cost_ratio": 0.2133,
+          "cost_feasible": true
+        }
+      }
+    },
+    "hard_difficulty_ge_0.6": {
+      "n": 16,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.9375,
+          "mean_tokens": 350.1,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9375,
+          "mean_tokens": 2143.6,
+          "cost_ratio": 0.6876,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9375,
+          "mean_tokens": 1313.1,
+          "cost_ratio": 0.366,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9375,
+          "mean_tokens": 1632.2,
+          "cost_ratio": 0.3727,
+          "cost_feasible": true
+        }
+      }
+    },
+    "easy_difficulty_lt_0.6": {
+      "n": 44,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.9091,
+          "mean_tokens": 314.1,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 2025.4,
+          "cost_ratio": 0.6285,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1166.5,
+          "cost_ratio": 0.1284,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1382.4,
+          "cost_ratio": 0.1475,
+          "cost_feasible": true
+        }
+      }
+    },
+    "low_externalizable_le_0.4": {
+      "n": 5,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 1.0,
+          "mean_tokens": 340.4,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1334.4,
+          "cost_ratio": 0.4713,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1008.4,
+          "cost_ratio": 0.5796,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1175.0,
+          "cost_ratio": 0.5174,
+          "cost_feasible": true
+        }
+      }
+    },
+    "high_externalizable_gt_0.4": {
+      "n": 55,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.9091,
+          "mean_tokens": 322.1,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.9818,
+          "mean_tokens": 2122.6,
+          "cost_ratio": 0.6629,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 0.9818,
+          "mean_tokens": 1223.6,
+          "cost_ratio": 0.1602,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.9818,
+          "mean_tokens": 1473.9,
+          "cost_ratio": 0.1834,
+          "cost_feasible": true
+        }
+      }
+    }
+  },
+  "S3_domains": {
+    "computation": {
+      "n": 11,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.8182,
+          "mean_tokens": 316.5,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1282.2,
+          "cost_ratio": 0.4303,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 695.5,
+          "cost_ratio": 0.069,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 963.8,
+          "cost_ratio": 0.1064,
+          "cost_feasible": true
+        }
+      }
+    },
+    "factual": {
+      "n": 13,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.8462,
+          "mean_tokens": 307.5,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 2161.8,
+          "cost_ratio": 0.6754,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1206.6,
+          "cost_ratio": 0.0891,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1433.7,
+          "cost_ratio": 0.129,
+          "cost_feasible": true
+        }
+      }
+    },
+    "mixed_compute": {
+      "n": 4,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 1.0,
+          "mean_tokens": 334.2,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 3068.2,
+          "cost_ratio": 0.8427,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1750.0,
+          "cost_ratio": 0.0875,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1996.0,
+          "cost_ratio": 0.1407,
+          "cost_feasible": true
+        }
+      }
+    },
+    "mixed_factual": {
+      "n": 8,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 1.0,
+          "mean_tokens": 319.6,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 2368.5,
+          "cost_ratio": 0.4782,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1426.5,
+          "cost_ratio": 0.1064,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1631.5,
+          "cost_ratio": 0.1341,
+          "cost_feasible": true
+        }
+      }
+    },
+    "multi_hop": {
+      "n": 9,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 1.0,
+          "mean_tokens": 347.4,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 2643.4,
+          "cost_ratio": 0.8403,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1547.8,
+          "cost_ratio": 0.252,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1840.2,
+          "cost_ratio": 0.2388,
+          "cost_feasible": true
+        }
+      }
+    },
+    "procedural": {
+      "n": 8,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 1.0,
+          "mean_tokens": 310.1,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1895.8,
+          "cost_ratio": 0.6117,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1113.5,
+          "cost_ratio": 0.1498,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 1.0,
+          "mean_tokens": 1357.8,
+          "cost_ratio": 0.2507,
+          "cost_feasible": true
+        }
+      }
+    },
+    "pure_reasoning": {
+      "n": 7,
+      "methods": {
+        "direct_strong": {
+          "accuracy": 0.8571,
+          "mean_tokens": 348.4,
+          "cost_ratio": 1.0,
+          "cost_feasible": false
+        },
+        "hybrid_distill": {
+          "accuracy": 0.8571,
+          "mean_tokens": 1575.7,
+          "cost_ratio": 0.7555,
+          "cost_feasible": true
+        },
+        "cert_first_distill": {
+          "accuracy": 0.8571,
+          "mean_tokens": 1107.4,
+          "cost_ratio": 0.6838,
+          "cost_feasible": true
+        },
+        "distilled_verifier_distill": {
+          "accuracy": 0.8571,
+          "mean_tokens": 1320.1,
+          "cost_ratio": 0.5478,
+          "cost_feasible": true
+        }
+      }
+    }
+  },
+  "S4_retrieval_degradation": {
+    "top_k=1_budget=100": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1890.2,
+        "cost_ratio": 0.6676,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1113.0,
+        "cost_ratio": 0.2562,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1323.3,
+        "cost_ratio": 0.2087,
+        "cost_feasible": true
+      }
+    },
+    "top_k=1_budget=190": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1890.2,
+        "cost_ratio": 0.6676,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1113.0,
+        "cost_ratio": 0.2562,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1323.3,
+        "cost_ratio": 0.2087,
+        "cost_feasible": true
+      }
+    },
+    "top_k=2_budget=100": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1978.8,
+        "cost_ratio": 0.6569,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1179.3,
+        "cost_ratio": 0.2586,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1389.6,
+        "cost_ratio": 0.2111,
+        "cost_feasible": true
+      }
+    },
+    "top_k=2_budget=190": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 0.6458,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 0.1977,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 0.2133,
+        "cost_feasible": true
+      }
+    },
+    "top_k=4_budget=190": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2279.8,
+        "cost_ratio": 0.6539,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1354.2,
+        "cost_ratio": 0.2032,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1597.6,
+        "cost_ratio": 0.2187,
+        "cost_feasible": true
+      }
+    }
+  },
+  "S5_price_ratio": {
+    "0.02": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 0.6066,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 0.1716,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 0.1809,
+        "cost_feasible": true
+      }
+    },
+    "0.04": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 0.6629,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 0.2091,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 0.2262,
+        "cost_feasible": true
+      }
+    },
+    "0.15": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 0.972,
+        "cost_feasible": true
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 0.4157,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 0.4758,
+        "cost_feasible": true
+      }
+    },
+    "0.3": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 1.3936,
+        "cost_feasible": false
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 0.6974,
+        "cost_feasible": true
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 0.8162,
+        "cost_feasible": true
+      }
+    },
+    "0.5": {
+      "direct_strong": {
+        "accuracy": 0.9167,
+        "mean_tokens": 323.7,
+        "cost_ratio": 1.0,
+        "cost_feasible": false
+      },
+      "hybrid_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 2056.9,
+        "cost_ratio": 1.9557,
+        "cost_feasible": false
+      },
+      "cert_first_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1205.6,
+        "cost_ratio": 1.073,
+        "cost_feasible": false
+      },
+      "distilled_verifier_distill": {
+        "accuracy": 0.9833,
+        "mean_tokens": 1449.0,
+        "cost_ratio": 1.27,
+        "cost_feasible": false
+      }
+    }
+  },
+  "meta_critique": "Stratum sizes (especially low-externalisability, n=5) are small; per-domain accuracy has wide confidence intervals.  These are stress maps, not significance tests.  No method was retuned per stratum, so feasibility changes reflect genuine distribution sensitivity rather than test-set fitting."
+}

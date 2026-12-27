@@ -39,11 +39,11 @@
     },
     "hybrid_distill": {
       "accuracy": 0.9833,
-      "mean_tokens": 725.1,
+      "mean_tokens": 1944.7,
       "strong_call_rate": 0.0,
       "judge_call_rate": 1.0,
       "tool_verified_rate": 0.2833,
-      "cost_ratio_vs_strong": 0.4009,
+      "cost_ratio_vs_strong": 0.4701,
       "cost_feasible": true
     }
   },
@@ -279,11 +279,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -299,11 +299,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -319,11 +319,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -339,11 +339,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -359,11 +359,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       }
@@ -381,11 +381,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -401,11 +401,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -421,11 +421,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       },
@@ -441,11 +441,11 @@
         },
         "hybrid_distill": {
           "accuracy": 0.9833,
-          "mean_tokens": 725.1,
+          "mean_tokens": 1944.7,
           "strong_call_rate": 0.0,
           "judge_call_rate": 1.0,
           "tool_verified_rate": 0.2833,
-          "cost_ratio_vs_strong": 0.4009,
+          "cost_ratio_vs_strong": 0.4701,
           "cost_feasible": true
         }
       }
@@ -723,7 +723,7 @@
         "cost_ratio": 0.0768,
         "feasible": true,
         "hybrid_accuracy": 0.9833,
-        "hybrid_cost_ratio": 0.4009,
+        "hybrid_cost_ratio": 0.4701,
         "hybrid_feasible": true
       },
       {
@@ -733,7 +733,7 @@
         "cost_ratio": 0.0768,
         "feasible": true,
         "hybrid_accuracy": 0.9667,
-        "hybrid_cost_ratio": 0.3817,
+        "hybrid_cost_ratio": 0.4522,
         "hybrid_feasible": true
       },
       {
@@ -743,7 +743,7 @@
         "cost_ratio": 0.0929,
         "feasible": false,
         "hybrid_accuracy": 0.95,
-        "hybrid_cost_ratio": 0.3779,
+        "hybrid_cost_ratio": 0.4486,
         "hybrid_feasible": true
       },
       {
@@ -753,7 +753,7 @@
         "cost_ratio": 0.0768,
         "feasible": false,
         "hybrid_accuracy": 0.9833,
-        "hybrid_cost_ratio": 0.417,
+        "hybrid_cost_ratio": 0.4845,
         "hybrid_feasible": true
       },
       {
@@ -763,7 +763,7 @@
         "cost_ratio": 0.076,
         "feasible": true,
         "hybrid_accuracy": 0.95,
-        "hybrid_cost_ratio": 0.3548,
+        "hybrid_cost_ratio": 0.4271,
         "hybrid_feasible": true
       },
       {
@@ -773,7 +773,7 @@
         "cost_ratio": 0.0769,
         "feasible": false,
         "hybrid_accuracy": 0.9167,
-        "hybrid_cost_ratio": 0.3934,
+        "hybrid_cost_ratio": 0.4629,
         "hybrid_feasible": true
       },
       {
@@ -783,7 +783,7 @@
         "cost_ratio": 0.0766,
         "feasible": false,
         "hybrid_accuracy": 0.9667,
-        "hybrid_cost_ratio": 0.3857,
+        "hybrid_cost_ratio": 0.4558,
         "hybrid_feasible": true
       },
       {
@@ -793,7 +793,7 @@
         "cost_ratio": 0.0765,
         "feasible": true,
         "hybrid_accuracy": 0.9667,
-        "hybrid_cost_ratio": 0.3744,
+        "hybrid_cost_ratio": 0.445,
         "hybrid_feasible": true
       },
       {
@@ -803,7 +803,7 @@
         "cost_ratio": 0.0757,
         "feasible": true,
         "hybrid_accuracy": 1.0,
-        "hybrid_cost_ratio": 0.3868,
+        "hybrid_cost_ratio": 0.4558,
         "hybrid_feasible": true
       },
       {
@@ -813,7 +813,7 @@
         "cost_ratio": 0.0761,
         "feasible": false,
         "hybrid_accuracy": 0.95,
-        "hybrid_cost_ratio": 0.3661,
+        "hybrid_cost_ratio": 0.4378,
         "hybrid_feasible": true
       },
       {
@@ -823,7 +823,7 @@
         "cost_ratio": 0.0949,
         "feasible": true,
         "hybrid_accuracy": 0.95,
-        "hybrid_cost_ratio": 0.4049,
+        "hybrid_cost_ratio": 0.4737,
         "hybrid_feasible": true
       },
       {
@@ -833,7 +833,7 @@
         "cost_ratio": 0.0775,
         "feasible": true,
         "hybrid_accuracy": 0.9667,
-        "hybrid_cost_ratio": 0.3975,
+        "hybrid_cost_ratio": 0.4665,
         "hybrid_feasible": true
       },
       {
@@ -843,7 +843,7 @@
         "cost_ratio": 0.0764,
         "feasible": true,
         "hybrid_accuracy": 0.9667,
-        "hybrid_cost_ratio": 0.3761,
+        "hybrid_cost_ratio": 0.4477,
         "hybrid_feasible": true
       },
       {
@@ -853,7 +853,7 @@
         "cost_ratio": 0.0763,
         "feasible": false,
         "hybrid_accuracy": 1.0,
-        "hybrid_cost_ratio": 0.351,
+        "hybrid_cost_ratio": 0.4235,
         "hybrid_feasible": true
       },
       {
@@ -863,7 +863,7 @@
         "cost_ratio": 0.0763,
         "feasible": false,
         "hybrid_accuracy": 0.8833,
-        "hybrid_cost_ratio": 0.3928,
+        "hybrid_cost_ratio": 0.4635,
         "hybrid_feasible": true
       }
     ],
@@ -874,7 +874,7 @@
     "mean_strong_accuracy": 0.88,
     "mean_cost_ratio": 0.0788,
     "mean_hybrid_accuracy": 0.96,
-    "mean_hybrid_cost_ratio": 0.3841
+    "mean_hybrid_cost_ratio": 0.4543
   },
   "meta_critique": "ToolOracleDistill's apparent superiority over hybrid_distill is driven by simulated weak confidence being a near-calibrated proxy for p_correct.  Real small models are often overconfident; D3 prices out that assumption.  The calculator oracle covers only prompts with an extractable expression, so the remaining items still rely on confidence routing or a frontier fallback."
 }

@@ -1,0 +1,172 @@
+{
+  "claim": "Domain-cluster bootstrap CIs for fourth-order headline results",
+  "n_seeds": 15,
+  "n_domains": 7,
+  "n_boot": 2000,
+  "domains": [
+    "computation",
+    "factual",
+    "mixed_compute",
+    "mixed_factual",
+    "multi_hop",
+    "procedural",
+    "pure_reasoning"
+  ],
+  "cluster_bootstrap": {
+    "direct_strong": {
+      "mean_accuracy": 0.8796,
+      "accuracy_ci95": [
+        0.8304,
+        0.9224
+      ],
+      "gap_vs_strong": 0.0,
+      "gap_ci95": [
+        0.0,
+        0.0
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 1.0,
+      "cost_ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "p_parity_and_cost_dominance": 0.0
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.9818,
+      "accuracy_ci95": [
+        0.9624,
+        0.9971
+      ],
+      "gap_vs_strong": 0.1025,
+      "gap_ci95": [
+        0.0677,
+        0.1399
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.3106,
+      "cost_ratio_ci95": [
+        0.1758,
+        0.4866
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.9853,
+      "accuracy_ci95": [
+        0.9692,
+        0.9981
+      ],
+      "gap_vs_strong": 0.1062,
+      "gap_ci95": [
+        0.0724,
+        0.145
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.6219,
+      "cost_ratio_ci95": [
+        0.5894,
+        0.6567
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.9895,
+      "accuracy_ci95": [
+        0.9745,
+        1.0
+      ],
+      "gap_vs_strong": 0.1106,
+      "gap_ci95": [
+        0.0759,
+        0.1472
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.7389,
+      "cost_ratio_ci95": [
+        0.6723,
+        0.8256
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    }
+  },
+  "task_iid_bootstrap": {
+    "direct_strong": {
+      "mean_accuracy": 0.8803,
+      "accuracy_ci95": [
+        0.8589,
+        0.9
+      ],
+      "gap_vs_strong": 0.0,
+      "gap_ci95": [
+        0.0,
+        0.0
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 1.0,
+      "cost_ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "p_parity_and_cost_dominance": 0.0
+    },
+    "cert_first_distill": {
+      "mean_accuracy": 0.9821,
+      "accuracy_ci95": [
+        0.9733,
+        0.99
+      ],
+      "gap_vs_strong": 0.1024,
+      "gap_ci95": [
+        0.0833,
+        0.1233
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.3077,
+      "cost_ratio_ci95": [
+        0.2764,
+        0.3395
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    },
+    "distilled_verifier_distill": {
+      "mean_accuracy": 0.9855,
+      "accuracy_ci95": [
+        0.9767,
+        0.9922
+      ],
+      "gap_vs_strong": 0.1055,
+      "gap_ci95": [
+        0.0867,
+        0.1256
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.6216,
+      "cost_ratio_ci95": [
+        0.604,
+        0.641
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    },
+    "hybrid_distill": {
+      "mean_accuracy": 0.99,
+      "accuracy_ci95": [
+        0.9833,
+        0.9956
+      ],
+      "gap_vs_strong": 0.1098,
+      "gap_ci95": [
+        0.09,
+        0.1311
+      ],
+      "p_gap_gt_minus_eps": 1.0,
+      "mean_cost_ratio": 0.7371,
+      "cost_ratio_ci95": [
+        0.7017,
+        0.7751
+      ],
+      "p_parity_and_cost_dominance": 1.0
+    }
+  },
+  "meta_critique": "Only 7 domain clusters are available, so cluster bootstrap CIs are coarse and rely on the exchangeability of domains. The iid task bootstrap is shown only for contrast and is optimistically narrow when domain-level effects exist."
+}
