@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "frugal-intelligence"
 version = "1.0.0"
-description = "Token-efficient external scaffolding as a substitute for parametric scale"
+description = "External scaffolding and distillation for weak language models under total-cost accounting"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Frugal Intelligence Research" }]
-keywords = ["llm", "small-language-models", "rag", "routing", "test-time-compute", "token-efficiency"]
+authors = [{ name = "RazorEdge-wyh" }]
+keywords = ["llm", "small-language-models", "external-distillation", "routing", "test-time-compute", "cost-efficiency"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",

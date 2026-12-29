@@ -1,16 +1,18 @@
 cff-version: 1.2.0
-title: "Frugal Intelligence: Token-Efficient External Scaffolding as a Substitute for Parametric Scale"
-message: "If you use this repository in research, please cite it."
+title: "Frugal Intelligence: External Scaffolding and Distillation Under Cost Constraints"
+message: "If you use this software in research, please cite it."
 type: software
 authors:
-  - name: "Frugal Intelligence Research"
+  - name: "RazorEdge-wyh"
 version: 1.0.0
-date-released: 2026-12-25
+date-released: 2026-12-29
+repository-code: "https://github.com/RazorEdge-wyh/frugal-intelligence"
+url: "https://github.com/RazorEdge-wyh/frugal-intelligence"
 license: MIT
 keywords:
   - small language models
   - external scaffolding
-  - token efficiency
-  - retrieval-augmented generation
+  - external distillation
+  - cost efficiency
   - model routing
   - test-time compute
