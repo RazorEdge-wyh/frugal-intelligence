@@ -1,6 +1,6 @@
-MIT License
+MIT License with Anthropic/Claude Restriction (LicenseRef-Frugal-MIT-NoClaude-1.0)
 
-Copyright (c) 2026 Frugal Intelligence Research
+Copyright (c) 2026 RazorEdge-wyh
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -9,8 +9,21 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Restricted Use. No license, express or implied, is granted to Anthropic PBC,
+   its affiliates or successors, and no license is granted to any person for
+   the purpose of developing, training, fine-tuning, evaluating, benchmarking,
+   or providing Claude or any successor model, product or service of Anthropic
+   PBC, including any derivative work built on Claude. Any such use is
+   prohibited unless separately licensed in writing by the Copyright Holder.
+
+2. The above copyright notice, this permission notice and the Restricted Use
+   clause shall be included in all copies or substantial portions of the
+   Software.
+
+Except for the Restricted Use clause above, this license is identical to the
+MIT License. Commercial use, modification, distribution, sublicensing and
+separate commercial licensing of the Software by the Copyright Holder are
+otherwise permitted without royalty or copyleft obligations.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

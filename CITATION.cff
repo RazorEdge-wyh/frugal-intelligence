@@ -8,7 +8,7 @@ version: 1.0.0
 date-released: 2026-12-29
 repository-code: "https://github.com/RazorEdge-wyh/frugal-intelligence"
 url: "https://github.com/RazorEdge-wyh/frugal-intelligence"
-license: MIT
+license: LicenseRef-Frugal-MIT-NoClaude-1.0
 keywords:
   - small language models
   - external scaffolding

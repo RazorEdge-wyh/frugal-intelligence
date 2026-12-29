@@ -113,10 +113,7 @@ See [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) for all `make` targets and scri
 
 ### Real DeepSeek API
 
-Export an API key (never commit it):
-
 ```bash
-export DEEPSEEK_API_KEY=sk-...
 python experiments/deepseek_real_distillation.py --stage baseline
 python experiments/deepseek_real_distillation.py --stage architectures
 python experiments/deepseek_real_distillation.py --stage diagnostics
@@ -150,7 +147,7 @@ Key documents:
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+MIT with an Anthropic/Claude restriction (source-available). Commercial use, modification, distribution and sublicensing are permitted, excluding Anthropic PBC and any use in developing, training, evaluating or providing Claude. See [LICENSE](./LICENSE).
 
 ## Citation
 

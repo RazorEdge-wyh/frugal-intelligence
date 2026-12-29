@@ -113,7 +113,6 @@ weak-right tasks lost.
 ## 5. Reproduction
 
 ```bash
-export DEEPSEEK_API_KEY=<your-key>
 make deepseek-real     # or: python experiments/deepseek_real_distillation.py --stage all
 ```
 
