@@ -49,6 +49,7 @@ class CostAwareRouter(_DistillBase):
 
         answers: list[str] = []
         confs: list[float] = []
+        raws: list[str] = []
         cleared: list[str] = []
         any_cert_applicable = False
         for i in range(n):
@@ -60,6 +61,7 @@ class CostAwareRouter(_DistillBase):
             ans = self.final_line(resp.text)
             answers.append(ans)
             confs.append(resp.confidence)
+            raws.append(resp.text)
             certs = check_all(ctx.task.prompt, ans, docs, ctx.tools, ctx.ledger,
                               **cert_kwargs)
             if sound_predicate_present(certs):
@@ -78,6 +80,8 @@ class CostAwareRouter(_DistillBase):
         best = next(a for a in answers if normalize_answer(a) == top)
         best_conf = max((cf for a, cf in zip(answers, confs)
                          if normalize_answer(a) == top), default=0.0)
+        best_raw = next((raw for a, raw in zip(answers, raws)
+                         if normalize_answer(a) == top), best)
         gate_consensus = bool(ctx.params.get("require_predicate_for_consensus", False))
         if votes >= k_agree and best_conf >= conf_thr and (
             not gate_consensus or any_cert_applicable
@@ -87,8 +91,9 @@ class CostAwareRouter(_DistillBase):
         # Rung 4: cheap distilled student verifier (offline teacher labels).
         if use_student and ctx.verifier_bank is not None:
             ok, _ = ctx.call_verifier(
-                ctx.weak, best, oracle=False,
-                meta={"student_verifier": True, "judge_mode": "blind_coupled",
+                ctx.weak, self.judge_candidate(ctx, best, best_raw), oracle=False,
+                meta={"student_verifier": True, **self.judge_anchor_meta(ctx),
+                      "judge_mode": "blind_coupled",
                       "teacher_input_tokens": 60, "teacher_output_tokens": 8,
                       "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.25)),
                       "detectability_weight": float(ctx.params.get("detectability_weight", 0.0)),
@@ -99,9 +104,10 @@ class CostAwareRouter(_DistillBase):
 
         # Rung 5: selective frontier judge (abstains unless its own solve agrees).
         if use_judge and ctx.strong is not None:
-            ok, _ = ctx.call_verifier(
-                ctx.strong, best, oracle=False,
-                meta={"teacher": True, "judge_mode": "blind_coupled",
+            ok = self.judge_accepts(
+                ctx, ctx.strong, self.judge_candidate(ctx, best, best_raw),
+                meta={"teacher": True, **self.judge_anchor_meta(ctx),
+                      "judge_mode": "blind_coupled",
                       "teacher_input_tokens": int(ctx.params.get("teacher_input_tokens", 140)),
                       "teacher_output_tokens": int(ctx.params.get("teacher_output_tokens", 24)),
                       "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.25)),

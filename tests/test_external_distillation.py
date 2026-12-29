@@ -458,6 +458,66 @@ def test_sixth_order_detectability_boundary():
         assert hostile[name]["feasible_seeds"] == 0
 
 
+def test_eleventh_order_soundness_budget():
+    """Cheap-error budget overturns spurious feasibility verdicts."""
+    d = json.loads((ROOT / "results" / "soundness_constrained_feasibility.json")
+                   .read_text(encoding="utf-8"))
+    assert d["seed_level"]["overturned"] >= 50
+    assert d["seed_level"]["sound_feasible"] < d["seed_level"]["naive_feasible"]
+    ood = d["results"]["ood_full_hostile"]
+    for m in ("cert_first_distill", "distilled_verifier_distill", "hybrid_distill"):
+        assert ood[m]["sound_feasible_seeds"] == 0
+
+
+def test_twelfth_order_open_ended_defences():
+    """Evidence-lock restores anchoring invariance; stacking defences can breach cost."""
+    d = json.loads((ROOT / "results" / "open_ended_judge_defence.json")
+                   .read_text(encoding="utf-8"))
+    bench = d["results"]["benchmark"]["0.30"]
+    raw = bench["raw"]["cert_first_distill"]
+    lock = bench["evidence_lock"]["cert_first_distill"]
+    assert lock["sound_feasible_seeds"] == 15 and raw["sound_feasible_seeds"] < 15
+    assert lock["mean_accuracy"] >= bench["bare_answer"]["cert_first_distill"]["mean_accuracy"]
+    assert bench["lock+votes2"]["cert_first_distill"]["sound_feasible_seeds"] < 15
+    ood = d["results"]["ood_none"]["0.30"]
+    for defence in ("raw", "bare_answer", "evidence_lock", "votes2"):
+        assert ood[defence]["cert_first_distill"]["mean_cost_ratio"] > 1.0
+
+
+def test_tenth_order_presentation_anchoring_defence():
+    """Verbose candidates hijack a biased short judge; bare-answer stripping repairs it."""
+    from frugal.accounting import TokenLedger
+    from frugal.eval.runner import ExperimentConfig
+    from frugal.providers.simulated import SimulatedProvider
+    from frugal.types import Task
+
+    cfg = ExperimentConfig()
+    task = Task(id="anchor_probe", prompt="Compute 17 + 25", answer="42",
+                requires={"computation": 0.4})
+    weak = SimulatedProvider(cfg.weak_profile, seed=7, polish=1.6)
+    strong = SimulatedProvider(cfg.strong_profile, seed=7)
+    resp = weak.generate(task.prompt, TokenLedger(), task=task, meta={"attempt": 0})
+    assert "Final Answer:" in resp.text
+    bare = weak._extract_answer(resp.text)
+    assert bare == "42"
+    meta = {"teacher": True, "judge_mode": "blind_coupled",
+            "judge_anchor_bias": 0.9, "judge_capability": 0.0,
+            "judge_abstain": True}
+    raw_accepts = 0
+    bare_accepts = 0
+    for i in range(40):
+        m = {**meta, "attempt": i}
+        ok, _ = strong.verify(resp.text, task, TokenLedger(), meta=m)
+        raw_accepts += int(ok)
+        ok_bare, _ = strong.verify(
+            bare, task, TokenLedger(),
+            meta={**m, "judge_bare_answer": True},
+        )
+        bare_accepts += int(ok_bare)
+    assert raw_accepts >= 8  # surface cue breaks selective abstention
+    assert bare_accepts <= 2  # presentation-normalised judge stays abstinent
+
+
 def test_honest_judge_compute_returns_boundary():
     """Theorem 10: weak compute returns destroy cost dominance; more samples cannot rescue it."""
     sys.path.insert(0, str(ROOT / "experiments"))

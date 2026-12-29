@@ -162,6 +162,50 @@ necessary bound $(1-p_L)q^{k-1}<\epsilon$; see
 [`docs/EIGHTH_ORDER_AUDIT.md`](docs/EIGHTH_ORDER_AUDIT.md) and
 [`docs/NINTH_ORDER_AUDIT.md`](docs/NINTH_ORDER_AUDIT.md).
 
+### Tenth-order audit: presentation anchoring and the cheapness illusion
+
+Our `blind_coupled` judge was presentation-invariant by construction — a
+construct-validity assumption contradicted by the LLM-as-a-judge literature
+(verbosity / anchoring bias: Zheng 2023, Saito 2023, Kapetanovic CIKM 2026,
+Tapwal 2026). Giving the weak tier a 1.6× verbose confident wrapper around the
+*same* answer and biasing the short judge ($\beta=0.30$) raises its false-accept
+rate from 0.00 to 0.12 while true accepts stay 0.96. On the benchmark mix
+`hybrid_distill` goes from **0/15 @ 1.260×** (0.9600 accuracy) to **13/15 @
+0.896×** (0.8867 accuracy): a *spurious* cost-dominance verdict manufactured
+by accepting wrong answers and skipping frontier fallback. Theorem 16 shows
+that accuracy and cost fall together under anchoring, so the naive
+accuracy+-cost predicate is not a sound deployment test without a false-accept
+budget. Passing only the normalised bare answer (`judge_bare_answer=True`)
+makes every architecture exactly invariant to $\beta$ at zero token cost and
+restores `FAR=0.00`; see
+[`docs/TENTH_ORDER_AUDIT.md`](docs/TENTH_ORDER_AUDIT.md).
+
+### Eleventh-order synthesis: soundness-constrained feasibility
+
+Combining all failure modes from orders 6–10 across 14 regimes × 7 methods ×
+15 seeds (`make soundness-constrained`, `results/soundness_constrained_feasibility.json`)
+and adding a ledger-observable cheap-error budget
+`cheap_false_accept_rate <= frontier_error_rate + 0.05` overturns **61 of 624
+(9.8%)** seed-level naive feasibility verdicts: `hybrid_distill` under
+anchoring falls 13→4 seeds, `cost_router` under stable misconceptions 15→10,
+and `cert_first_distill` under anchoring 15→12 (restored to 15/15 by
+`judge_bare_answer`). On fresh certificate-free OOD traffic **no** architecture
+achieves sound cost dominance in any regime. The resulting deployment
+checklist is in [`docs/ELEVENTH_ORDER_AUDIT.md`](docs/ELEVENTH_ORDER_AUDIT.md)
+and §18 of [`docs/THEORY.md`](docs/THEORY.md).
+
+### Twelfth-order audit: open-ended judge defences
+
+For tasks with no canonical short answer, `judge_bare_answer` is unavailable.
+`make open-ended-defence` (`results/open_ended_judge_defence.json`) compares
+**evidence-lock** (PROOF-BEFORE-PREFERENCE, +24 verdict tokens) against
+**two-vote judging** (2× judge spend) under $\beta=0.30$: evidence-lock exactly
+restores the $\beta=0$ operating point (`cert_first_distill` 0.9589 @ 0.658×,
+15/15 sound), bare answer remains cheapest (0.9500 @ 0.622×), and stacking both
+defences loses three seeds to cost (0.9467 @ 0.923×, 12/15). No defence creates
+cost dominance on certificate-free OOD traffic (Theorem 14); see
+[`docs/TWELFTH_ORDER_AUDIT.md`](docs/TWELFTH_ORDER_AUDIT.md).
+
 ### Other findings
 
 * **Evidence compression** (`results/evidence_compression.json`): sentence-level extraction driven only by the public prompt preserves answer-bearing facts (gold-sentence recall **1.00** at 85t budget), cuts injected tokens **99.1 → 63.4** (0.64×), and keeps identical accuracy **0.850** across all 5 tested seeds while saving **35.8 tokens**.
@@ -196,7 +240,8 @@ make data && make doctor && make test && make ablation && make sweep && make mul
   && make bootstrap && make ood && make pricing && make cost-router \
   && make cost-router-falsify && make detectability-stress \
   && make certificate-mix && make correlation-phase \
-  && make coverage-gated-defence && make figures \
+  && make coverage-gated-defence && make judge-anchoring \
+  && make soundness-constrained && make open-ended-defence && make figures \
   && python scripts/check_results.py
 ```
 
@@ -258,7 +303,7 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   48 unit tests incl. boundary, calibration, correlation, honest-judge,
+tests/                   51 unit tests incl. boundary, calibration, correlation, honest-judge,
                          certificate, student-verifier, white-box, OOD, router & pricing regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,

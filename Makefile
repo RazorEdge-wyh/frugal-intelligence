@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline deployable judge-compute cost-stress certs lit-anchor compliance cert-attack shift latency real-calibration real-judge-probe real-smoke figures whitebox whitebox-e2e judge-whitebox planner bootstrap ood pricing real-cert-pilot cost-router cost-router-falsify detectability-stress certificate-mix correlation-phase coverage-gated-defence
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline deployable judge-compute cost-stress certs lit-anchor compliance cert-attack shift latency real-calibration real-judge-probe real-smoke figures whitebox whitebox-e2e judge-whitebox planner bootstrap ood pricing real-cert-pilot cost-router cost-router-falsify detectability-stress certificate-mix correlation-phase coverage-gated-defence judge-anchoring soundness-constrained open-ended-defence
 
 PYTHON ?= python
 export PYTHONPATH := src
@@ -161,3 +161,12 @@ correlation-phase:
 
 coverage-gated-defence:
 	$(PYTHON) experiments/coverage_gated_defence.py
+
+judge-anchoring:
+	$(PYTHON) experiments/judge_anchoring_attack.py
+
+soundness-constrained:
+	$(PYTHON) experiments/soundness_constrained_feasibility.py
+
+open-ended-defence:
+	$(PYTHON) experiments/open_ended_judge_defence.py

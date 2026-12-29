@@ -74,3 +74,9 @@ jobs:
         run: python experiments/correlation_phase.py
       - name: Coverage-gated consensus defence
         run: python experiments/coverage_gated_defence.py
+      - name: Short-judge presentation-anchoring attack
+        run: python experiments/judge_anchoring_attack.py
+      - name: Soundness-constrained feasibility synthesis
+        run: python experiments/soundness_constrained_feasibility.py
+      - name: Open-ended judge defences under anchoring
+        run: python experiments/open_ended_judge_defence.py

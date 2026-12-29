@@ -141,6 +141,8 @@ class ExperimentConfig:
     sample_rho: float = 0.0
     # Probability of a stable misconception (same wrong answer across attempts).
     systematic_error: float = 0.0
+    # Weak-tier presentation polish (extra output tokens + surface cue).
+    weak_polish: float = 1.0
     # Weak<->strong latent task-difficulty correlation (Gaussian copula).
     copula_rho: float = 0.55
     # Weak-model confidence miscalibration (0 = calibrated).
@@ -167,7 +169,7 @@ class ExperimentRunner:
         # streams remain distinct via model_id.
         self.weak = self.cfg.weak_provider or SimulatedProvider(
             self.cfg.weak_profile, seed=self.cfg.seed, sample_rho=self.cfg.sample_rho,
-            systematic_error=self.cfg.systematic_error,
+            systematic_error=self.cfg.systematic_error, polish=self.cfg.weak_polish,
             copula_rho=self.cfg.copula_rho,
             confidence_bias=self.cfg.weak_confidence_bias,
             adversarial_distractor=self.cfg.adversarial_distractor,

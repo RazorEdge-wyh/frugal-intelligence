@@ -268,6 +268,28 @@ recovers to 0.8133 but cost rises to **1.595× (0/15)** — there is no cheap
 signal on $\mathcal{X}_0$. On `benchmark_systematic_hostile` even the repaired
 router falls to 0.7245 @ 0.705× (0/15).
 
+Tenth-order stress (`results/judge_anchoring_attack.json`) adds a **soundness
+boundary on the short judge itself**: presentation cues (verbosity / confident
+framing) can anchor a biased judge (Zheng 2023, Saito 2023, Kapetanovic CIKM
+2026, Tapwal 2026). At `judge_anchor_bias=0.30` the judge's false-accept rate
+rises from 0.00 to 0.12 while true accepts stay 0.96, and `hybrid_distill` on
+the benchmark mix flips from 0/15 @ 1.260× (0.9600 accuracy) to **13/15 @
+0.896× (0.8867 accuracy)** — a cheapness illusion in which lower accuracy and
+lower cost arise together from accepting wrong answers (Theorem 16). The
+accuracy-plus-cost feasibility predicate is therefore insufficient without a
+false-accept budget; `judge_bare_answer=True` (canonical short answer only)
+restores invariance at zero token cost, but open-ended judging needs evidence-
+lock / independent-comparison protocols not evaluated here. The eleventh-order
+joint synthesis (`results/soundness_constrained_feasibility.json`) shows that
+adding the ledger-observable budget `cheap_false_accept_rate <=
+frontier_error_rate + 0.05` overturns 61/624 (9.8%) naive feasibility verdicts,
+and that **no architecture** achieves sound cost dominance on fresh
+certificate-free OOD traffic under any combined regime. Twelfth-order
+defences (`results/open_ended_judge_defence.json`) restore anchoring
+invariance for open-ended tasks via evidence-lock at extra verdict tokens,
+or partial 2-vote averaging, but stacking both defences can itself breach the
+cost budget, and none relaxes the $\mathcal{X}_0$ coverage condition.
+
 To turn this into empirical evidence for a specific deployment, run
 `experiments/run_real_models.py` with your own model pair and report:
 (1) accuracy with 95% CI, (2) strict mean tokens, (3) escalation rate,

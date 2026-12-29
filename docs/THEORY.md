@@ -642,3 +642,113 @@ after removing `type` from accept evidence, the repaired controller reaches
 $q\approx0`) alone does **not** collapse the router (0.9767 @ 0.218× →
 0.9744 @ 0.256× on the benchmark mix), confirming that $q$, not $\rho$, is
 the load-bearing parameter.
+
+
+---
+
+## 17. Theorem 16: presentation anchoring and the cheapness illusion
+
+Let $\beta$ be a short judge's presentation-anchoring susceptibility and
+$c(x)\in[0,1]$ a surface cue measurable from the candidate string $x$ (e.g.
+verbosity or confident framing). The effective anchoring strength is
+$a=\beta\,c(x)$. Denote by $F(a)$ the judge's false-accept rate on wrong
+candidates and by $\pi_F$ the layered cascade's frontier-fallback rate.
+
+Every false accept terminates the cascade without purchasing a judge or a
+frontier solve, so
+
+$$
+\frac{\partial \pi_F}{\partial F} < 0,
+\qquad
+\frac{\partial \mathrm{Cost}(\Pi)}{\partial F} < 0,
+\qquad
+\frac{\partial Q(\Pi)}{\partial F} < 0 .
+$$
+
+**Corollary (cheapness illusion).** The naive cost-dominated feasibility
+predicate $Q(\Pi)\ge Q(M_H)-\epsilon \wedge \mathrm{Cost}(\Pi)<\mathrm{Cost}(M_H)$
+is *not sound* as a deployment test: increasing judge permissiveness can
+decrease accuracy and cost simultaneously, turning an infeasible architecture
+into an apparently feasible one. A sound deployment criterion must additionally
+bound the false-accept rate, $F(a)\le\delta$, or eliminate the cue,
+$c(x)=0$.
+
+**Presentation-normalisation repair.** Passing only the canonical answer
+string $\mathrm{norm}(\mathrm{ans}(x))$ to the judge sets $c(x)=0$ and hence
+$F=0$ under the honest blind-coupled protocol, at zero additional model or
+token cost. This is available exactly when the task admits a canonical short
+answer, i.e. on $\mathcal{X}_E\cup\mathcal{X}_A$.
+
+**Empirical confirmation** (`results/judge_anchoring_attack.json`,
+tenth-order, 15 seeds): with `weak_polish=1.6`, raising $\beta$ from 0 to 0.30
+increases the judge's false-accept rate from 0.00 to 0.12 (true-accept rate
+0.96→0.97) and flips `hybrid_distill` on the benchmark mix from
+**0/15 @ 1.260×** (0.9600 accuracy) to **13/15 @ 0.896×** (0.8867 accuracy) —
+a spurious feasibility verdict caused purely by accepting wrong answers. On
+20 fresh certificate-free OOD tasks, `cert_first_distill` falls from 0.8433 to
+0.5867 and `hybrid_distill` from 0.8600 to 0.5233. Enabling
+`judge_bare_answer=True` makes every architecture **exactly invariant** to
+$\beta$ on both cohorts and restores $F=0.00$ with unchanged $T=0.96$.
+
+
+---
+
+## 18. Soundness-constrained deployment criterion (Theorems 14–16 combined)
+
+Theorems 14–16 each identify a distinct confound in the naive feasibility
+predicate $Q(\Pi)\ge Q(M_H)-\epsilon \ \wedge\ \mathrm{Cost}(\Pi)<\mathrm{Cost}(M_H)$:
+unobservable $\mathcal{X}_0$ coverage (Thm 14), unstable/wrong-answer collision
+in consensus (Thm 15), and presentation anchoring (Thm 16). Let
+$\mathrm{CFA}(\Pi)$ be the rate of wrong answers returned without a frontier
+fallback and $\mathrm{FE}(\Pi)$ the rate of wrong answers after fallback. A
+sound deployment criterion adds
+
+$$
+\mathrm{CFA}(\Pi)\ \le\ \mathrm{FE}(\Pi)+\delta .
+$$
+
+All three quantities are measurable from a once-only ledger plus held-out
+labels, without exposing hidden task fields to the controller. Combined with
+the observable coverage condition of Theorem 14 and the consensus condition
+of Theorem 15, this yields a **pre-deployment screening + held-out acceptance
+procedure**, not a universal guarantee.
+
+**Empirical synthesis** (`results/soundness_constrained_feasibility.json`,
+eleventh-order, 14 regimes × 7 methods × 15 seeds, $\epsilon=\delta=0.05$):
+of 624 seed-level naive feasibility verdicts, **61 (9.8%) are overturned** by
+the cheap-error budget. `hybrid_distill` under anchoring drops 13→4 seeds;
+`cost_router` under stable misconceptions drops 15→10; `cert_first_distill`
+drops 15→12 under anchoring and is restored to 15/15 by bare-answer
+normalisation. On fresh certificate-free OOD traffic ($\pi_0=1$), no
+architecture achieves sound cost dominance in any regime.
+
+
+---
+
+## 19. Corollary: defence hierarchy for presentation anchoring
+
+When a canonical short answer exists, `judge_bare_answer` sets $c(x)=0$ at
+zero token cost (Theorem 16). For open-ended judging, where $c(x)$ cannot be
+stripped, two alternatives trade paid compute for cue invariance:
+
+* **Evidence-lock** (PROOF-BEFORE-PREFERENCE): the judge commits to its own
+  answer before evaluating the candidate, modelled as $a=0$ plus
+  $\ell_{\mathrm{lock}}$ extra output tokens. It restores the $\beta=0$
+  operating point exactly.
+* **$v$-vote judging**: requiring $v$ independent draws to accept reduces
+  anchored false acceptance from $a$ to $a^v$ at $v\times$ judge spend on
+  escalated tasks, assuming independent anchor draws.
+
+The cost-ordered hierarchy is therefore
+$\text{bare} \prec \text{evidence-lock} \prec v\text{-vote} \prec
+\text{combined}$, and defences should be sized to measured $\beta$ rather than
+stacked: over-defence can itself violate the cost budget. None of these
+defences relaxes Theorem 14's necessary coverage condition on $\mathcal{X}_0$.
+
+**Empirical confirmation** (`results/open_ended_judge_defence.json`,
+twelfth-order, 15 seeds, $\beta=0.30$): `cert_first_distill` on the benchmark
+mix is 0.9233 @ 0.430× (12/15 sound) undefended, 0.9500 @ 0.622× (15/15) with
+bare answer, 0.9589 @ 0.658× (15/15) with evidence-lock, 0.9400 @ 0.727×
+(15/15) with 2 votes, and 0.9467 @ 0.923× (12/15) with both — the last losing
+three seeds to cost. On fresh $\mathcal{X}_0$ OOD tasks every defence keeps
+cost ratio > 1.0×.

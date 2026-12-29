@@ -29,6 +29,45 @@ class _DistillBase(Method):
     """Shared assembly of cheap external structures + teacher distillates."""
 
     @staticmethod
+    def judge_candidate(ctx: MethodContext, ans: str,
+                        response_text: str | None = None) -> str:
+        """Choose what a short judge sees: full response or bare normalised answer.
+
+        Real judges see the whole generated response (reasoning, confidence
+        framing, verbosity), while answer scoring extracts only the final
+        answer.  ``judge_bare_answer=True`` strips every non-evidential cue
+        at zero token cost (Tenth-order presentation-normalisation defence).
+        """
+        if bool(ctx.params.get("judge_bare_answer", False)):
+            from ..eval.runner import normalize_answer
+            return normalize_answer(ans)
+        return response_text if response_text is not None else ans
+
+    @staticmethod
+    def judge_anchor_meta(ctx: MethodContext) -> dict[str, object]:
+        """Anchor-bias parameters propagated to the judge protocol."""
+        return {
+            "judge_anchor_bias": float(ctx.params.get("judge_anchor_bias", 0.0)),
+            "judge_bare_answer": bool(ctx.params.get("judge_bare_answer", False)),
+            "judge_evidence_lock": bool(ctx.params.get("judge_evidence_lock", False)),
+        }
+
+    @staticmethod
+    def judge_accepts(ctx: MethodContext, provider, candidate: str,
+                      *, meta: dict[str, object], attempt_offset: int = 0) -> bool:
+        """Require ``judge_votes`` independent judge draws to all accept."""
+        votes = max(1, int(ctx.params.get("judge_votes", 1)))
+        for j in range(votes):
+            ok, _ = ctx.call_verifier(
+                provider, candidate, oracle=False,
+                meta={**meta,
+                      "attempt": int(meta.get("attempt", 0)) + attempt_offset + j},
+            )
+            if not ok:
+                return False
+        return True
+
+    @staticmethod
     def assemble(ctx: MethodContext) -> tuple[str, dict[str, float]]:
         bank = ctx.distillate_bank
         top_m = int(ctx.params.get("distill_top_m", 4))
@@ -151,9 +190,10 @@ class OnlineTeacherVerify(_DistillBase):
                     best, best_conf = ans, resp.confidence
                 continue
             ok, _ = ctx.call_verifier(
-                ctx.strong, ans, oracle=False,
+                ctx.strong, self.judge_candidate(ctx, ans, resp.text), oracle=False,
                 meta={
                     "teacher": True,
+                    **self.judge_anchor_meta(ctx),
                     "teacher_reliability": reliability,
                     "teacher_input_tokens": t_in,
                     "teacher_output_tokens": t_out,
@@ -213,23 +253,24 @@ class AdaptiveJudgeDistill(_DistillBase):
         t_in = int(ctx.params.get("teacher_input_tokens", 140))
         t_out = int(ctx.params.get("teacher_output_tokens", 24))
 
-        candidates: list[tuple[str, float]] = []
+        candidates: list[tuple[str, float, str]] = []
         for i in range(n_samples):
             resp = ctx.call_model(
                 ctx.weak, prompt, stage="sample_weak", boost=boost,
                 attempt=i, temperature=0.0 if i == 0 else 0.4,
                 thinking_tokens=-40,
             )
-            candidates.append((self.final_line(resp.text), resp.confidence))
+            candidates.append((self.final_line(resp.text), resp.confidence, resp.text))
         best = max(candidates, key=lambda x: x[1])
 
         if best[1] >= conf_thr or ctx.strong is None:
             return best[0]
 
-        for i, (ans, _) in enumerate(candidates):
+        for i, (ans, _, raw) in enumerate(candidates):
             ok, _ = ctx.call_verifier(
-                ctx.strong, ans, oracle=False,
-                meta={"teacher": True, "judge_mode": judge_mode,
+                ctx.strong, self.judge_candidate(ctx, ans, raw), oracle=False,
+                meta={"teacher": True, **self.judge_anchor_meta(ctx),
+                      "judge_mode": judge_mode,
                       "teacher_input_tokens": t_in, "teacher_output_tokens": t_out,
                       "judge_capability": float(ctx.params.get("judge_capability", 1.0)),
                       "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.0)),
@@ -316,7 +357,7 @@ class CertFirstDistill(_DistillBase):
         docs = [by_id[i] for i in ctx.last_retrieved if i in by_id]
 
         best, best_conf = "", -1.0
-        candidates: list[str] = []
+        candidates: list[tuple[str, str]] = []
         cleared: list[str] = []
         min_agree = max(1, int(ctx.params.get("cert_min_agree", 1)))
         ground_top = ctx.params.get("grounding_top_sentences")
@@ -331,7 +372,7 @@ class CertFirstDistill(_DistillBase):
                 thinking_tokens=-40,
             )
             ans = self.final_line(resp.text)
-            candidates.append(ans)
+            candidates.append((ans, resp.text))
             if resp.confidence > best_conf:
                 best, best_conf = ans, resp.confidence
             certs = check_all(
@@ -352,10 +393,11 @@ class CertFirstDistill(_DistillBase):
             return self.final_line(resp.text)
         if fallback == "judge" and ctx.strong is not None:
             judge_mode = str(ctx.params.get("judge_mode", "blind_coupled"))
-            for i, ans in enumerate(candidates):
-                ok, _ = ctx.call_verifier(
-                    ctx.strong, ans, oracle=False,
-                    meta={"teacher": True, "judge_mode": judge_mode,
+            for i, (ans, raw) in enumerate(candidates):
+                ok = self.judge_accepts(
+                    ctx, ctx.strong, self.judge_candidate(ctx, ans, raw),
+                    meta={"teacher": True, **self.judge_anchor_meta(ctx),
+                          "judge_mode": judge_mode,
                           "teacher_input_tokens": int(ctx.params.get("teacher_input_tokens", 140)),
                           "teacher_output_tokens": int(ctx.params.get("teacher_output_tokens", 24)),
                           "judge_compute_alpha": float(ctx.params.get("judge_compute_alpha", 0.0)),
@@ -414,9 +456,10 @@ class DistilledVerifierDistill(_DistillBase):
             if resp.confidence > best_conf:
                 best, best_conf = ans, resp.confidence
             ok, _ = ctx.call_verifier(
-                ctx.weak, ans, oracle=False,
+                ctx.weak, self.judge_candidate(ctx, ans, resp.text), oracle=False,
                 meta={
                     "student_verifier": True,
+                    **self.judge_anchor_meta(ctx),
                     "judge_mode": "blind_coupled",
                     "teacher_input_tokens": t_in,
                     "teacher_output_tokens": t_out,

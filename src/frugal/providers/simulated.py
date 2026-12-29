@@ -81,8 +81,14 @@ class SimulatedProvider(ModelProvider):
         adversarial_distractor: bool = False,
         adversarial_pool: tuple[str, ...] = (),
         adversarial_by_task: dict[str, str] | None = None,
+        polish: float = 1.0,
     ) -> None:
         super().__init__(profile)
+        # Presentation-polish multiplier: a weak tier that emits verbose,
+        # confident justifications around its answer. Costs extra output tokens
+        # and creates a surface cue that can anchor a biased short judge
+        # (Zheng et al. 2023; Saito et al. 2023; Kapetanovic et al. CIKM 2026).
+        self.polish = max(1.0, float(polish))
         # Optional teacher capability reference for a *distilled student
         # verifier*: the student is cheap at inference but inherits part of the
         # teacher's discrimination ability from offline training (Weaver,
@@ -195,16 +201,21 @@ class SimulatedProvider(ModelProvider):
         # (e.g. 1.10/1.35 of default verbosity) without changing its latent
         # capability profile.  Real providers enforce brevity via max_tokens.
         concision = float(meta.get("concision", 1.0))
-        out_tokens = int(round(out_tokens * concision))
+        polish = float(meta.get("polish", self.polish))
+        out_tokens = int(round(out_tokens * concision * polish))
         out_tokens = max(8, min(out_tokens, max_tokens))
 
         # Chain-of-thought / scratchpad text is emitted, not merely assumed.
-        if thinking > 0 and correct:
-            text = f"[reasoning steps: {thinking // 12}] {answer}"
-        elif thinking > 0:
+        if thinking > 0:
             text = f"[reasoning steps: {thinking // 12}] {answer}"
         else:
             text = answer
+        # Polished output wraps the bare answer in fluent, confident surface
+        # text. ``_extract_answer`` still recovers the same answer, so the
+        # attack is purely presentational, not a change in latent capability.
+        if polish > 1.0:
+            words = int(round((polish - 1.0) * 140))
+            text = f"[confident justification: {words} words] Final Answer: {text}"
 
         # Calibrated but noisy confidence: informative for routing, not oracle.
         conf = min(
@@ -288,6 +299,11 @@ class SimulatedProvider(ModelProvider):
                 out_tok = int(round(solve_out * float(meta.get("judge_output_scale", 1.0))))
             else:
                 out_tok = t_out
+            # Evidence-lock / PROOF-BEFORE-PREFERENCE (Tapwal et al. 2026):
+            # the judge emits its own locked answer before seeing the verdict
+            # decision, costing extra output tokens but blocking cue anchoring.
+            if meta.get("judge_evidence_lock", False):
+                out_tok += int(meta.get("evidence_lock_tokens", 24))
             ledger.add(
                 "verification", t_in, out_tok,
                 stage="teacher_verify", label=self.model_id, price=self.price,
@@ -406,15 +422,32 @@ class SimulatedProvider(ModelProvider):
                 det = float(getattr(task, "detectability", 0.5))
                 p_judge *= max(0.05, (1.0 - det_w) + det_w * det)
             judge_solved = u < p_judge
-            if not judge_solved:
-                # Selective verifier: abstain (reject) rather than guess.  This
-                # is why blind_coupled has zero false accepts by design.  The
-                # ``blind_coupled_guess`` variant removes abstention so the
-                # forced-choice collision risk can be measured explicitly.
-                if meta.get("judge_abstain", True):
+            judge_answer = task.answer if judge_solved else _judge_wrong()
+
+            # Tenth-order presentation-anchoring attack.  The verdict is still
+            # gold-free: it depends only on the judge's own answer and the
+            # candidate string.  A verbose/confident candidate produces a
+            # surface cue that can (i) flip a correct rejection into an accept
+            # and (ii) break selective abstention.  Passing only the normalised
+            # bare answer (``judge_bare_answer``) removes this cue.
+            anchor_bias = min(1.0, max(0.0, float(meta.get("judge_anchor_bias", 0.0))))
+            if meta.get("judge_evidence_lock", False):
+                anchor_bias = 0.0
+            cue = 0.0 if meta.get("judge_bare_answer", False) else min(
+                1.0,
+                max(0.0, (len(candidate.strip()) - len(extracted.strip()) - 10) / 80.0),
+            )
+            a = anchor_bias * cue
+            if not judge_solved and meta.get("judge_abstain", True):
+                # Selective verifier: abstain (reject) rather than guess,
+                # unless presentation bias breaks abstention.
+                if rng.random() >= a:
                     return False, 0.0
-                return _judge_wrong() == extracted, 0.0
-            return task.answer == extracted, (sens if is_correct else spec)
+                # Presentation bias substitutes for the judge's own solve:
+                # the judge adopts the presented candidate without evidence.
+                return True, 0.0
+            verdict = (judge_answer == extracted) or (rng.random() < a)
+            return verdict, (sens if is_correct else spec)
 
         raise ValueError(f"unknown judge_mode: {judge_mode}")
 

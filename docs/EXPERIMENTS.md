@@ -407,6 +407,9 @@ and results:
 | `certificate-mix` | `certificate_mix_phase.json` | Theorem 14 observable strata (exact 23 / attribution 30 / none 7): exact vs attribution indistinguishable; 20 fresh OOD certificate-free tasks collapse router to 0/15 @ 1.516× |
 | `correlation-phase` | `correlation_phase.json` | Theorem 15: `sample_rho` 0→1 alone does not collapse consensus; `systematic_error=0.8` before `type` repair caused 0.3433 @ 0.284× false accepts, repaired to 0.8133 @ 1.595× |
 | `coverage-gated-defence` | `coverage_gated_defence.json` | ninth-order `CoverageGatedRouter` + `type` repair: benchmark clean 15/15 @ 0.295×; OOD cert-free systematic accuracy restored to 0.8133 at 1.595× (0/15) |
+| `judge-anchoring` | `judge_anchoring_attack.json` | tenth-order verbosity/anchoring attack: FAR 0.00→0.12 at β=0.30; `hybrid_distill` flips 0/15 @ 1.260× → 13/15 @ 0.896× (cheapness illusion); `judge_bare_answer` fully invariant |
+| `soundness-constrained` | `soundness_constrained_feasibility.json` | eleventh-order synthesis (14 regimes × 7 methods × 15 seeds): cheap-error budget overturns 61/624 (9.8%) naive feasibility verdicts; zero sound feasibility on certificate-free OOD |
+| `open-ended-defence` | `open_ended_judge_defence.json` | twelfth-order open-ended judge defences: evidence-lock restores β=0 exactly (+24 tokens), bare answer cheapest, 2-vote partial, stacking both loses 3 seeds to cost |
 ---
 
 ## 13. Reproducing everything
@@ -414,7 +417,7 @@ and results:
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 48 unit tests (incl. calibration, correlation, honest-judge, certificate, student-verifier, white-box, OOD, pricing, detectability, coverage & type-repair regressions)
+make test             # 51 unit tests (incl. calibration, correlation, honest-judge, certificate, student-verifier, white-box, OOD, pricing, detectability, coverage, anchoring & soundness regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -460,6 +463,9 @@ make detectability-stress # sixth-order weak-error detectability sweep (Zhou-sty
 make certificate-mix    # seventh-order observable certificate-coverage phase boundary
 make correlation-phase  # eighth-order sample correlation + stable misconception attack
 make coverage-gated-defence # ninth-order coverage-gated consensus + type repair
+make judge-anchoring   # tenth-order short-judge presentation-anchoring attack + bare-answer defence
+make soundness-constrained # eleventh-order joint synthesis with cheap-error budget
+make open-ended-defence # twelfth-order open-ended judge defences (evidence-lock, votes)
 make figures          # SVG figures
 python scripts/check_results.py  # verify all result JSONs are referenced and finite
 ```

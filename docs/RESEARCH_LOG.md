@@ -250,6 +250,33 @@
 
 ---
 
+## 15:19 – 15:27 (2026-12-29) | Tenth-order audit: presentation anchoring & cheapness illusion
+- **Location note**: the repository was moved by the user from `Desktop/aiBoost` to `Desktop/02_科研/aiBoost` on 2026-12-28; HEAD `13990e5` intact, 48/48 pytest passed on relocation.
+- **Question**: `blind_coupled` was presentation-invariant by construction. Does the LLM-as-a-judge literature (verbosity / anchoring / rationalization bias) invalidate that construct, and can an anchored judge manufacture a false cost-dominance verdict?
+- **Action**: added `polish` (`weak_polish` in `ExperimentConfig`) and `judge_anchor_bias` / `judge_bare_answer` in `src/frugal/providers/simulated.py`; methods now pass the full response text to the judge unless `judge_bare_answer=True` strips it to `normalize_answer(ans)`. Wrote `experiments/judge_anchoring_attack.py` (`make judge-anchoring`, CI step), `docs/TENTH_ORDER_AUDIT.md`, Theorem 16 in `docs/THEORY.md`, 1 regression test, and synced README/EXPERIMENTS/LIMITS.
+- **Evidence** (`results/judge_anchoring_attack.json`, 15 seeds × 2 cohorts × 2 defences × 3 anchor levels + 100 paired ROC probes): FAR 0.00 → 0.06 → 0.12 for β=0/0.10/0.30 with TPR 0.96–0.97；`bare_answer` keeps FAR=0.00 at all β. On the benchmark mix `hybrid_distill` flips from 0/15 @ 1.260× (0.9600) to **13/15 @ 0.896× (0.8867)** at β=0.30 — a spurious feasibility verdict. On 20 fresh OOD certificate-free tasks `cert_first_distill` 0.8433 → 0.5867 and `hybrid_distill` 0.8600 → 0.5233. `bare_answer` makes every architecture exactly invariant to β on both cohorts.
+- **Self-critique**: the cue is a pure length proxy (lower bound on real presentation susceptibility) and β is capped at 0.30 to match published ~10–15% categorical flip rates; value-anchoring from prior scores and self-preference are not modelled.
+- **Validation**: 49/49 pytest, `frugal doctor` OK, `scripts/check_results.py` 51/51 referenced, 0 invalid.
+
+---
+
+## 15:28 – 15:32 (2026-12-29) | Eleventh-order synthesis: soundness-constrained feasibility
+- **Question**: orders 6–10 each found a separate confound in the accuracy+cost predicate. How many feasibility verdicts survive when all failure modes are combined and an explicit cheap-error budget is enforced?
+- **Action**: wrote `experiments/soundness_constrained_feasibility.py` (`make soundness-constrained`, CI step), `docs/ELEVENTH_ORDER_AUDIT.md`, §18 of `docs/THEORY.md`; synced README/EXPERIMENTS/LIMITS.
+- **Evidence** (`results/soundness_constrained_feasibility.json`, 14 regimes × 7 methods × 15 seeds): ledger-observable budget `cheap_false_accept_rate <= frontier_error_rate + 0.05` overturns **61 of 624 (9.8%)** seed-level naive verdicts (43→40 at regime×method level). `hybrid_distill` anchor_0.30 13→4; `cost_router` systematic 15→10; `cert_first_distill` anchor_0.30 15→12, restored to 15/15 by `bare_answer`. On certificate-free OOD (`π_0=1`), **0 sound feasible verdicts** in all 5 regimes.
+- **Deployment rule**: measure $\pi_E,\pi_A,\pi_0$ pre-deployment; normalise judge inputs; measure wrong-answer collision $q$; track CFA vs FE on held-out split; freeze thresholds on DEV and validate on TEST + fresh OOD with cluster bootstrap.
+- **Validation**: 49/49 pytest, `frugal doctor` OK, `scripts/check_results.py` 52/52 referenced, 0 invalid.
+
+---
+
+## 15:33 – 15:36 (2026-12-29) | Twelfth-order audit: open-ended judge defences
+- **Question**: bare-answer normalisation is impossible without a canonical short answer. Do evidence-lock (PROOF-BEFORE-PREFERENCE) and 2-vote judging restore anchoring invariance, and at what cost?
+- **Action**: added `judge_evidence_lock` / `evidence_lock_tokens` in `SimulatedProvider.verify`, `_DistillBase.judge_accepts` + `judge_votes` in `distillation.py` and `cost_router.py`; wrote `experiments/open_ended_judge_defence.py` (`make open-ended-defence`, CI step), `docs/TWELFTH_ORDER_AUDIT.md`, §19 of `docs/THEORY.md`; synced README/EXPERIMENTS/LIMITS.
+- **Evidence** (`results/open_ended_judge_defence.json`, 15 seeds, β=0.30): `cert_first_distill` benchmark raw 0.9233 @ 0.430× (12/15 sound) → bare 0.9500 @ 0.622× (15/15) → evidence-lock 0.9589 @ 0.658× (15/15) → votes2 0.9400 @ 0.727× (15/15) → lock+votes2 0.9467 @ 0.923× (12/15, cost regression). On OOD $\mathcal{X}_0$ every defence stays >1.0×. `votes2` is wired only into `CertFirstDistill` and `CostAwareRouter` (recorded, not hidden).
+- **Validation**: 49/49 pytest, `frugal doctor` OK, `scripts/check_results.py` 53/53 referenced, 0 invalid.
+
+---
+
 ## Log continuation rule
 Append a new timestamped entry for every substantive experiment, falsification,
 revision, or verification until the 05:00 termination condition.

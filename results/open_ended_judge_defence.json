@@ -1,0 +1,1060 @@
+{
+  "claim": "Twelfth-order audit: open-ended judge defences under anchoring",
+  "defences": {
+    "raw": {},
+    "bare_answer": {
+      "judge_bare_answer": true
+    },
+    "evidence_lock": {
+      "judge_evidence_lock": true
+    },
+    "votes2": {
+      "judge_votes": 2
+    },
+    "lock+votes2": {
+      "judge_evidence_lock": true,
+      "judge_votes": 2
+    }
+  },
+  "anchors": [
+    0.0,
+    0.3
+  ],
+  "eps": 0.05,
+  "delta": 0.05,
+  "results": {
+    "benchmark": {
+      "0.00": {
+        "raw": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2382,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3159,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 0.475,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.5555,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.2603,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "bare_answer": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2486,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9722,
+            "mean_cost_ratio": 0.3409,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9578,
+            "mean_cost_ratio": 0.5051,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.95,
+            "mean_cost_ratio": 0.6218,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9356,
+            "mean_cost_ratio": 1.17,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.9344,
+            "mean_cost_ratio": 1.6863,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "evidence_lock": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.245,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3266,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 0.4943,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.6576,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.5949,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2441,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3249,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.5005,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9467,
+            "mean_cost_ratio": 0.7837,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.2603,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "lock+votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2513,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3362,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.522,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9467,
+            "mean_cost_ratio": 0.9228,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 12,
+            "sound_feasible_seeds": 12
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.5949,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        }
+      },
+      "0.30": {
+        "raw": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.2223,
+            "mean_cheap_false_accept": 0.0111,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 14
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9722,
+            "mean_cost_ratio": 0.288,
+            "mean_cheap_false_accept": 0.01,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.4225,
+            "mean_cheap_false_accept": 0.0078,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9233,
+            "mean_cost_ratio": 0.4298,
+            "mean_cheap_false_accept": 0.0522,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 12
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9067,
+            "mean_cost_ratio": 0.7587,
+            "mean_cheap_false_accept": 0.0656,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 9
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.8867,
+            "mean_cost_ratio": 0.8961,
+            "mean_cheap_false_accept": 0.0967,
+            "naive_feasible_seeds": 13,
+            "sound_feasible_seeds": 4
+          }
+        },
+        "bare_answer": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2486,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9722,
+            "mean_cost_ratio": 0.3409,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9578,
+            "mean_cost_ratio": 0.5051,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.95,
+            "mean_cost_ratio": 0.6218,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9356,
+            "mean_cost_ratio": 1.17,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.9344,
+            "mean_cost_ratio": 1.6863,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "evidence_lock": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.245,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3266,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 0.4943,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.6576,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.5949,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9756,
+            "mean_cost_ratio": 0.2332,
+            "mean_cheap_false_accept": 0.0078,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9744,
+            "mean_cost_ratio": 0.3081,
+            "mean_cheap_false_accept": 0.0067,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9611,
+            "mean_cost_ratio": 0.4638,
+            "mean_cheap_false_accept": 0.0044,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.94,
+            "mean_cost_ratio": 0.7271,
+            "mean_cheap_false_accept": 0.0167,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9067,
+            "mean_cost_ratio": 0.7587,
+            "mean_cheap_false_accept": 0.0656,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 9
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.8867,
+            "mean_cost_ratio": 0.8961,
+            "mean_cheap_false_accept": 0.0967,
+            "naive_feasible_seeds": 13,
+            "sound_feasible_seeds": 4
+          }
+        },
+        "lock+votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.88,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.12,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.9767,
+            "mean_cost_ratio": 0.2513,
+            "mean_cheap_false_accept": 0.0033,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.9733,
+            "mean_cost_ratio": 0.3362,
+            "mean_cheap_false_accept": 0.0022,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.9589,
+            "mean_cost_ratio": 0.522,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 15,
+            "sound_feasible_seeds": 15
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.9467,
+            "mean_cost_ratio": 0.9228,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 12,
+            "sound_feasible_seeds": 12
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.9555,
+            "mean_cost_ratio": 0.9253,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 14,
+            "sound_feasible_seeds": 14
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.96,
+            "mean_cost_ratio": 1.5949,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        }
+      }
+    },
+    "ood_none": {
+      "0.00": {
+        "raw": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.6245,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 1.8822,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "bare_answer": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.6245,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 1.8822,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "evidence_lock": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.9322,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 2.3155,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.604,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.604,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.604,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8133,
+            "mean_cost_ratio": 1.8953,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 1.8822,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "lock+votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8133,
+            "mean_cost_ratio": 2.2426,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 2.3155,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        }
+      },
+      "0.30": {
+        "raw": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.7267,
+            "mean_cost_ratio": 1.3062,
+            "mean_cheap_false_accept": 0.15,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.7267,
+            "mean_cost_ratio": 1.3062,
+            "mean_cheap_false_accept": 0.15,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.7267,
+            "mean_cost_ratio": 1.3062,
+            "mean_cheap_false_accept": 0.15,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.5867,
+            "mean_cost_ratio": 1.1143,
+            "mean_cheap_false_accept": 0.3467,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.5933,
+            "mean_cost_ratio": 0.8948,
+            "mean_cheap_false_accept": 0.3533,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.5233,
+            "mean_cost_ratio": 1.1595,
+            "mean_cheap_false_accept": 0.4333,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "bare_answer": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.5363,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.6245,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 1.8822,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "evidence_lock": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8233,
+            "mean_cost_ratio": 1.6122,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.9322,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 2.3155,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.76,
+            "mean_cost_ratio": 1.439,
+            "mean_cheap_false_accept": 0.0967,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.76,
+            "mean_cost_ratio": 1.439,
+            "mean_cheap_false_accept": 0.0967,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.76,
+            "mean_cost_ratio": 1.439,
+            "mean_cheap_false_accept": 0.0967,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.7967,
+            "mean_cost_ratio": 1.8613,
+            "mean_cheap_false_accept": 0.0367,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.5933,
+            "mean_cost_ratio": 0.8948,
+            "mean_cheap_false_accept": 0.3533,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.5233,
+            "mean_cost_ratio": 1.1595,
+            "mean_cheap_false_accept": 0.4333,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        },
+        "lock+votes2": {
+          "direct_strong": {
+            "mean_accuracy": 0.8067,
+            "mean_cost_ratio": 1.0,
+            "mean_cheap_false_accept": 0.1933,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cost_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "coverage_gated_router": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "robust_no_consensus": {
+            "mean_accuracy": 0.8167,
+            "mean_cost_ratio": 1.6858,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "cert_first_distill": {
+            "mean_accuracy": 0.8133,
+            "mean_cost_ratio": 2.2426,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "distilled_verifier_distill": {
+            "mean_accuracy": 0.8433,
+            "mean_cost_ratio": 1.2902,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          },
+          "hybrid_distill": {
+            "mean_accuracy": 0.86,
+            "mean_cost_ratio": 2.3155,
+            "mean_cheap_false_accept": 0.0,
+            "naive_feasible_seeds": 0,
+            "sound_feasible_seeds": 0
+          }
+        }
+      }
+    }
+  },
+  "meta_critique": "Evidence-lock and two-vote judging are modelled as independent protocol interventions on the same judge capability; in practice a judge asked to solve before judging may still anchor on its own emitted answer, and correlated vote errors weaken the a^2 reduction. Bare-answer normalisation remains strictly cheaper wherever a canonical short answer exists."
+}
