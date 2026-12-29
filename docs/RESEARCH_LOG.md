@@ -277,6 +277,15 @@
 
 ---
 
+## 15:42 – 17:30 (2026-12-29) | Thirteenth-order audit: real DeepSeek weak/strong API validation
+- **Question**: do the cost-dominated external-distillation conclusions survive on real weak/strong models with true usage billing, or were they artefacts of the mechanistic simulator?
+- **Action**: user supplied a DeepSeek API key (never written to repo/logs); probed `/models` → `deepseek-flash` (V4.1-Flash) and `deepseek-v4-pro` (V4-Pro), both with `low/high/max` effort; verified official CNY peak pricing; implemented `src/frugal/providers/deepseek.py` with SSE streaming, true `usage` (reasoning + cache hits), `thinking`/`reasoning_effort`, selective short judge, response cache; added `experiments/deepseek_real_distillation.py` (`make deepseek-real`), `docs/DEEPSEEK_REAL_AUDIT.md`, and a provider regression test.
+- **Construct defects found and repaired during the audit**: (1) non-streaming stalled behind the local HTTPS proxy → SSE streaming; (2) `<answer>` tags broke `Method.final_line`/`normalize_answer` (spurious 0.00 strict accuracy) → tag stripping; (3) response cache key omitted `temperature`/`attempt`, so `n_samples=3` reused one response and fabricated `q≈1` → propagate temperature, key on attempt, migrate legacy entries, add unit test. All final numbers come from the corrected independent-sample run.
+- **Evidence** (`results/deepseek_real_baseline.json`, `deepseek_real_distillation.json`, `deepseek_real_diagnostics.json`, 60 TEST tasks, CNY peak): `flash_none` 0.8167 @ ¥0.00019 vs `pro_low` 0.8333 @ ¥0.00370 vs `pro_high` 0.8000 @ ¥0.00536 (3 truncations; 28× cost of flash for lower accuracy). With weak=`flash_none`, strong=`pro_low`: `cost_router` **0.8667 strict / 0.9000 canonical @ 0.648×** (strong calls 28%), `cert_first_distill` 0.8667 @ 0.715×, `distilled_verifier_distill` 0.8667 @ 0.871×, `hybrid_distill` 0.8667 @ 1.366× (over budget). Paired McNemar exact p=0.375 (4 rescued / 1 lost), `CFA=0.0167 ≤ FE+0.05` → **cost-dominated parity, not proven superiority**. Real `q=0.7333` across 4 temperatures (validates Theorem 15's warning about unguarded consensus); real short judge FAR=0.00, TPR=0.85 under synthetic anchoring (tenth-order attack did not replicate).
+- **Validation**: 52/52 pytest, `frugal doctor` OK, `scripts/check_results.py` clean; cached responses reproduce all three real-API JSONs without additional spend.
+
+---
+
 ## Log continuation rule
 Append a new timestamped entry for every substantive experiment, falsification,
 revision, or verification until the 05:00 termination condition.

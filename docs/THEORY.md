@@ -752,3 +752,36 @@ bare answer, 0.9589 @ 0.658× (15/15) with evidence-lock, 0.9400 @ 0.727×
 (15/15) with 2 votes, and 0.9467 @ 0.923× (12/15) with both — the last losing
 three seeds to cost. On fresh $\mathcal{X}_0$ OOD tasks every defence keeps
 cost ratio > 1.0×.
+
+
+---
+
+## 20. Empirical check on a real weak/strong pair (DeepSeek, 2026-12-29)
+
+All preceding theorems are statements about the control architecture and its
+accounting, evaluated in a calibrated mechanistic simulator. The thirteenth-order
+audit (`docs/DEEPSEEK_REAL_AUDIT.md`) substitutes a real pair:
+$M_L=$ `deepseek-flash` (thinking disabled) and $M_H=$ `deepseek-v4-pro`
+(`reasoning_effort=low`), billed from true streaming usage at official CNY peak
+rates on 60 held-out TEST tasks.
+
+Three observations refine the theoretical picture:
+
+1. **Effort is part of the baseline, not a monotone quality knob.**
+   $Q(M_H^{\text{high}})=0.8000 < Q(M_L^{\text{none}})=0.8167$ at $28\times$
+   cost, because heavy reasoning breaks strict format contracts and truncates.
+   Any empirical parity claim must first select the *best* strong configuration;
+   using $M_H^{\text{high}}$ here would manufacture a strawman.
+2. **Theorem 15's collision parameter is large in the wild.**
+   The real weak tier's wrong-answer collision rate $q=0.7333$ across four
+   sampling temperatures, versus $q\approx0$ under the simulator's attempt-distinct
+   distractors. By $(1-p_L)q^{k-1}<\epsilon$, unguarded consensus is unsound on
+   this model; predicate-gated consensus + disabled weak confidence is necessary.
+3. **Cost-dominated parity survives the real transfer, with honest significance.**
+   `cost_router` attains $Q=0.8667$ at $0.648\times$ the strong baseline's cost,
+   with $\mathrm{CFA}=0.0167\le \mathrm{FE}+0.05=0.1667$ and 28% strong-tier
+   calls. Paired McNemar exact $p=0.375$ (4 rescued / 1 lost): the evidence
+   supports cost-dominated parity, **not** statistically established superiority.
+   The tenth-order presentation-anchoring vulnerability did not replicate on
+   this real short judge (FAR $=0.00$, TPR $=0.85$), marking a boundary on the
+   simulator's anchoring result rather than refuting it.

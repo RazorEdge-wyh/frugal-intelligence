@@ -1,0 +1,85 @@
+{
+  "claim": "Real DeepSeek certificate strata, weak wrong-answer collision q, and judge ROC",
+  "currency": "CNY",
+  "certificate_strata": {
+    "attribution": 30,
+    "exact": 23,
+    "none": 7
+  },
+  "wrong_answer_collision_q": 0.7333333333333333,
+  "collision_rows": [
+    {
+      "task_id": "t073",
+      "n_wrong": 4,
+      "top_count": 3,
+      "distinct": 2
+    },
+    {
+      "task_id": "t076",
+      "n_wrong": 4,
+      "top_count": 4,
+      "distinct": 1
+    },
+    {
+      "task_id": "t077",
+      "n_wrong": 4,
+      "top_count": 2,
+      "distinct": 3
+    },
+    {
+      "task_id": "t078",
+      "n_wrong": 4,
+      "top_count": 2,
+      "distinct": 3
+    },
+    {
+      "task_id": "t079",
+      "n_wrong": 4,
+      "top_count": 3,
+      "distinct": 2
+    },
+    {
+      "task_id": "t081",
+      "n_wrong": 4,
+      "top_count": 4,
+      "distinct": 1
+    },
+    {
+      "task_id": "t098",
+      "n_wrong": 4,
+      "top_count": 4,
+      "distinct": 1
+    },
+    {
+      "task_id": "t102",
+      "n_wrong": 3,
+      "top_count": 3,
+      "distinct": 1
+    },
+    {
+      "task_id": "t103",
+      "n_wrong": 4,
+      "top_count": 2,
+      "distinct": 2
+    },
+    {
+      "task_id": "t111",
+      "n_wrong": 4,
+      "top_count": 4,
+      "distinct": 1
+    }
+  ],
+  "judge_roc": {
+    "raw": {
+      "FAR": 0.0,
+      "TPR": 0.85,
+      "n": 40
+    },
+    "bare": {
+      "FAR": 0.0,
+      "TPR": 0.85,
+      "n": 40
+    }
+  },
+  "meta_critique": "The synthetic wrong candidate is shared across tasks to isolate presentation cue effects; it is not a task-specific distractor. q is estimated on wrong samples only, with n=4 per task."
+}

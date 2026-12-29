@@ -410,6 +410,8 @@ and results:
 | `judge-anchoring` | `judge_anchoring_attack.json` | tenth-order verbosity/anchoring attack: FAR 0.00→0.12 at β=0.30; `hybrid_distill` flips 0/15 @ 1.260× → 13/15 @ 0.896× (cheapness illusion); `judge_bare_answer` fully invariant |
 | `soundness-constrained` | `soundness_constrained_feasibility.json` | eleventh-order synthesis (14 regimes × 7 methods × 15 seeds): cheap-error budget overturns 61/624 (9.8%) naive feasibility verdicts; zero sound feasibility on certificate-free OOD |
 | `open-ended-defence` | `open_ended_judge_defence.json` | twelfth-order open-ended judge defences: evidence-lock restores β=0 exactly (+24 tokens), bare answer cheapest, 2-vote partial, stacking both loses 3 seeds to cost |
+| `deepseek-real` | `deepseek_real_baseline.json`, `deepseek_real_distillation.json`, `deepseek_real_diagnostics.json` | thirteenth-order real DeepSeek API: `cost_router` 0.8667 @ 0.648× vs `pro_low` 0.8167 @ ¥0.003488 (McNemar p=0.375, CFA=0.0167), real `q=0.7333`, judge anchoring not replicated |
+| `deepseek-probe` | `deepseek_probe.json` | 8-task initial tier calibration exposing format-contract drift and 512-token reasoning truncation |
 ---
 
 ## 13. Reproducing everything
@@ -417,7 +419,7 @@ and results:
 ```bash
 make data             # regenerate benchmark
 make doctor           # accounting + information-boundary checks
-make test             # 51 unit tests (incl. calibration, correlation, honest-judge, certificate, student-verifier, white-box, OOD, pricing, detectability, coverage, anchoring & soundness regressions)
+make test             # 52 unit tests (incl. calibration, correlation, honest-judge, certificate, student-verifier, white-box, OOD, pricing, detectability, coverage, anchoring, soundness & real-provider regressions)
 make tune             # dev-only EXO tuning
 make ablation         # 10-method ablation
 make sweep            # budget / corpus / cache / stratified analyses
@@ -466,6 +468,7 @@ make coverage-gated-defence # ninth-order coverage-gated consensus + type repair
 make judge-anchoring   # tenth-order short-judge presentation-anchoring attack + bare-answer defence
 make soundness-constrained # eleventh-order joint synthesis with cheap-error budget
 make open-ended-defence # twelfth-order open-ended judge defences (evidence-lock, votes)
+make deepseek-real    # thirteenth-order real DeepSeek API (requires DEEPSEEK_API_KEY)
 make figures          # SVG figures
 python scripts/check_results.py  # verify all result JSONs are referenced and finite
 ```

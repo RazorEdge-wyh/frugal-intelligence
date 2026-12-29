@@ -45,11 +45,14 @@ class _DistillBase(Method):
 
     @staticmethod
     def judge_anchor_meta(ctx: MethodContext) -> dict[str, object]:
-        """Anchor-bias parameters propagated to the judge protocol."""
+        """Anchor-bias and real-judge parameters propagated to the verifier."""
         return {
             "judge_anchor_bias": float(ctx.params.get("judge_anchor_bias", 0.0)),
             "judge_bare_answer": bool(ctx.params.get("judge_bare_answer", False)),
             "judge_evidence_lock": bool(ctx.params.get("judge_evidence_lock", False)),
+            "public_prompt": ctx.task.prompt,
+            "thinking": bool(ctx.params.get("judge_thinking", False)),
+            "reasoning_effort": str(ctx.params.get("judge_reasoning_effort", "low")),
         }
 
     @staticmethod

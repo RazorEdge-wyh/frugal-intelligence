@@ -2,7 +2,7 @@
 
 **Can a weak AI model match a frontier model by changing everything *around* the model — under strict full-system accounting, and with two different economic constraints?**
 
-This repository implements 23 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims** across twelve successive audit orders. The answer depends decisively on which constraint is imposed:
+This repository implements 23 external-scaffolding / external-distillation methods and **tries hard to falsify its own claims** across thirteen successive audit orders, including a **real DeepSeek weak/strong API validation**. The answer depends decisively on which constraint is imposed:
 
 | Objective | Constraint | Verdict (mechanistic simulation) |
 |---|---|---|
@@ -10,6 +10,29 @@ This repository implements 23 external-scaffolding / external-distillation metho
 | **Cost-dominated** | $\mathrm{Cost}(\Pi\circ M_L) < \mathrm{Cost}(M_H)$, tokens/time unrestricted | **Conditionally feasible**: with repaired public-prompt certificates + $k$-sample agreement + a selective frontier judge (or a cheap distilled student verifier), **0.983 / 0.986 vs 0.917** accuracy at **0.183× / 0.215× cost**; **0.950 @ 0.052× with zero frontier calls**, **15/15 seeds even with zero prompt-only compliance and miscalibrated confidence** (`results/certificate_coverage.json`, `results/compliance_falsification.json`). A frontier short judge alone fails that attack (0/15). |
 
 The two results are not contradictory: the first asks the weak system to be more *token-efficient*, the second only asks it to be *cheaper*, which is achievable when $c_L \ll c_H$ and the frontier's intelligence is transferred as reusable artefacts / short judgements / deterministic certificates rather than paid for on every full generation. **Four rounds of self-audit:** (1) the original short judge read `task.answer` (ground-truth leak); (2) `blind_short` still conditioned its verdict on `is_correct` (latent-oracle gate); (3) a genuinely gold-free, compute-coupled judge (`blind_coupled`) survives only within a short output budget; (4) our own certificate parser had two construct bugs (placeholder-as-literal format targets and grounding applied to arithmetic tasks), and its surviving grounding check is an *attribution predicate*, not a soundness certificate under a white-box adversary. The most robust surviving systems therefore use **sound exact certificates + $k$-sample agreement + a selective judge or distilled cheap verifier**, not prompt-only scaffolding. **Twelve further falsification orders** then showed that this verdict is *conditional*, not universal: it requires non-zero public-prompt certificate coverage (Theorem 14, `docs/SEVENTH_ORDER_AUDIT.md`), a low wrong-answer collision rate $q$ for consensus (Theorem 15, `docs/EIGHTH_ORDER_AUDIT.md`–`docs/NINTH_ORDER_AUDIT.md`), presentation-normalised or evidence-locked judging to prevent anchoring from manufacturing a cheapness illusion (Theorems 16 & 19, `docs/TENTH_ORDER_AUDIT.md`–`docs/TWELFTH_ORDER_AUDIT.md`), and a ledger-observable cheap-error budget `cheap_false_accept_rate <= frontier_error_rate + 0.05` (§18, `docs/ELEVENTH_ORDER_AUDIT.md`). On fresh certificate-free OOD traffic no architecture in this framework achieves sound cost dominance. See [`docs/FOURTH_ORDER_AUDIT.md`](docs/FOURTH_ORDER_AUDIT.md), [`docs/THIRD_ORDER_AUDIT.md`](docs/THIRD_ORDER_AUDIT.md) and Theorems 9–19 in [`docs/THEORY.md`](docs/THEORY.md).
+
+### Real DeepSeek weak/strong validation (thirteenth order)
+
+With an actual API pair — `deepseek-flash` (V4.1-Flash, thinking off) as weak tier and
+`deepseek-v4-pro` (V4-Pro, `reasoning_effort=low`) as strong tier, billed from true
+streaming usage at official CNY peak prices — **cost-dominated external distillation
+replicates on real models** (`results/deepseek_real_baseline.json`,
+`results/deepseek_real_distillation.json`, `results/deepseek_real_diagnostics.json`,
+[`docs/DEEPSEEK_REAL_AUDIT.md`](docs/DEEPSEEK_REAL_AUDIT.md)):
+
+* `cost_router` reaches **0.8667 strict / 0.9000 canonical** at **¥0.002259/task = 0.648×**
+  the `pro_low` strong baseline (¥0.003488, 0.8167 strict / 0.8667 canonical), calling the
+  strong tier on only 28% of tasks; `cert_first_distill` matches at 0.715×.
+  Paired McNemar exact **p = 0.375** (4 rescued / 1 lost, n=60): we claim **cost-dominated
+  parity**, not statistically proven superiority.
+* `pro_high` (`reasoning_effort=high`) is **28× more expensive** than `flash_none` yet
+  *less* accurate (0.8000 vs 0.8167) because heavy reasoning breaks format contracts and
+  truncates; `pro_low` is therefore the honest strong baseline.
+* Real diagnostics confirm the simulator's sharpest warning: wrong-answer collision rate
+  **`q = 0.7333`** across 4 temperatures, so unguarded consensus would be a
+  false-accept engine (Theorem 15). The predicate-gated router avoids it and passes the
+  cheap-error budget (`CFA = 0.0167 ≤ FE + 0.05`). Conversely, the tenth-order anchoring
+  attack did **not** replicate on this real judge (FAR = 0.00, TPR = 0.85).
 
 ---
 
@@ -248,6 +271,11 @@ make data && make doctor && make test && make ablation && make sweep && make mul
 ### Validate on real models
 
 ```bash
+export DEEPSEEK_API_KEY=<your-key>
+make deepseek-real   # real weak/strong audit; cached responses make re-runs free
+```
+
+```bash
 export FRUGAL_BASE_URL="https://api.openai.com/v1"
 export FRUGAL_API_KEY="sk-..."
 python experiments/run_real_models.py \
@@ -261,7 +289,7 @@ python experiments/run_real_models.py --smoke --limit 4 --methods direct_weak ex
   --no-escalation --format compact --evidence-budget 80 --out results/real_pilot_compact
 ```
 
-The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. An initial 4-call unconstrained short-judge probe (`make judge-probe`) found **0/4 ACCEPT/REJECT protocol compliance**; a follow-up 16-call constrained-output probe (`make real-judge-probe`) found **4/4 compliance and 4/4 correct verdicts with strict JSON schema** at 62.8 in + 11.0 out tokens (2 paired tasks — a protocol calibration, not an accuracy claim). No real weak-vs-strong empirical claim is made in this repository without user-supplied API credentials.
+The anonymous Pollinations smoke endpoint is rate-limited (1 reply / 45 s per network); the provider now retries HTTP 402 `FREE_LIMIT` / 429 with `Retry-after` backoff. An initial 4-call unconstrained short-judge probe (`make judge-probe`) found **0/4 ACCEPT/REJECT protocol compliance**; a follow-up 16-call constrained-output probe (`make real-judge-probe`) found **4/4 compliance and 4/4 correct verdicts with strict JSON schema** at 62.8 in + 11.0 out tokens (2 paired tasks — a protocol calibration, not an accuracy claim). The earlier real weak-vs-strong blocker was resolved with a DeepSeek API key: `src/frugal/providers/deepseek.py` streams true usage from `deepseek-flash` / `deepseek-v4-pro` and `make deepseek-real` reproduces the thirteenth-order real-API results without embedding credentials.
 
 ---
 
@@ -303,7 +331,7 @@ src/frugal/
 benchmarks/              tasks.jsonl (60 dev / 60 test), corpus, skills, frozen configs
 experiments/             ablation, tuning, sweeps, oracle, audits, phase diagram, real models
 results/                 all generated JSON, markdown tables, traces, SVG figures
-tests/                   51 unit tests incl. boundary, calibration, correlation, honest-judge,
+tests/                   52 unit tests incl. boundary, calibration, correlation, honest-judge,
                          certificate, student-verifier, white-box, OOD, router & pricing regressions
 docs/                    THEORY, TAXONOMY, EXPERIMENTS, LIMITS, REFERENCES,
                          RESEARCH_LOG, ADVERSARIAL_AUDIT, WORLD_MODEL_STRESS,

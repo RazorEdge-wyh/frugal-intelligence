@@ -93,6 +93,9 @@ def normalize_answer(text: str) -> str:
     ``Apollo 11``.
     """
     s = text.strip().lower()
+    m = re.search(r"<answer>(.*?)</answer>", s, re.DOTALL)
+    if m:
+        s = m.group(1).strip()
     s = re.sub(r"^final answer:\s*", "", s)
     s = re.sub(r"\s*\[[a-z0-9_]+\]", "", s)
     s = re.sub(r"\s*\(from\s+[a-z0-9_]+\)", "", s)

@@ -235,8 +235,18 @@ with HTTP 402 `FREE_LIMIT`. The completed 10-task single-model certificate-first
 pilot (`results/real_cert_first_pilot.json`) validated parsers, strict JSON
 verdicts (2/2) and once-only real usage accounting, but achieved **0.80 vs 0.80
 accuracy at 2.25× tokens** (2/2 correct rejections, 0/2 recoveries). No real
-weak-vs-strong empirical claim is made in this repository without user-supplied
+weak-vs-strong empirical claim was made in this repository without user-supplied
 API credentials; `/models` currently exposes only one anonymous model.
+
+That blocker was resolved in the thirteenth order with a real DeepSeek pair
+(`deepseek-flash` vs `deepseek-v4-pro`, `docs/DEEPSEEK_REAL_AUDIT.md`):
+`cost_router` achieves cost-dominated parity at 0.648× on 60 TEST tasks with a
+soundness-constrained cheap-error budget. Its limits are specific: one 60-task
+split, one provider pair, one effort configuration, non-deterministic API
+sampling (McNemar exact p=0.375), and no open-ended/GPQA-level tasks. The
+measured real wrong-answer collision rate `q=0.7333` confirms Theorem 15's
+warning, while the simulated anchoring attack did not replicate on this real
+judge — so neither result should be universalised across model families.
 
 Sixth-order stress (`results/detectability_stress.json`) adds another boundary:
 `Task.detectability` is an **exogenous latent** modelling Zhou et al.'s

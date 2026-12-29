@@ -9,6 +9,7 @@ outcomes, never by a solving method.  See ``tests/test_no_oracle_leakage.py``.
 
 from __future__ import annotations
 
+import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
@@ -134,6 +135,10 @@ class Method(ABC):
     @staticmethod
     def final_line(text: str) -> str:
         cleaned = text.strip()
+        # Real API models may wrap the bare answer in an explicit tag contract.
+        m = re.search(r"<answer>(.*?)</answer>", cleaned, re.IGNORECASE | re.DOTALL)
+        if m:
+            cleaned = m.group(1).strip()
         # Strip optional "[reasoning steps: N] " scratchpad prefix.
         if cleaned.startswith("[") and "]" in cleaned:
             cleaned = cleaned.split("]", 1)[1].strip()

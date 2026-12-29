@@ -532,3 +532,44 @@ def test_honest_judge_compute_returns_boundary():
               ["cost_ratio_vs_strong"] for n in (1, 4, 10)]
     assert all(r > 1.0 for r in ratios)  # concavity vs linear judge spend
 
+
+def test_deepseek_provider_attempt_isolation_and_boundary(monkeypatch):
+    """Real provider: distinct attempts are distinct API calls; judge sees no gold."""
+    import frugal.providers.deepseek as ds
+    from frugal.accounting import TokenLedger
+    from frugal.providers.deepseek import DeepSeekProvider, deepseek_profile
+    from frugal.types import Task
+
+    calls = []
+
+    def fake_chunks(payload, **kw):
+        calls.append(payload)
+        yield {
+            "choices": [{"delta": {"content": '{"verdict":"YES"}' if "verdict" in
+                                   payload["messages"][0]["content"] else "<answer>42</answer>"},
+                         "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 6,
+                      "prompt_cache_hit_tokens": 0,
+                      "completion_tokens_details": {"reasoning_tokens": 0}},
+        }
+
+    monkeypatch.setattr(ds, "_stream_chunks", fake_chunks)
+    p = DeepSeekProvider(deepseek_profile("deepseek-flash", peak=True, thinking=False),
+                         thinking=False, api_key="unit-test-key", cache_by_attempt=True)
+    led = TokenLedger()
+    r0 = p.generate("Compute 17+25", led, meta={"attempt": 0, "temperature": 0.0})
+    r1 = p.generate("Compute 17+25", led, meta={"attempt": 1, "temperature": 0.4})
+    p.generate("Compute 17+25", led, meta={"attempt": 1, "temperature": 0.4})
+    assert len(calls) == 2  # attempt 1 is cached, attempt 0 and 1 are distinct
+    assert calls[0]["temperature"] == 0.0 and calls[1]["temperature"] == 0.4
+    assert DeepSeekProvider.extract(r0.text) == "42"
+    assert led.strict_tokens == 3 * 26  # once-only accounting for 3 recorded calls
+
+    hidden = Task(id="h", prompt="hidden", answer="HIDDEN_GOLD")
+    ok, _ = p.verify("<answer>42</answer>", hidden, TokenLedger(),
+                     meta={"public_prompt": "Public question", "judge_bare_answer": True})
+    assert ok
+    judge_msg = json.dumps(calls[-1]["messages"], ensure_ascii=False)
+    assert "HIDDEN_GOLD" not in judge_msg
+    assert "42" in judge_msg
+

@@ -1,4 +1,4 @@
-.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline deployable judge-compute cost-stress certs lit-anchor compliance cert-attack shift latency real-calibration real-judge-probe real-smoke figures whitebox whitebox-e2e judge-whitebox planner bootstrap ood pricing real-cert-pilot cost-router cost-router-falsify detectability-stress certificate-mix correlation-phase coverage-gated-defence judge-anchoring soundness-constrained open-ended-defence
+.PHONY: all data test doctor ablation sweep multiseed oracle strong-audit audit world-stress deep-falsify router-rank router budgeted-router abundance compress formats preflight phase distill judge-audit construct-audit fair-baseline deployable judge-compute cost-stress certs lit-anchor compliance cert-attack shift latency real-calibration real-judge-probe real-smoke figures whitebox whitebox-e2e judge-whitebox planner bootstrap ood pricing real-cert-pilot cost-router cost-router-falsify detectability-stress certificate-mix correlation-phase coverage-gated-defence judge-anchoring soundness-constrained open-ended-defence deepseek-real
 
 PYTHON ?= python
 export PYTHONPATH := src
@@ -170,3 +170,7 @@ soundness-constrained:
 
 open-ended-defence:
 	$(PYTHON) experiments/open_ended_judge_defence.py
+
+# Requires DEEPSEEK_API_KEY; responses are cached so re-runs are free.
+deepseek-real:
+	$(PYTHON) experiments/deepseek_real_distillation.py --stage all
