@@ -1,5 +1,7 @@
 # Frugal Intelligence
 
+English | [中文](README_zh.md)
+
 Code for studying whether external scaffolding and external distillation can make a weak language model competitive with a frontier model at lower total cost.
 
 The repository contains a benchmark (60 dev / 60 test tasks), 23 methods, a calibrated mechanistic simulator for controlled stress tests, and scripts for running a real weak/strong model pair (`deepseek-flash` vs `deepseek-v4-pro`) through the DeepSeek API. Costs are computed from per-call token usage with once-only accounting: router, retrieval, retry, verification and teacher-build tokens are each billed once and never double-counted.

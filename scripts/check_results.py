@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULT_DIR = ROOT / "results"
-DOC_FILES = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
+DOC_FILES = [ROOT / "README.md", ROOT / "README_zh.md"] + sorted((ROOT / "docs").glob("*.md"))
 
 
 def scan(obj, path: str = "$") -> list[str]:
